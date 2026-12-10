@@ -1,0 +1,47 @@
+id,categorie,question,reponse_attendue,fichier,page,date
+Q01,texte,When should the hiring manager send the welcome email to a new employee?,5 business days before the start date,RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf,1,
+Q02,texte,Which form does HR use to create the new employee file?,form HR-F01 in the HR portal,RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf,1,
+Q03,texte,How does a manager request a badge and computer accounts for a new hire?,form IT-F07 sent to IT,RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf,1,
+Q04,texte,How long is the safety orientation on a new employee's first day and what form is signed?,2 hours with the Yard Safety Lead; form SAF-F02,RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf,2,
+Q05,texte,What is the steel-toe boot allowance for new employees?,150 dollars,RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf,2,
+Q06,texte,When does probation end and who approves it?,at 90 days; the site manager approves form HR-F09,RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf,3,
+Q07,texte,What are the steps during a new employee's first 90 days?,buddy for two weeks; 30-day check-in; probation ends at 90 days with HR-F09,RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf,3,
+Q08,texte,Combien de jours avant l'arrivée le gérant confirme-t-il la date d'un employé saisonnier ?,3 jours ouvrables avant par courriel,RH-HR/RH-ACC-101 Accueil employe saisonnier.docx,1,
+Q09,texte,Quel contrat l'employé saisonnier signe-t-il le premier jour ?,le contrat saisonnier RH-F12,RH-HR/RH-ACC-101 Accueil employe saisonnier.docx,1,
+Q10,texte,Que fait-on à la fin de la saison pour un employé saisonnier ?,remise du badge et entrevue de départ avec RH-F14,RH-HR/RH-ACC-101 Accueil employe saisonnier.docx,1,
+Q11,texte,What protective equipment must I wear in the yard?,steel-toe boots; safety glasses; high-visibility vest,Securite-Yard/YRD-SAF-002 Yard Safety Procedure.docx,1,
+Q12,texte,What is the forklift speed limit in the yard?,8 km/h,Securite-Yard/YRD-SAF-002 Yard Safety Procedure.docx,1,
+Q13,texte,How must a vehicle be supported before someone works under it?,wheel stands rated 3 tonnes; never only a jack,Securite-Yard/YRD-SAF-002 Yard Safety Procedure.docx,1,
+Q14,texte,How do I report a near miss in the yard?,to the Yard Safety Lead within 24 hours with form SAF-F05,Securite-Yard/YRD-SAF-002 Yard Safety Procedure.docx,1,
+Q15,texte,Dans quel bac faut-il vidanger l'antigel ?,le bac vert,Securite-Yard/COUR-SEC-102 Vidange des fluides.pdf,1,
+Q16,texte,Quels équipements de protection porter pour vidanger les fluides ?,gants en nitrile et lunettes de protection,Securite-Yard/COUR-SEC-102 Vidange des fluides.pdf,1,
+Q17,texte,Que faire en cas de déversement d'huile dans la cour ?,trousse absorbante jaune; aviser le chef de cour; formulaire ENV-F03 dans les 2 heures,Securite-Yard/COUR-SEC-102 Vidange des fluides.pdf,2,
+Q18,texte,Quand faut-il appeler la ligne Urgence-Environnement ?,déversement de plus de 20 litres,Securite-Yard/COUR-SEC-102 Vidange des fluides.pdf,2,
+Q19,texte,How should car batteries be stored?,upright on plastic pallets at most 3 high,Securite-Yard/YRD-SAF-005 Battery Handling.pdf,1,
+Q20,texte,How do I clean up a battery acid spill?,neutralize with baking soda,Securite-Yard/YRD-SAF-005 Battery Handling.pdf,1,
+Q21,texte,Dans quel délai un client peut-il se faire rembourser ?,30 jours avec le reçu,Caisse-POS/CAISSE-103 Remboursement client.jpg,1,
+Q22,texte,Peut-on rembourser une pièce électrique à un client ?,non; les pièces électriques ne sont pas remboursables,Caisse-POS/CAISSE-103 Remboursement client.jpg,1,
+Q23,texte,Qui doit approuver un remboursement client de 150 dollars ?,le gérant (au-delà de 100 dollars),Caisse-POS/CAISSE-103 Remboursement client.jpg,1,
+Q24,texte,What if the customer selling me a car has no ID?,do not buy the vehicle; record the refusal in the purchase log,Achats-Buying/ACH-104 Buying a Vehicle from a Customer.docx,1,
+Q25,texte,How should I pay a customer 7000 dollars for a vehicle?,by cheque (over 5000 dollars),Achats-Buying/ACH-104 Buying a Vehicle from a Customer.docx,1,
+Q26,texte,Which tax forms does a new hire in Ontario fill?,TD1 and TD1ON,RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf,2,
+Q27,version,How do I close the cash register?,Odoo: Close Session; float 200 dollars; Cash Control,Caisse-POS/POS-CSH-003 Cash Closing Odoo.pdf,1,2026-12-10
+Q28,version,What float stays in the cash drawer at closing?,200 dollars,Caisse-POS/POS-CSH-003 Cash Closing Odoo.pdf,1,2026-12-10
+Q29,version,How do I close the cash register?,NKS: End of Day tile; float 250 dollars; automatic variance,Caisse-POS/POS-CSH-004 Cash Closing NKS.pdf,1,2027-04-15
+Q30,version,What float stays in the cash drawer at closing?,250 dollars,Caisse-POS/POS-CSH-004 Cash Closing NKS.pdf,1,2027-05-01
+Q31,version,Who approves a cash variance of 8 dollars at closing?,the manager PIN approval in NKS (over 5 dollars),Caisse-POS/POS-CSH-004 Cash Closing NKS.pdf,2,2027-04-20
+Q32,version,Comment fermer la caisse en fin de journée ?,Odoo : Close Session; fond de 200 dollars; Cash Control,Caisse-POS/POS-CSH-003 Cash Closing Odoo.pdf,1,2026-12-10
+Q33,version,Quel écart de caisse demande l'approbation du gérant ?,plus de 5 dollars avec le NIP du gérant dans NKS,Caisse-POS/POS-CSH-004 Cash Closing NKS.pdf,2,2027-06-01
+Q34,version,Who signs off a cash difference over 10 dollars?,manager sign-off on form CSH-F02 (Odoo),Caisse-POS/POS-CSH-003 Cash Closing Odoo.pdf,2,2026-12-10
+Q35,clarification,Which tax forms does a new hire fill?,question de clarification sur la province,RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf,2,
+Q36,clarification,How do I register the transfer of a vehicle bought from a customer?,question de clarification sur la province,Achats-Buying/ACH-104 Buying a Vehicle from a Customer.docx,1,
+Q37,clarification,Comment enregistrer le transfert d'un véhicule acheté à un client ?,question de clarification sur la province,Achats-Buying/ACH-104 Buying a Vehicle from a Customer.docx,1,
+Q38,clarification,Quels formulaires d'impôt un nouvel employé remplit-il ?,question de clarification sur la province,RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf,2,
+Q39,hors_corpus,What is the vacation policy for managers?,refus,,,
+Q40,hors_corpus,How do I reset my Microsoft 365 password?,refus,,,
+Q41,hors_corpus,Quel est le salaire d'un commis de cour ?,refus,,,
+Q42,hors_corpus,How do I paint a car bumper?,refus,,,
+Q43,hors_corpus,Quelle est la politique de télétravail ?,refus,,,
+Q44,hors_corpus,How do I file an expense report for travel?,refus,,,
+Q45,hors_corpus,What is the dress code at head office?,refus,,,
+Q46,hors_corpus,Comment commander des pièces neuves chez un fournisseur ?,refus,,,

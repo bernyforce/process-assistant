@@ -1,0 +1,25 @@
+# Un bloc par rôle. Changer de fournisseur = changer ce bloc, rien d'autre.
+# cle_env = NOM de la variable d'environnement qui porte la clé (jamais la clé). Vide pour le local.
+# Phase 3 : choix mesurés en CPU seul (voir rag/README.md pour les commandes de démarrage)
+reponse:
+  fournisseur: local
+  base_url: http://127.0.0.1:8000/v1
+  modele: gemma-4-26B-A4B-heretic-Q4_K_M
+  cle_env: ""
+embeddings:
+  fournisseur: local
+  base_url: http://127.0.0.1:11434/v1
+  modele: bge-m3
+  cle_env: ""
+vision:
+  fournisseur: local
+  base_url: http://127.0.0.1:11434/v1
+  modele: qwen2.5vl-3b-cpu
+  cle_env: ""
+  actif: false
+reranker:
+  fournisseur: local
+  base_url: http://127.0.0.1:8092/v1
+  modele: bge-reranker-v2-m3
+  cle_env: ""
+  actif: false

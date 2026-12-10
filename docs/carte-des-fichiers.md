@@ -1,0 +1,78 @@
+# Carte des fichiers
+
+Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « DÉTERMINANT » marque les fichiers qui font le résultat.
+
+| Fichier | Rôle |
+|---|---|
+| `.gitignore` | Fichiers exclus de git (index, .venv, sauvegardes). |
+| `00-DIRECTION/phase-0-task.md` | Mandat, rapport ou verdict de phase. |
+| `AGENTS.md` | Consignes pour tout agent qui reprend le dépôt. |
+| `README.html` | README en HTML 5 thèmes. |
+| `README.md` | Point d'entrée : installation, badge Colab, liens. |
+| `cahier-des-charges.html` | Version HTML du document du même nom. |
+| `cahier-des-charges.md` | Exigences F1 à F12 et seuils mesurables : fait foi. |
+| `checklist-conformite.html` | Version HTML du document du même nom. |
+| `checklist-conformite.md` | Checklist de conformité du projet. |
+| `config.yaml` | Réglages : extensions, découpage, top_k, seuil de refus, OCR. |
+| `contrats/contrats.json` | Contrats JSON entre modules (unité, résultat, réponse). |
+| `corpus-fictif/SharePoint/Achats-Buying/ACH-104 Buying a Vehicle from a Customer.docx` | Document SharePoint fictif. |
+| `corpus-fictif/SharePoint/Caisse-POS/CAISSE-103 Remboursement client.jpg` | Document SharePoint fictif. |
+| `corpus-fictif/SharePoint/Caisse-POS/POS-CSH-003 Cash Closing Odoo.pdf` | Document SharePoint fictif. |
+| `corpus-fictif/SharePoint/Caisse-POS/POS-CSH-004 Cash Closing NKS.pdf` | Document SharePoint fictif. |
+| `corpus-fictif/SharePoint/RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf` | Document SharePoint fictif. |
+| `corpus-fictif/SharePoint/RH-HR/RH-ACC-101 Accueil employe saisonnier.docx` | Document SharePoint fictif. |
+| `corpus-fictif/SharePoint/Securite-Yard/COUR-SEC-102 Vidange des fluides.pdf` | Document SharePoint fictif. |
+| `corpus-fictif/SharePoint/Securite-Yard/YRD-SAF-002 Yard Safety Procedure.docx` | Document SharePoint fictif. |
+| `corpus-fictif/SharePoint/Securite-Yard/YRD-SAF-005 Battery Handling.pdf` | Document SharePoint fictif. |
+| `document-cadre.html` | Version HTML du document du même nom. |
+| `document-cadre.md` | Document cadre (but, périmètre, rôles) : fait foi. |
+| `dossiers.example.yaml` | Modèle de dossiers.yaml (le vrai reste hors git). |
+| `install.sh` | Installation en une commande, imprime PASS ou FAIL. |
+| `modeles.yaml` | Un bloc par rôle (réponse, embeddings, vision, reranker) : changer de modèle = changer une ligne. |
+| `notebooks/fabriquer_carnet.py` | Écrit le carnet Colab. |
+| `notebooks/process-assistant.ipynb` | Carnet Colab (GPU T4) : installation et rejeu par phase. |
+| `outils/captures.py` | Captures réelles (cockpit, commandes). |
+| `outils/docs_base.py` | Markdown vers HTML 5 thèmes. |
+| `outils/docs_pa.py` | Génère docs/ et contrôle la carte, les extraits et les liens. |
+| `outils/evaluer.py` | DÉTERMINANT : mesure fidélité, citations, refus, clarification, version. |
+| `outils/gen-init-docs.py` | Génère les documents d'initialisation MD et HTML. |
+| `outils/gen_corpus.py` | DÉTERMINANT : fabrique le corpus SharePoint 100 % fictif. |
+| `outils/gitleaks.toml` | Configuration gitleaks. |
+| `outils/rejouer.py` | Contrôles rejouables par phase, verdict attendu. |
+| `plan-jalons.html` | Version HTML du document du même nom. |
+| `plan-jalons.md` | Jalons J0 à J7 du produit complet : fait foi. |
+| `rag.sh` | Lanceur de la CLI (connect, update, ask, serve, export). |
+| `rag/README.md` | Commandes de démarrage des serveurs de modèles. |
+| `rag/__init__.py` | Paquet rag. |
+| `rag/cli.py` | Commandes de la CLI ; `ask --date` appelle le module plan. |
+| `rag/client.py` | Seul module qui parle aux serveurs de modèles (API compatible OpenAI). |
+| `rag/cockpit.py` | Cockpit web HTMX : onglet Question (plan) et onglet Modèles (état, bascule). |
+| `rag/config.py` | Lecture des fichiers YAML et des variables RAG_*. |
+| `rag/contrats.py` | Validation des contrats JSON. |
+| `rag/decoupage.py` | Découpage des pages en passages avec chevauchement. |
+| `rag/extraction.py` | Lecture PDF, Word, PowerPoint, images (OCR) en unités {fichier, page}. |
+| `rag/index.py` | Index SQLite par collection (vecteurs + FTS5). |
+| `rag/ingestion.py` | Parcours du dossier branché, statut par fichier. |
+| `rag/interface.py` | Alias vers le cockpit. |
+| `rag/plan.py` | DÉTERMINANT : plan numéroté sourcé, version Odoo/NKS par date, clarification, refus. |
+| `rag/recherche.py` | Recherche hybride cosinus + BM25, fusion RRF. |
+| `rag/reclassement.py` | Reclassement optionnel (reranker). |
+| `rag/reponse.py` | Réponse citée du RAG de référence (gardée, texte de refus commun). |
+| `rag/static/htmx.min.js` | HTMX servi en local par le cockpit. |
+| `rag/vision.py` | OCR tesseract, puis modèle de vision si actif. |
+| `rejouer.sh` | Rejeu des contrôles par phase ; branche le corpus fictif sur un clone neuf. |
+| `requirements.lock` | Versions exactes installées par install.sh. |
+| `requirements.txt` | Dépendances Python directes. |
+| `tests/faux_serveur.py` | Test unitaire. |
+| `tests/outils_tests.py` | Test unitaire. |
+| `tests/test_bascule_modeles.py` | Test unitaire. |
+| `tests/test_cockpit.py` | Test unitaire. |
+| `tests/test_contrats.py` | Test unitaire. |
+| `tests/test_export_import.py` | Test unitaire. |
+| `tests/test_phase3.py` | Test unitaire. |
+| `tests/test_plan.py` | Test unitaire. |
+| `tests/test_plug_and_play.py` | Test unitaire. |
+| `tests/test_reclassement.py` | Test unitaire. |
+| `tests/test_vision_toujours.py` | Test unitaire. |
+
+[Retour à l'index](index.md)

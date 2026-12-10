@@ -1,0 +1,27 @@
+# Module `rag/plan.py`
+
+DÉTERMINANT : plan numéroté sourcé, version Odoo/NKS par date, clarification, refus.
+
+Module plan : objectif en texte libre -> plan pas à pas numéroté et sourcé (fichier, page).
+Ajouts au RAG de référence : version Odoo/NKS selon la date, question de clarification, refus hors corpus.
+
+## Fonctions
+
+| Fonction | Ligne | Rôle |
+|---|---|---|
+| `langue` | 22 | - |
+| `date_question` | 27 | Date ISO écrite dans la question, sinon --date, sinon RAG_DATE, sinon aujourd'hui. |
+| `entete_fichier` | 33 | Lit l'en-tête de version (système, début, fin) sur la première page indexée du fichier. |
+| `en_vigueur` | 49 | - |
+| `filtrer_version` | 55 | Retire les passages des documents qui ne sont pas en vigueur au jour demandé ; ajoute r['systeme']. |
+| `_racines` | 66 | Racines de 5 lettres, sans accents, des mots d'au moins 4 lettres hors mots vides. |
+| `clarification` | 72 | Rend une question de précision si la réponse dépend de la province et que la question ne la donne pas. |
+| `_refus` | 93 | - |
+| `construire` | 97 | Plan numéroté à partir des passages déjà filtrés. Chaque étape finit par [n]. |
+| `planifier` | 130 | - |
+
+## Changer de modèle
+
+Dans `modeles.yaml`, changer la ligne `modele:` du bloc concerné (et `base_url:` si le serveur change). Rien d'autre.
+
+[Retour à l'index](../index.md)

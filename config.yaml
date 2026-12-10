@@ -1,0 +1,12 @@
+# Réglages généraux du RAG (les modèles sont dans modeles.yaml, les dossiers dans dossiers.yaml)
+extensions: [".pdf", ".docx", ".pptx", ".md", ".txt", ".png", ".jpg", ".jpeg"]
+dossiers_exclus: [".venv", "venv", "env", "site-packages", "node_modules", ".git", "__pycache__", ".dvc", "dist", "build", ".ipynb_checkpoints"]
+taille_max_mo: 50
+decoupage_taille: 1200
+decoupage_chevauchement: 200
+top_k: 12
+seuil_refus: 0.45
+pdf_page_min_caracteres: 40
+tesseract_langues: "fra+eng"
+vision_si_ocr_moins_de: 40
+vision_toujours: false

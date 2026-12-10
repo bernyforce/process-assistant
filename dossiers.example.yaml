@@ -1,0 +1,2 @@
+# Exemple. Le vrai dossiers.yaml est créé par ./rag.sh connect <dossier> et reste hors dépôt (chemins personnels).
+dossiers: []

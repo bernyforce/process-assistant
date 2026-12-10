@@ -1,0 +1,26 @@
+<!doctype html><html lang="fr" data-theme="macos"><head><meta charset="utf-8"><title>Module rag/extraction.py</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root,[data-theme=macos]{--bg:#f5f5f7;--fg:#1d1d1f;--card:#fff;--ac:#0058b8;--bd:#d2d2d7;--f:-apple-system,sans-serif;--lk:#0058b8}
+[data-theme=win98]{--bg:#008080;--fg:#000;--card:#c0c0c0;--ac:#000080;--bd:#808080;--f:Tahoma,Arial,sans-serif;--lk:#ffffff}
+[data-theme=winxp]{--bg:#3a6ea5;--fg:#000;--card:#ece9d8;--ac:#0b58d0;--bd:#7a96df;--f:Tahoma,Verdana,sans-serif;--lk:#ffffff}
+[data-theme=linuxmint]{--bg:#e8e8e8;--fg:#2e3436;--card:#fafafa;--ac:#2f6b2f;--bd:#c4c4c4;--f:Ubuntu,sans-serif;--lk:#1d5c1d}
+[data-theme=void]{--bg:#0d1117;--fg:#e6edf3;--card:#161b22;--ac:#58a6ff;--bd:#30363d;--f:system-ui,sans-serif;--lk:#79b8ff}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);margin:0;padding:1rem;line-height:1.55}
+a{color:var(--lk)}main{max-width:62rem;margin:auto}
+article{background:var(--card);border:1px solid var(--bd);padding:1rem 1.4rem;margin:.8rem 0;color:var(--fg)}
+article a{color:var(--ac)}
+pre{background:rgba(127,127,127,.15);padding:.6rem;overflow:auto}code{font-family:ui-monospace,Menlo,monospace}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:.3rem .5rem;text-align:left;vertical-align:top}
+.theme-selector{display:flex;gap:.4rem;flex-wrap:wrap}.theme-selector button{font:inherit;padding:.3rem .7rem;cursor:pointer}
+.theme-selector button.on{outline:2px solid var(--ac)}
+</style><script>(function(){var t='macos';try{t=localStorage.getItem('odtheme')||'macos'}catch(e){}
+document.documentElement.setAttribute('data-theme',t);
+window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
+document.querySelectorAll('.theme-selector button').forEach(function(b){b.classList.toggle('on',b.dataset.t===n)})};
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><div class="theme-selector"><button data-t="win98" onclick="setTheme('win98')">98</button><button data-t="winxp" onclick="setTheme('winxp')">XP</button><button data-t="macos" onclick="setTheme('macos')">Mac</button><button data-t="linuxmint" onclick="setTheme('linuxmint')">Mint</button><button data-t="void" onclick="setTheme('void')">Void</button></div><article><h1>Module <code>rag/extraction.py</code></h1>
+<p>Lecture PDF, Word, PowerPoint, images (OCR) en unités {fichier, page}.</p>
+<p>Module extraction : fichier -&gt; unités {relatif, page, type, texte}.</p>
+<h2>Fonctions</h2>
+<table><thead><tr><th>Fonction</th><th>Ligne</th><th>Rôle</th></tr></thead><tbody><tr><td><code>_u</code></td><td>10</td><td>-</td></tr><tr><td><code>_unite_image</code></td><td>14</td><td>-</td></tr><tr><td><code>extraire</code></td><td>21</td><td>Rend la liste des unités du fichier. Lève une exception si le fichier est illisible.</td></tr><tr><td><code>_pdf</code></td><td>45</td><td>-</td></tr><tr><td><code>_docx</code></td><td>69</td><td>-</td></tr><tr><td><code>_pptx</code></td><td>82</td><td>-</td></tr></tbody></table>
+<h2>Changer de modèle</h2>
+<p>Sans objet : ce module n'appelle aucun modèle.</p>
+<p><a href="../index.html">Retour à l'index</a></p></article><p><a href="#top">Retour en haut</a></p></main></body></html>

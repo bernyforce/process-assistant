@@ -1,0 +1,68 @@
+<!doctype html><html lang="fr" data-theme="macos"><head><meta charset="utf-8"><title>Phase 3 : Plans sourcés et mesure</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root,[data-theme=macos]{--bg:#f5f5f7;--fg:#1d1d1f;--card:#fff;--ac:#0058b8;--bd:#d2d2d7;--f:-apple-system,sans-serif;--lk:#0058b8}
+[data-theme=win98]{--bg:#008080;--fg:#000;--card:#c0c0c0;--ac:#000080;--bd:#808080;--f:Tahoma,Arial,sans-serif;--lk:#ffffff}
+[data-theme=winxp]{--bg:#3a6ea5;--fg:#000;--card:#ece9d8;--ac:#0b58d0;--bd:#7a96df;--f:Tahoma,Verdana,sans-serif;--lk:#ffffff}
+[data-theme=linuxmint]{--bg:#e8e8e8;--fg:#2e3436;--card:#fafafa;--ac:#2f6b2f;--bd:#c4c4c4;--f:Ubuntu,sans-serif;--lk:#1d5c1d}
+[data-theme=void]{--bg:#0d1117;--fg:#e6edf3;--card:#161b22;--ac:#58a6ff;--bd:#30363d;--f:system-ui,sans-serif;--lk:#79b8ff}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);margin:0;padding:1rem;line-height:1.55}
+a{color:var(--lk)}main{max-width:62rem;margin:auto}
+article{background:var(--card);border:1px solid var(--bd);padding:1rem 1.4rem;margin:.8rem 0;color:var(--fg)}
+article a{color:var(--ac)}
+pre{background:rgba(127,127,127,.15);padding:.6rem;overflow:auto}code{font-family:ui-monospace,Menlo,monospace}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:.3rem .5rem;text-align:left;vertical-align:top}
+.theme-selector{display:flex;gap:.4rem;flex-wrap:wrap}.theme-selector button{font:inherit;padding:.3rem .7rem;cursor:pointer}
+.theme-selector button.on{outline:2px solid var(--ac)}
+</style><script>(function(){var t='macos';try{t=localStorage.getItem('odtheme')||'macos'}catch(e){}
+document.documentElement.setAttribute('data-theme',t);
+window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
+document.querySelectorAll('.theme-selector button').forEach(function(b){b.classList.toggle('on',b.dataset.t===n)})};
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><div class="theme-selector"><button data-t="win98" onclick="setTheme('win98')">98</button><button data-t="winxp" onclick="setTheme('winxp')">XP</button><button data-t="macos" onclick="setTheme('macos')">Mac</button><button data-t="linuxmint" onclick="setTheme('linuxmint')">Mint</button><button data-t="void" onclick="setTheme('void')">Void</button></div><article><h1>Phase 3 : Plans sourcés et mesure</h1>
+<p><strong>But.</strong> Mesurer sur le jeu d'or : fidélité, citations exactes, refus, clarification, version.</p>
+<h2>Commandes</h2>
+<ul>
+<li><code>.venv/bin/python outils/evaluer.py --jeu preuves/phase-0/jeu-or.csv --sortie preuves/phase-3</code></li>
+</ul>
+<ul>
+<li><code>./rejouer.sh 3</code>.</li>
+</ul>
+<h2>Code déterminant</h2>
+<h3><code>outils/evaluer.py:40-44</code> (citation_exacte)</h3>
+<p>Une citation n'est exacte que si le fichier ET la page sont les bons.</p>
+<pre><code>def citation_exacte(sources, fichier_or, page_or):
+    for s in sources:
+        if fichier_or.replace(&quot;\\&quot;, &quot;/&quot;).endswith(s[&quot;fichier&quot;]) and str(s[&quot;page&quot;]) == str(page_or):
+            return True
+    return False</code></pre>
+<h3><code>outils/evaluer.py:28-37</code> (juger)</h3>
+<p>Un juge local (Qwen4-35B) répond OUI ou NON : la réponse contient-elle l'information attendue sans rien inventer ?</p>
+<pre><code>def juger(question, attendue, reponse, passages):
+    texte = (f&quot;Question : {question}\nInformation attendue : {attendue}\n\nPassages cités :\n&quot; + &quot;\n---\n&quot;.join(passages)
+             + f&quot;\n\nRéponse générée : {reponse}\n\n{QUESTION_JUGE}&quot;)
+    corps = {&quot;model&quot;: JUGE_MODELE, &quot;temperature&quot;: 0, &quot;max_tokens&quot;: 5,
+             &quot;chat_template_kwargs&quot;: {&quot;enable_thinking&quot;: False},
+             &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: texte}]}
+    req = urllib.request.Request(JUGE_URL, data=json.dumps(corps).encode(), headers={&quot;Content-Type&quot;: &quot;application/json&quot;})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        sortie = json.loads(r.read())[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;].strip().upper()
+    return sortie.startswith(&quot;OUI&quot;)</code></pre>
+<h2>Captures réelles</h2>
+<ul>
+<li><a href="../../preuves/captures/cmd-ask-plan-odoo.png">cmd-ask-plan-odoo</a></li>
+</ul>
+<ul>
+<li><a href="../../preuves/captures/cmd-ask-plan-nks.png">cmd-ask-plan-nks</a></li>
+</ul>
+<ul>
+<li><a href="../../preuves/captures/cmd-ask-fr.png">cmd-ask-fr</a></li>
+</ul>
+<ul>
+<li><a href="../../preuves/captures/cmd-clarification.png">cmd-clarification</a></li>
+</ul>
+<ul>
+<li><a href="../../preuves/captures/cmd-refus.png">cmd-refus</a></li>
+</ul>
+<ul>
+<li><a href="../../preuves/captures/cmd-metriques.png">cmd-metriques</a></li>
+</ul>
+<p>Mandat, rapport et verdict : <code>00-DIRECTION/phase-3-task.md</code>, <code>phase-3-report.md</code>, <code>phase-3-verdict.md</code>.</p>
+<p><a href="../index.html">Retour à l'index</a></p></article><p><a href="#top">Retour en haut</a></p></main></body></html>

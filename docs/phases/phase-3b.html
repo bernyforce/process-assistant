@@ -1,0 +1,88 @@
+<!doctype html><html lang="fr" data-theme="macos"><head><meta charset="utf-8"><title>Phase 3b : Cockpit et page des modèles</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root,[data-theme=macos]{--bg:#f5f5f7;--fg:#1d1d1f;--card:#fff;--ac:#0058b8;--bd:#d2d2d7;--f:-apple-system,sans-serif;--lk:#0058b8}
+[data-theme=win98]{--bg:#008080;--fg:#000;--card:#c0c0c0;--ac:#000080;--bd:#808080;--f:Tahoma,Arial,sans-serif;--lk:#ffffff}
+[data-theme=winxp]{--bg:#3a6ea5;--fg:#000;--card:#ece9d8;--ac:#0b58d0;--bd:#7a96df;--f:Tahoma,Verdana,sans-serif;--lk:#ffffff}
+[data-theme=linuxmint]{--bg:#e8e8e8;--fg:#2e3436;--card:#fafafa;--ac:#2f6b2f;--bd:#c4c4c4;--f:Ubuntu,sans-serif;--lk:#1d5c1d}
+[data-theme=void]{--bg:#0d1117;--fg:#e6edf3;--card:#161b22;--ac:#58a6ff;--bd:#30363d;--f:system-ui,sans-serif;--lk:#79b8ff}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);margin:0;padding:1rem;line-height:1.55}
+a{color:var(--lk)}main{max-width:62rem;margin:auto}
+article{background:var(--card);border:1px solid var(--bd);padding:1rem 1.4rem;margin:.8rem 0;color:var(--fg)}
+article a{color:var(--ac)}
+pre{background:rgba(127,127,127,.15);padding:.6rem;overflow:auto}code{font-family:ui-monospace,Menlo,monospace}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:.3rem .5rem;text-align:left;vertical-align:top}
+.theme-selector{display:flex;gap:.4rem;flex-wrap:wrap}.theme-selector button{font:inherit;padding:.3rem .7rem;cursor:pointer}
+.theme-selector button.on{outline:2px solid var(--ac)}
+</style><script>(function(){var t='macos';try{t=localStorage.getItem('odtheme')||'macos'}catch(e){}
+document.documentElement.setAttribute('data-theme',t);
+window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
+document.querySelectorAll('.theme-selector button').forEach(function(b){b.classList.toggle('on',b.dataset.t===n)})};
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><div class="theme-selector"><button data-t="win98" onclick="setTheme('win98')">98</button><button data-t="winxp" onclick="setTheme('winxp')">XP</button><button data-t="macos" onclick="setTheme('macos')">Mac</button><button data-t="linuxmint" onclick="setTheme('linuxmint')">Mint</button><button data-t="void" onclick="setTheme('void')">Void</button></div><article><h1>Phase 3b : Cockpit et page des modèles</h1>
+<p><strong>But.</strong> Poser une question dans une page web et voir ou changer les modèles.</p>
+<h2>Commandes</h2>
+<ul>
+<li><code>./rag.sh serve</code> puis http://127.0.0.1:8765</li>
+</ul>
+<ul>
+<li><code>./rejouer.sh 3b</code>.</li>
+</ul>
+<h2>Code déterminant</h2>
+<h3><code>rag/cockpit.py:175-203</code> (basculer)</h3>
+<p>Changer de modèle = réécrire la ligne <code>modele:</code> d'un bloc de modeles.yaml, après sauvegarde, avec trace dans le journal.</p>
+<pre><code>def basculer(role, modele, qui=&quot;cockpit&quot;):
+    &quot;&quot;&quot;Change `modele:` du bloc du rôle dans modeles.yaml (commentaires conservés), sauvegarde horodatée avant.&quot;&quot;&quot;
+    modele = modele.strip()
+    if not re.fullmatch(r&quot;[\w./:@+-]+&quot;, modele):
+        raise ValueError(&quot;nom de modèle invalide&quot;)
+    f = config.fichier_modeles()
+    if role not in config.modeles():
+        raise KeyError(f&quot;rôle inconnu : {role}&quot;)
+    rep = f.parent / &quot;.backups&quot;
+    rep.mkdir(exist_ok=True)
+    sauve = rep / f&quot;{f.name}.bak-{datetime.datetime.now():%Y%m%d-%H%M%S-%f}&quot;
+    shutil.copy2(f, sauve)
+    if sauve.read_bytes() != f.read_bytes():
+        raise RuntimeError(&quot;sauvegarde non conforme, modification annulée&quot;)
+    lignes, dans = f.read_text(encoding=&quot;utf-8&quot;).splitlines(keepends=True), False
+    for i, l in enumerate(lignes):
+        if re.match(r&quot;^\S.*:\s*$&quot;, l):
+            dans = l.split(&quot;:&quot;)[0] == role
+        elif dans and re.match(r&quot;^\s+modele:&quot;, l):
+            lignes[i] = re.sub(r&quot;modele:.*&quot;, f&quot;modele: {modele}&quot;, l.rstrip(&quot;\n&quot;)) + &quot;\n&quot;
+            break
+    else:
+        raise RuntimeError(&quot;ligne modele introuvable&quot;)
+    f.write_text(&quot;&quot;.join(lignes), encoding=&quot;utf-8&quot;)
+    if config.modeles()[role][&quot;modele&quot;] != modele:
+        shutil.copy2(sauve, f)
+        raise RuntimeError(&quot;écriture non conforme, original restauré&quot;)
+    journaliser_modele(role, modele, &quot;bascule&quot;, qui)
+    return str(sauve)</code></pre>
+<h3><code>rag/cockpit.py:243-254</code> (fragment_question)</h3>
+<p>L'onglet Question appelle le module plan et affiche le plan avec ses sources.</p>
+<pre><code>def fragment_question(q=&quot;&quot;):
+    corps = &quot;&quot;
+    if q:
+        try:
+            reg = config.reglages()
+            rep = plan.planifier(q, reg)
+            src = &quot;&quot;.join(f&quot;&lt;li&gt;[{s[&#x27;n&#x27;]}] {html.escape(s[&#x27;fichier&#x27;])}, page {s[&#x27;page&#x27;]}&lt;/li&gt;&quot; for s in rep[&quot;sources&quot;])
+            corps = f&quot;&lt;div class=&#x27;card&#x27;&gt;&lt;h2&gt;Plan ({html.escape(rep[&#x27;date&#x27;])})&lt;/h2&gt;&lt;p style=&#x27;white-space:pre-line&#x27;&gt;{html.escape(rep[&#x27;texte&#x27;])}&lt;/p&gt;&lt;h3&gt;Sources&lt;/h3&gt;&lt;ul&gt;{src or &#x27;&lt;li&gt;aucune&lt;/li&gt;&#x27;}&lt;/ul&gt;&lt;/div&gt;&quot;
+        except Exception as e:
+            corps = f&quot;&lt;div class=&#x27;card&#x27;&gt;&lt;b&gt;Erreur :&lt;/b&gt; {html.escape(str(e))}&lt;/div&gt;&quot;
+    return (f&quot;&lt;form hx-get=&#x27;/fragment/question&#x27; hx-target=&#x27;#contenu&#x27;&gt;&lt;input name=&#x27;q&#x27; value=\&quot;{html.escape(q, quote=True)}\&quot; &quot;
+            f&quot;style=&#x27;width:75%&#x27; autofocus placeholder=&#x27;Votre question&#x27;&gt; &lt;button&gt;Demander&lt;/button&gt;&lt;/form&gt;{corps}&quot;)</code></pre>
+<h2>Captures réelles</h2>
+<ul>
+<li><a href="../../preuves/captures/cockpit-question.png">cockpit-question</a></li>
+</ul>
+<ul>
+<li><a href="../../preuves/captures/cockpit-modeles.png">cockpit-modeles</a></li>
+</ul>
+<ul>
+<li><a href="../../preuves/captures/cockpit-telephone-360.png">cockpit-telephone-360</a></li>
+</ul>
+<ul>
+<li><a href="../../preuves/captures/cmd-modele-une-ligne.png">cmd-modele-une-ligne</a></li>
+</ul>
+<p>Mandat, rapport et verdict : <code>00-DIRECTION/phase-3b-task.md</code>, <code>phase-3b-report.md</code>, <code>phase-3b-verdict.md</code>.</p>
+<p><a href="../index.html">Retour à l'index</a></p></article><p><a href="#top">Retour en haut</a></p></main></body></html>

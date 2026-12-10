@@ -1,0 +1,99 @@
+<!doctype html><html lang="fr" data-theme="macos"><head><meta charset="utf-8"><title>Phase 1 : Module plan et tests</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root,[data-theme=macos]{--bg:#f5f5f7;--fg:#1d1d1f;--card:#fff;--ac:#0058b8;--bd:#d2d2d7;--f:-apple-system,sans-serif;--lk:#0058b8}
+[data-theme=win98]{--bg:#008080;--fg:#000;--card:#c0c0c0;--ac:#000080;--bd:#808080;--f:Tahoma,Arial,sans-serif;--lk:#ffffff}
+[data-theme=winxp]{--bg:#3a6ea5;--fg:#000;--card:#ece9d8;--ac:#0b58d0;--bd:#7a96df;--f:Tahoma,Verdana,sans-serif;--lk:#ffffff}
+[data-theme=linuxmint]{--bg:#e8e8e8;--fg:#2e3436;--card:#fafafa;--ac:#2f6b2f;--bd:#c4c4c4;--f:Ubuntu,sans-serif;--lk:#1d5c1d}
+[data-theme=void]{--bg:#0d1117;--fg:#e6edf3;--card:#161b22;--ac:#58a6ff;--bd:#30363d;--f:system-ui,sans-serif;--lk:#79b8ff}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);margin:0;padding:1rem;line-height:1.55}
+a{color:var(--lk)}main{max-width:62rem;margin:auto}
+article{background:var(--card);border:1px solid var(--bd);padding:1rem 1.4rem;margin:.8rem 0;color:var(--fg)}
+article a{color:var(--ac)}
+pre{background:rgba(127,127,127,.15);padding:.6rem;overflow:auto}code{font-family:ui-monospace,Menlo,monospace}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:.3rem .5rem;text-align:left;vertical-align:top}
+.theme-selector{display:flex;gap:.4rem;flex-wrap:wrap}.theme-selector button{font:inherit;padding:.3rem .7rem;cursor:pointer}
+.theme-selector button.on{outline:2px solid var(--ac)}
+</style><script>(function(){var t='macos';try{t=localStorage.getItem('odtheme')||'macos'}catch(e){}
+document.documentElement.setAttribute('data-theme',t);
+window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
+document.querySelectorAll('.theme-selector button').forEach(function(b){b.classList.toggle('on',b.dataset.t===n)})};
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><div class="theme-selector"><button data-t="win98" onclick="setTheme('win98')">98</button><button data-t="winxp" onclick="setTheme('winxp')">XP</button><button data-t="macos" onclick="setTheme('macos')">Mac</button><button data-t="linuxmint" onclick="setTheme('linuxmint')">Mint</button><button data-t="void" onclick="setTheme('void')">Void</button></div><article><h1>Phase 1 : Module plan et tests</h1>
+<p><strong>But.</strong> Ajouter au RAG de référence le plan numéroté, la version par date et la clarification, avec des tests.</p>
+<h2>Commandes</h2>
+<ul>
+<li><code>.venv/bin/python -m unittest discover -s tests</code> : OK.</li>
+</ul>
+<ul>
+<li><code>./rejouer.sh 1</code>.</li>
+</ul>
+<h2>Code déterminant</h2>
+<h3><code>rag/plan.py:55-63</code> (filtrer_version)</h3>
+<p>Un document n'est gardé que s'il est en vigueur au jour demandé. C'est ce qui fait passer de Odoo à NKS sans bascule manuelle.</p>
+<pre><code>def filtrer_version(resultats, jour, lire=entete_fichier):
+    &quot;&quot;&quot;Retire les passages des documents qui ne sont pas en vigueur au jour demandé ; ajoute r[&#x27;systeme&#x27;].&quot;&quot;&quot;
+    garde = []
+    for r in resultats:
+        e = lire(r[&quot;collection&quot;], r[&quot;relatif&quot;])
+        if en_vigueur(e, jour):
+            r = dict(r, systeme=(e or {}).get(&quot;systeme&quot;, &quot;&quot;))
+            garde.append(r)
+    return garde</code></pre>
+<h3><code>rag/plan.py:72-90</code> (clarification)</h3>
+<p>Si la ligne la plus proche de la question dit « Varies by province » et que la province n'est pas donnée, l'assistant pose une question au lieu de deviner.</p>
+<pre><code>def clarification(question, resultats, n=3):
+    &quot;&quot;&quot;Rend une question de précision si la réponse dépend de la province et que la question ne la donne pas.&quot;&quot;&quot;
+    q = &quot; &quot; + question.lower() + &quot; &quot;
+    if any(p in q for p in PROVINCES):
+        return None
+    if not resultats:
+        return None
+    lignes = [l for r in resultats[:n] for l in re.split(r&quot;\n|(?=\b(?:Step|Étape) \d)&quot;, r[&quot;texte&quot;]) if l.strip()]
+    marquees = [l for l in lignes if any(m in l.lower() for m in MARQUE_PROVINCE)]
+    if not marquees:
+        return None
+    mots = _racines(question)
+    score = {l: len(mots &amp; _racines(l)) for l in lignes}
+    meilleur = max(score.values())
+    if meilleur &gt; 0 and any(score[l] &gt;= meilleur for l in marquees):
+        if langue(question) == &quot;fr&quot;:
+            return &quot;Dans quelle province se trouve votre site : Québec ou Ontario ? La procédure change selon la province.&quot;
+        return &quot;Which province is your site in: Quebec or Ontario? The procedure depends on the province.&quot;
+    return None</code></pre>
+<h3><code>rag/plan.py:97-127</code> (construire)</h3>
+<p>Le modèle reçoit des passages numérotés et doit finir chaque étape par [n]. Le code relie [n] au fichier et à la page.</p>
+<pre><code>def construire(question, resultats, reglages, jour):
+    &quot;&quot;&quot;Plan numéroté à partir des passages déjà filtrés. Chaque étape finit par [n].&quot;&quot;&quot;
+    if not resultats or max(r[&quot;cosinus&quot;] for r in resultats) &lt; reglages[&quot;seuil_refus&quot;]:
+        return _refus()
+    clar = clarification(question, resultats)
+    if clar:
+        return valider(&quot;reponse&quot;, {&quot;texte&quot;: clar, &quot;refus&quot;: False, &quot;clarification&quot;: True, &quot;etapes&quot;: [],
+                                   &quot;sources&quot;: [{&quot;n&quot;: 1, &quot;fichier&quot;: resultats[0][&quot;relatif&quot;], &quot;page&quot;: resultats[0][&quot;page&quot;],
+                                                &quot;collection&quot;: resultats[0][&quot;collection&quot;]}]})
+    contexte = &quot;\n\n&quot;.join(f&quot;[{i}] ({r[&#x27;relatif&#x27;]}, page {r[&#x27;page&#x27;]}) {r[&#x27;texte&#x27;]}&quot; for i, r in enumerate(resultats, start=1))
+    lg = &quot;français&quot; if langue(question) == &quot;fr&quot; else &quot;English&quot;
+    systeme = (f&quot;Tu es un assistant de procédures internes. Réponds en {lg}. Utilise seulement les passages fournis. &quot;
+               &quot;Rends TOUJOURS un plan numéroté (1., 2., 3., ...), une étape par ligne, même si une seule étape suffit ; garde les rôles, formulaires et approbations. &quot;
+               &quot;Termine chaque étape par la référence [n] du passage qui la justifie. N&#x27;invente rien. &quot;
+               f&quot;Si les passages ne couvrent pas la demande, écris exactement : {REFUS}&quot;)
+    msgs = [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: systeme},
+            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Date du jour : {jour}\n\nPassages :\n{contexte}\n\nObjectif : {question}&quot;}]
+    opts = {&quot;temperature&quot;: 0}
+    if client.bloc(&quot;reponse&quot;).get(&quot;fournisseur&quot;) == &quot;local&quot;:
+        opts[&quot;chat_template_kwargs&quot;] = {&quot;enable_thinking&quot;: False}
+    texte = client.chat(&quot;reponse&quot;, msgs, **opts).strip()
+    if REFUS in texte:
+        return _refus()
+    etapes = [l.strip() for l in texte.splitlines() if re.match(r&quot;^\s*\d+[.)]\s&quot;, l)]
+    cites = sorted({int(n) for n in re.findall(r&quot;\[(\d+)\]&quot;, texte) if 1 &lt;= int(n) &lt;= len(resultats)})
+    sources = [{&quot;n&quot;: n, &quot;fichier&quot;: resultats[n - 1][&quot;relatif&quot;], &quot;page&quot;: resultats[n - 1][&quot;page&quot;],
+                &quot;collection&quot;: resultats[n - 1][&quot;collection&quot;], &quot;systeme&quot;: resultats[n - 1].get(&quot;systeme&quot;, &quot;&quot;)}
+               for n in (cites or [1])]
+    passages = [resultats[s[&quot;n&quot;] - 1][&quot;texte&quot;] for s in sources]
+    return valider(&quot;reponse&quot;, {&quot;texte&quot;: texte, &quot;refus&quot;: False, &quot;clarification&quot;: False, &quot;etapes&quot;: etapes, &quot;sources&quot;: sources,
+                               &quot;passages&quot;: passages})</code></pre>
+<h2>Captures réelles</h2>
+<ul>
+<li><a href="../../preuves/captures/cmd-tests.png">cmd-tests</a></li>
+</ul>
+<p>Mandat, rapport et verdict : <code>00-DIRECTION/phase-1-task.md</code>, <code>phase-1-report.md</code>, <code>phase-1-verdict.md</code>.</p>
+<p><a href="../index.html">Retour à l'index</a></p></article><p><a href="#top">Retour en haut</a></p></main></body></html>

@@ -1,0 +1,8 @@
+{
+  "fichier": {"requis": {"collection": "str", "chemin": "str", "relatif": "str", "sha256": "str", "taille": "int", "statut": "str"}},
+  "vision": {"requis": {"texte": "str", "description": "str", "modele": "str"}},
+  "unite": {"requis": {"relatif": "str", "page": "int", "type": "str", "texte": "str"}},
+  "passage": {"requis": {"id": "str", "relatif": "str", "page": "int", "type": "str", "texte": "str"}},
+  "resultat": {"requis": {"id": "str", "collection": "str", "relatif": "str", "page": "int", "type": "str", "texte": "str", "score": "float", "cosinus": "float"}},
+  "reponse": {"requis": {"texte": "str", "refus": "bool", "sources": "list"}}
+}

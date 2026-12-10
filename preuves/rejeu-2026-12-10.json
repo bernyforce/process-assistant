@@ -1,15 +1,137 @@
 {
- "date": "2026-12-10T09:49:58",
+ "date": "2026-12-10T10:04:46",
  "criteres": [
+  {
+   "phase": "0",
+   "critere": "gen_corpus PASS, 9 fichiers, PDF Word JPG",
+   "valeur": "code 0 ; 9 fichiers ; ['.docx', '.jpg', '.pdf']",
+   "resultat": "PASS"
+  },
+  {
+   "phase": "0",
+   "critere": "jeu d'or >= 40 questions, 4 catégories",
+   "valeur": {
+    "texte": 26,
+    "version": 8,
+    "clarification": 4,
+    "hors_corpus": 8
+   },
+   "resultat": "PASS"
+  },
+  {
+   "phase": "0",
+   "critere": "aucune donnée réelle (Kenny, U-Pull) dans le corpus et le jeu",
+   "valeur": [],
+   "resultat": "PASS"
+  },
   {
    "phase": "1",
    "critere": "tests unitaires code 0",
    "valeur": "code 0 ; OK",
    "resultat": "PASS"
+  },
+  {
+   "phase": "2",
+   "critere": "update : traites=0 partout",
+   "valeur": [
+    0
+   ],
+   "resultat": "PASS"
+  },
+  {
+   "phase": "2",
+   "critere": "couverture : fichiers indexés = fichiers du corpus, 0 illisible",
+   "valeur": "9 = 9",
+   "resultat": "PASS"
+  },
+  {
+   "phase": "2",
+   "critere": "toutes les pages lues (14 passages : 10 pages PDF + 3 Word + 1 image)",
+   "valeur": 14,
+   "resultat": "PASS"
+  },
+  {
+   "phase": "3",
+   "critere": "fidelite >= 0.9",
+   "valeur": 1.0,
+   "resultat": "PASS"
+  },
+  {
+   "phase": "3",
+   "critere": "citations_exactes >= 0.95",
+   "valeur": 1.0,
+   "resultat": "PASS"
+  },
+  {
+   "phase": "3",
+   "critere": "refus >= 0.9",
+   "valeur": 1.0,
+   "resultat": "PASS"
+  },
+  {
+   "phase": "3",
+   "critere": "clarification >= 0.8",
+   "valeur": 1.0,
+   "resultat": "PASS"
+  },
+  {
+   "phase": "3",
+   "critere": "mauvaise version Odoo/NKS = 0",
+   "valeur": 0,
+   "resultat": "PASS"
+  },
+  {
+   "phase": "3",
+   "critere": "plan numéroté >= 0,95",
+   "valeur": 1.0,
+   "resultat": "PASS"
+  },
+  {
+   "phase": "3b",
+   "critere": "test_cockpit code 0",
+   "valeur": "code 0",
+   "resultat": "PASS"
+  },
+  {
+   "phase": "6",
+   "critere": "export code 0",
+   "valeur": "{\"export\": \"/private/var/folders/sm/l4mlp9mj4sqg28sl7qrbyx080000gn/T/rejeu-mig-qzcplb83/rag.tar.gz\", \"fichiers\": 5}",
+   "resultat": "PASS"
+  },
+  {
+   "phase": "6",
+   "critere": "gitleaks 0 fuite",
+   "valeur": "1mscanned ~477920 bytes (477.92 KB) in 78ms\u001b[0m\n\u001b[90m10:04AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m",
+   "resultat": "PASS"
   }
  ],
  "phases": {
+  "0": {
+   "obtenu": "PASS",
+   "attendu": "PASS",
+   "conforme": true
+  },
   "1": {
+   "obtenu": "PASS",
+   "attendu": "PASS",
+   "conforme": true
+  },
+  "2": {
+   "obtenu": "PASS",
+   "attendu": "PASS",
+   "conforme": true
+  },
+  "3": {
+   "obtenu": "PASS",
+   "attendu": "PASS",
+   "conforme": true
+  },
+  "3b": {
+   "obtenu": "PASS",
+   "attendu": "PASS",
+   "conforme": true
+  },
+  "6": {
    "obtenu": "PASS",
    "attendu": "PASS",
    "conforme": true

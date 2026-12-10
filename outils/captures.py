@@ -40,8 +40,10 @@ def luminance(png):
     try:
         from PIL import Image, ImageStat
         return round(ImageStat.Stat(Image.open(png).convert("L")).mean[0], 1)
-    except Exception:
-        return None
+    except ImportError:
+        r = subprocess.run([str(R / ".venv/bin/python"), "-c", "import sys;from PIL import Image,ImageStat;print(round(ImageStat.Stat(Image.open(sys.argv[1]).convert('L')).mean[0],1))", str(png)],
+                           capture_output=True, text=True)
+        return float(r.stdout) if r.returncode == 0 else None
 
 
 def port_libre():
@@ -91,7 +93,7 @@ def main():
         srv.terminate()
     for e in index:
         e["luminance"] = luminance(R / e["fichier"])
-    ok = all((e["luminance"] or 0) > 10 for e in index) and all(e.get("code", 0) in (0, 1) for e in index)
+    ok = all((e["luminance"] or 0) > 10 for e in index) and all((e.get("code") or 0) in (0, 1) for e in index)
     (OUT / "index.json").write_text(json.dumps({"date": datetime.datetime.now().isoformat(timespec="seconds"), "captures": index,
                                                 "verdict": "PASS" if ok else "FAIL"}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(("PASS" if ok else "FAIL"), len(index), "captures")

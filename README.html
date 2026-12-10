@@ -1,14 +1,67 @@
-<!doctype html><html lang="fr" data-theme="macos"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Process Assistant</title><style>:root{--bg:#f5f5f7;--fg:#1d1d1f;--card:#fff;--acc:#0066cc;--bd:#d2d2d7;--f:-apple-system,system-ui,sans-serif}
-[data-theme=win98]{--bg:#008080;--fg:#000;--card:#c0c0c0;--acc:#000080;--bd:#808080;--f:"MS Sans Serif",Tahoma,sans-serif}
-[data-theme=winxp]{--bg:#3a6ea5;--fg:#000;--card:#ece9d8;--acc:#0a246a;--bd:#7f9db9;--f:Tahoma,sans-serif}
-[data-theme=linuxmint]{--bg:#f2f2f2;--fg:#303030;--card:#fff;--acc:#5aa02c;--bd:#ccc;--f:Ubuntu,sans-serif}
-[data-theme=void]{--bg:#0b0d12;--fg:#e8eaf0;--card:#151922;--acc:#7cc4ff;--bd:#2a3140;--f:system-ui,sans-serif}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f)}main{max-width:900px;margin:0 auto;padding:16px;background:var(--card)}
-a{color:var(--acc)}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:6px;text-align:left}
-.theme-selector{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.theme-selector button{padding:6px 10px}code{background:rgba(127,127,127,.15);padding:1px 4px}</style>
-<script>function T(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('odtheme',t)}catch(e){}}try{var s=localStorage.getItem('odtheme');if(s)document.documentElement.dataset.theme=s}catch(e){}</script></head>
-<body><main id="top"><div class="theme-selector"><button onclick="T('win98')">🪟 98</button><button onclick="T('winxp')">🐬 XP</button><button onclick="T('macos')">🍎 Mac</button><button onclick="T('linuxmint')">🍃 Mint</button><button onclick="T('void')">🌌 Void</button></div><p><a href="document-cadre.html">Document cadre</a> · <a href="cahier-des-charges.html">Cahier des charges</a> · <a href="plan-jalons.html">Plan par jalons</a> · <a href="checklist-conformite.html">Checklist de conformité</a></p><h1>Process Assistant</h1>
-<p>Projet test : assistant qui transforme un objectif en plan pas à pas sourcé, à partir de documents SharePoint fictifs.</p>
-<h2>Documents d&#x27;initialisation</h2>
-<ul><li><a href="document-cadre.html">Document cadre : Process Assistant</a></li><li><a href="cahier-des-charges.html">Cahier des charges : Process Assistant</a></li><li><a href="plan-jalons.html">Plan par jalons : Process Assistant</a></li><li><a href="checklist-conformite.html">Checklist de conformité : Process Assistant</a></li></ul>
-<p><a href="#top">↑ Retour en haut</a></p></main></body></html>
+<!doctype html><html lang="fr" data-theme="macos"><head><meta charset="utf-8"><title>Process Assistant</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root,[data-theme=macos]{--bg:#f5f5f7;--fg:#1d1d1f;--card:#fff;--ac:#0058b8;--bd:#d2d2d7;--f:-apple-system,sans-serif;--lk:#0058b8}
+[data-theme=win98]{--bg:#008080;--fg:#000;--card:#c0c0c0;--ac:#000080;--bd:#808080;--f:Tahoma,Arial,sans-serif;--lk:#ffffff}
+[data-theme=winxp]{--bg:#3a6ea5;--fg:#000;--card:#ece9d8;--ac:#0b58d0;--bd:#7a96df;--f:Tahoma,Verdana,sans-serif;--lk:#ffffff}
+[data-theme=linuxmint]{--bg:#e8e8e8;--fg:#2e3436;--card:#fafafa;--ac:#2f6b2f;--bd:#c4c4c4;--f:Ubuntu,sans-serif;--lk:#1d5c1d}
+[data-theme=void]{--bg:#0d1117;--fg:#e6edf3;--card:#161b22;--ac:#58a6ff;--bd:#30363d;--f:system-ui,sans-serif;--lk:#79b8ff}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);margin:0;padding:1rem;line-height:1.55}
+a{color:var(--lk)}main{max-width:62rem;margin:auto}
+article{background:var(--card);border:1px solid var(--bd);padding:1rem 1.4rem;margin:.8rem 0;color:var(--fg)}
+article a{color:var(--ac)}
+pre{background:rgba(127,127,127,.15);padding:.6rem;overflow:auto}code{font-family:ui-monospace,Menlo,monospace}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:.3rem .5rem;text-align:left;vertical-align:top}
+.theme-selector{display:flex;gap:.4rem;flex-wrap:wrap}.theme-selector button{font:inherit;padding:.3rem .7rem;cursor:pointer}
+.theme-selector button.on{outline:2px solid var(--ac)}
+</style><script>(function(){var t='macos';try{t=localStorage.getItem('odtheme')||'macos'}catch(e){}
+document.documentElement.setAttribute('data-theme',t);
+window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
+document.querySelectorAll('.theme-selector button').forEach(function(b){b.classList.toggle('on',b.dataset.t===n)})};
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><div class="theme-selector"><button data-t="win98" onclick="setTheme('win98')">98</button><button data-t="winxp" onclick="setTheme('winxp')">XP</button><button data-t="macos" onclick="setTheme('macos')">Mac</button><button data-t="linuxmint" onclick="setTheme('linuxmint')">Mint</button><button data-t="void" onclick="setTheme('void')">Void</button></div><article><h1>Process Assistant</h1>
+<p><a href="https://colab.research.google.com/assets/colab-badge.svg">![Open In Colab</a>](https://colab.research.google.com/github/bernyforce/process-assistant/blob/main/notebooks/process-assistant.ipynb)</p>
+<p>Le Process Assistant transforme un objectif, par exemple « comment fermer la caisse ? », en plan numéroté.</p>
+<p>Chaque étape cite le fichier et la page du document SharePoint d'où elle vient.</p>
+<p>Il refuse les questions hors des documents, pose une question quand la réponse dépend de la province, et choisit la version Odoo ou NKS selon la date.</p>
+<p>Les documents du dossier <code>corpus-fictif/SharePoint</code> sont inventés (entreprise fictive Maplewood Auto Recycling) : aucune donnée réelle.</p>
+<h2>Installation sur une machine cible</h2>
+<ul>
+<li>Installer les outils système : <code>tesseract</code> (avec le français), <code>poppler</code>, <code>python3</code>, et <code>soffice</code> si vous voulez refabriquer les documents Word.</li>
+</ul>
+<ul>
+<li>Démarrer Ollama avec <code>bge-m3</code> (port 11434) et un serveur de modèle compatible OpenAI sur le port 8000 (voir <code>rag/README.md</code>).</li>
+</ul>
+<ul>
+<li><code>git clone https://github.com/bernyforce/process-assistant.git &amp;&amp; cd process-assistant</code></li>
+</ul>
+<ul>
+<li><code>./install.sh</code> : la dernière ligne doit dire <code>PASS</code>.</li>
+</ul>
+<ul>
+<li><code>./rejouer.sh tout</code> : branche le corpus fictif, rejoue chaque phase, code 0 si tout est PASS.</li>
+</ul>
+<h2>Utiliser</h2>
+<ul>
+<li><code>./rag.sh ask "How do I close the cash register?" --date 2027-04-15</code> : plan sourcé, version NKS.</li>
+</ul>
+<ul>
+<li><code>./rag.sh serve</code> puis http://127.0.0.1:8765 : cockpit (onglets Question et Modèles, 5 thèmes).</li>
+</ul>
+<ul>
+<li>Changer de modèle : une seule ligne <code>modele:</code> du bloc <code>reponse</code> dans <code>modeles.yaml</code>.</li>
+</ul>
+<h2>Passer aux vrais documents</h2>
+<ul>
+<li><code>./rag.sh disconnect corpus-fictif/SharePoint</code></li>
+</ul>
+<ul>
+<li><code>./rag.sh connect "&lt;dossier des vrais documents&gt;"</code> puis <code>./rag.sh update</code>.</li>
+</ul>
+<h2>Documentation</h2>
+<ul>
+<li><a href="REJOUER.html">Rejouer pas à pas</a> et <a href="docs/index.html">index de la documentation</a> (phases, modules, carte des fichiers).</li>
+</ul>
+<ul>
+<li>Mesures officielles : <code>00-DIRECTION/phase-3-verdict.md</code>. Plan : <code>00-DIRECTION/phase-0-task.md</code>.</li>
+</ul>
+<ul>
+<li>Documents d'initialisation : <a href="document-cadre.html">cadre</a>, <a href="cahier-des-charges.html">cahier des charges</a>, <a href="plan-jalons.html">jalons</a>, <a href="checklist-conformite.html">conformité</a>.</li>
+</ul></article><p><a href="#top">Retour en haut</a></p></main></body></html>

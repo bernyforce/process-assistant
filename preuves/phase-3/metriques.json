@@ -1,13 +1,13 @@
 {
  "n_questions": 46,
  "n_avec_source": 34,
- "fidelite": 0.9118,
+ "fidelite": 1.0,
  "citations_exactes": 1.0,
- "plan_numerote": 0.5294,
+ "plan_numerote": 1.0,
  "refus": 1.0,
- "clarification": 0.5,
+ "clarification": 1.0,
  "mauvaise_version": 0,
- "temps_moyen_s": 3.1796,
- "temps_p95_s": 6.8133,
+ "temps_moyen_s": 3.3696,
+ "temps_p95_s": 5.4464,
  "erreurs": 0
 }

@@ -1,0 +1,2 @@
+{"n_questions": 46, "n_avec_source": 34, "fidelite": 1.0, "citations_exactes": 1.0, "plan_numerote": 1.0, "refus": 1.0, "clarification": 1.0, "mauvaise_version": 0, "temps_moyen_s": 3.3696, "temps_p95_s": 5.4464, "erreurs": 0}
+.venv/bin/python outils/evaluer.py --jeu preuves/phase-0/jeu-or.csv --sortie   3.88s user 1.38s system 2% cpu 3:37.61 total

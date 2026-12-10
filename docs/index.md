@@ -6,11 +6,11 @@ Assistant qui transforme un objectif en plan pas à pas, chaque étape citant le
 
 | Mesure | Valeur | Seuil |
 |---|---|---|
-| Fidélité | 0.9118 | ≥ 0,90 |
+| Fidélité | 1.0 | ≥ 0,90 |
 | Citations exactes | 1.0 | ≥ 0,95 |
 | Refus hors corpus | 1.0 | ≥ 0,90 |
-| Clarification | 0.5 | ≥ 0,80 |
-| Plan numéroté | 0.5294 | ≥ 0,95 |
+| Clarification | 1.0 | ≥ 0,80 |
+| Plan numéroté | 1.0 | ≥ 0,95 |
 | Mauvaise version Odoo/NKS | 0 | 0 |
 
 ## Pages

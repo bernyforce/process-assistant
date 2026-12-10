@@ -5,10 +5,25 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | Fichier | Rôle |
 |---|---|
 | `.gitignore` | Fichiers exclus de git (index, .venv, sauvegardes). |
+| `00-DIRECTION/phase-0-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-0-task.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-0-verdict.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-1-report.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-1-task.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-1-verdict.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-2-report.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-2-task.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-2-verdict.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-3-report.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-3-task.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-3-verdict.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-3b-report.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-3b-task.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-3b-verdict.md` | Mandat, rapport ou verdict de phase. |
 | `AGENTS.md` | Consignes pour tout agent qui reprend le dépôt. |
 | `README.html` | README en HTML 5 thèmes. |
 | `README.md` | Point d'entrée : installation, badge Colab, liens. |
+| `REJOUER.md` | Pas à pas pour rejouer chaque phase avec la sortie attendue. |
 | `cahier-des-charges.html` | Version HTML du document du même nom. |
 | `cahier-des-charges.md` | Exigences F1 à F12 et seuils mesurables : fait foi. |
 | `checklist-conformite.html` | Version HTML du document du même nom. |

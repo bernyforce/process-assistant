@@ -1,0 +1,114 @@
+[NbConvertApp] Converting notebook notebooks/process-assistant.ipynb to notebook
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/bin/jupyter-nbconvert", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/jupyter_core/application.py", line 284, in launch_instance
+    super().launch_instance(argv=argv, **kwargs)
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/traitlets/config/application.py", line 1080, in launch_instance
+    app.start()
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/nbconvert/nbconvertapp.py", line 420, in start
+    self.convert_notebooks()
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/nbconvert/nbconvertapp.py", line 597, in convert_notebooks
+    self.convert_single_notebook(notebook_filename)
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/nbconvert/nbconvertapp.py", line 563, in convert_single_notebook
+    output, resources = self.export_single_notebook(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/nbconvert/nbconvertapp.py", line 487, in export_single_notebook
+    output, resources = self.exporter.from_filename(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/nbconvert/exporters/exporter.py", line 201, in from_filename
+    return self.from_file(f, resources=resources, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/nbconvert/exporters/exporter.py", line 220, in from_file
+    return self.from_notebook_node(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/nbconvert/exporters/notebook.py", line 36, in from_notebook_node
+    nb_copy, resources = super().from_notebook_node(nb, resources, **kw)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/nbconvert/exporters/exporter.py", line 154, in from_notebook_node
+    nb_copy, resources = self._preprocess(nb_copy, resources)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/nbconvert/exporters/exporter.py", line 353, in _preprocess
+    nbc, resc = preprocessor(nbc, resc)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/nbconvert/preprocessors/base.py", line 48, in __call__
+    return self.preprocess(nb, resources)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/nbconvert/preprocessors/execute.py", line 103, in preprocess
+    self.preprocess_cell(cell, resources, index)
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/nbconvert/preprocessors/execute.py", line 124, in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bf/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f642-4e0c-a822-ccd893fe470f/scratchpad/nbenv/lib/python3.11/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+%%bash
+set -e -o pipefail
+mkdir -p "$PA_NB_TRAVAIL" && cd "$PA_NB_TRAVAIL"
+if [ -n "$PA_NB_SOURCE" ]; then
+  rsync -a --delete --exclude .venv --exclude data --exclude .backups --exclude dossiers.yaml "$PA_NB_SOURCE/" process-assistant/
+else
+  test -d process-assistant
+  apt-get -qq update >/dev/null && apt-get -qq install -y tesseract-ocr tesseract-ocr-fra poppler-utils zstd python3-venv "python$(python3 -c 'import sys;print("%d.%d"%sys.version_info[:2])')-venv" >/dev/null
+  command -v ollama >/dev/null || (curl -fsSL https://ollama.com/install.sh | sh >/dev/null)
+fi
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || echo "pas de GPU (mode local CPU)"
+curl -s -o /dev/null http://127.0.0.1:11434/api/tags || (nohup ollama serve >"$PA_NB_TRAVAIL/ollama.log" 2>&1 &)
+curl -s -o /dev/null http://127.0.0.1:$PA_NB_PORT/api/tags || (OLLAMA_HOST=127.0.0.1:$PA_NB_PORT nohup ollama serve >"$PA_NB_TRAVAIL/ollama-$PA_NB_PORT.log" 2>&1 &)
+sleep 5
+ollama pull bge-m3 >/dev/null 2>&1 && ollama pull "$PETIT" >/dev/null 2>&1 && echo "modèles téléchargés : bge-m3, $PETIT"
+cd process-assistant && ( [ -x .venv/bin/pip ] || python3 -m venv --clear .venv ) && ./install.sh 2>&1 | grep -v -e notice -e 'pip install'
+------------------
+
+----- stderr -----
+bash: line 10: nvidia-smi: command not found
+----- stdout -----
+pas de GPU (mode local CPU)
+----- stdout -----
+== Environnement Python (.venv)
+[31mERROR: Cannot install pillow==11.3.0 and pillow==13.0.0 because
+----- stdout -----
+ these package versions have conflicting dependencies.[0m[31m
+[0m[31mERROR: ResolutionImpossible
+----- stdout -----
+: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency
+----- stdout -----
+-conflicts[0m[31m
+[0m
+== Outils système (tesseract, pdftoppm, soffice)
+== Modèle d'embeddings (
+----- stdout -----
+Ollama)
+== Blocs de modeles.yaml
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <mo
+----- stdout -----
+dule>
+  File "/private/tmp/claude-501/-Users-bf-orca-workspaces-process-assistant-seaslug/53f252c5-f
+----- stdout -----
+642-4e0c-a822-ccd893fe470f/scratchpad/nbtravail/process-assistant/rag/config.py", line 9, in <module
+----- stdout -----
+>
+    import yaml
+ModuleNotFoundError: No module named 'yaml'
+FAIL
+------------------
+
+[31m---------------------------------------------------------------------------[39m
+[31mCalledProcessError[39m                        Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[2][39m[32m, line 1[39m
+[32m----> [39m[32m1[39m get_ipython().run_cell_magic([33m'bash'[39m, [33m''[39m, [33m'set -e -o pipefail\nmkdir -p "$PA_NB_TRAVAIL" && cd "$PA_NB_TRAVAIL"\nif [ -n "$PA_NB_SOURCE" ]; then\n  rsync -a --delete --exclude .venv --exclude data --exclude .backups --exclude dossiers.yaml "$PA_NB_SOURCE/" process-assistant/\nelse\n  test -d process-assistant\n  apt-get -qq update >/dev/null && apt-get -qq install -y tesseract-ocr tesseract-ocr-fra poppler-utils zstd python3-venv "python$(python3 -c \'import sys;print("%d.%d"%sys.version_info[:2])\')-venv" >/dev/null\n  command -v ollama >/dev/null || (curl -fsSL https://ollama.com/install.sh | sh >/dev/null)\nfi\nnvidia-smi --query-gpu=name,memory.total --format=csv,noheader || echo "pas de GPU (mode local CPU)"\ncurl -s -o /dev/null http://127.0.0.1:11434/api/tags || (nohup ollama serve >"$PA_NB_TRAVAIL/ollama.log" 2>&1 &)\ncurl -s -o /dev/null http://127.0.0.1:$PA_NB_PORT/api/tags || (OLLAMA_HOST=127.0.0.1:$PA_NB_PORT nohup ollama serve >"$PA_NB_TRAVAIL/ollama-$PA_NB_PORT.log" 2>&1 &)\nsleep 5\nollama pull bge-m3 >/dev/null 2>&1 && ollama pull "$PETIT" >/dev/null 2>&1 && echo "modèles téléchargés : bge-m3, $PETIT"\ncd process-assistant && ( [ -x .venv/bin/pip ] || python3 -m venv --clear .venv ) && ./install.sh 2>&1 | grep -v -e notice -e \'pip install\'\n'[39m)
+
+[31mCalledProcessError[39m: Command 'b'set -e -o pipefail\nmkdir -p "$PA_NB_TRAVAIL" && cd "$PA_NB_TRAVAIL"\nif [ -n "$PA_NB_SOURCE" ]; then\n  rsync -a --delete --exclude .venv --exclude data --exclude .backups --exclude dossiers.yaml "$PA_NB_SOURCE/" process-assistant/\nelse\n  test -d process-assistant\n  apt-get -qq update >/dev/null && apt-get -qq install -y tesseract-ocr tesseract-ocr-fra poppler-utils zstd python3-venv "python$(python3 -c \'import sys;print("%d.%d"%sys.version_info[:2])\')-venv" >/dev/null\n  command -v ollama >/dev/null || (curl -fsSL https://ollama.com/install.sh | sh >/dev/null)\nfi\nnvidia-smi --query-gpu=name,memory.total --format=csv,noheader || echo "pas de GPU (mode local CPU)"\ncurl -s -o /dev/null http://127.0.0.1:11434/api/tags || (nohup ollama serve >"$PA_NB_TRAVAIL/ollama.log" 2>&1 &)\ncurl -s -o /dev/null http://127.0.0.1:$PA_NB_PORT/api/tags || (OLLAMA_HOST=127.0.0.1:$PA_NB_PORT nohup ollama serve >"$PA_NB_TRAVAIL/ollama-$PA_NB_PORT.log" 2>&1 &)\nsleep 5\nollama pull bge-m3 >/dev/null 2>&1 && ollama pull "$PETIT" >/dev/null 2>&1 && echo "mod\xc3\xa8les t\xc3\xa9l\xc3\xa9charg\xc3\xa9s : bge-m3, $PETIT"\ncd process-assistant && ( [ -x .venv/bin/pip ] || python3 -m venv --clear .venv ) && ./install.sh 2>&1 | grep -v -e notice -e \'pip install\'\n'' returned non-zero exit status 1.
+
+rc=1

@@ -1,0 +1,108 @@
+{
+ "date": "2026-12-10T10:04:56",
+ "captures": [
+  {
+   "nom": "structure-fichiers",
+   "commande": "find corpus-fictif rag outils -type f -not -path '*/__pycache__/*' | sort",
+   "code": 0,
+   "fichier": "preuves/captures/structure-fichiers.png",
+   "luminance": 22.5
+  },
+  {
+   "nom": "cmd-connect",
+   "commande": "./rag.sh connect corpus-fictif/SharePoint",
+   "code": 0,
+   "fichier": "preuves/captures/cmd-connect.png",
+   "luminance": 16.9
+  },
+  {
+   "nom": "cmd-update",
+   "commande": "./rag.sh update",
+   "code": 0,
+   "fichier": "preuves/captures/cmd-update.png",
+   "luminance": 16.8
+  },
+  {
+   "nom": "cmd-ask-plan-odoo",
+   "commande": "./rag.sh ask 'How do I close the cash register?' --date 2026-12-10",
+   "code": 0,
+   "fichier": "preuves/captures/cmd-ask-plan-odoo.png",
+   "luminance": 18.4
+  },
+  {
+   "nom": "cmd-ask-plan-nks",
+   "commande": "./rag.sh ask 'How do I close the cash register?' --date 2027-04-15",
+   "code": 0,
+   "fichier": "preuves/captures/cmd-ask-plan-nks.png",
+   "luminance": 18.3
+  },
+  {
+   "nom": "cmd-ask-fr",
+   "commande": "./rag.sh ask \"Que faire en cas de déversement d'huile ?\"",
+   "code": 0,
+   "fichier": "preuves/captures/cmd-ask-fr.png",
+   "luminance": 17.5
+  },
+  {
+   "nom": "cmd-clarification",
+   "commande": "./rag.sh ask 'Which tax forms does a new hire fill?'",
+   "code": 0,
+   "fichier": "preuves/captures/cmd-clarification.png",
+   "luminance": 17.0
+  },
+  {
+   "nom": "cmd-refus",
+   "commande": "./rag.sh ask 'What is the vacation policy for managers?'",
+   "code": 0,
+   "fichier": "preuves/captures/cmd-refus.png",
+   "luminance": 16.5
+  },
+  {
+   "nom": "cmd-tests",
+   "commande": ".venv/bin/python -m unittest discover -s tests 2>&1 | tail -n 3",
+   "code": 0,
+   "fichier": "preuves/captures/cmd-tests.png",
+   "luminance": 16.3
+  },
+  {
+   "nom": "cmd-metriques",
+   "commande": "cat preuves/phase-3/metriques.json",
+   "code": 0,
+   "fichier": "preuves/captures/cmd-metriques.png",
+   "luminance": 17.2
+  },
+  {
+   "nom": "cmd-modele-une-ligne",
+   "commande": "grep -n -A3 '^reponse:' modeles.yaml",
+   "code": 0,
+   "fichier": "preuves/captures/cmd-modele-une-ligne.png",
+   "luminance": 16.7
+  },
+  {
+   "nom": "cmd-rejouer",
+   "commande": "./rejouer.sh tout 2>&1 | tail -n 8",
+   "code": 0,
+   "fichier": "preuves/captures/cmd-rejouer.png",
+   "luminance": 17.7
+  },
+  {
+   "nom": "cockpit-question",
+   "url": "http://127.0.0.1:64253/",
+   "fichier": "preuves/captures/cockpit-question.png",
+   "luminance": 243.9
+  },
+  {
+   "nom": "cockpit-modeles",
+   "url": "http://127.0.0.1:64253/ (onglet Modèles)",
+   "fichier": "preuves/captures/cockpit-modeles.png",
+   "luminance": 247.5
+  },
+  {
+   "nom": "cockpit-telephone-360",
+   "largeur_defilement": 360,
+   "fichier": "preuves/captures/cockpit-telephone-360.png",
+   "luminance": 240.8
+  }
+ ],
+ "verdict": "PASS"
+}

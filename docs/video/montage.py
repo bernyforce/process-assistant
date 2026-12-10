@@ -231,7 +231,7 @@ def enregistrer_clip(pw, nom):
             p.wait_for_timeout(2500)
         p.get_by_role("button", name="Question", exact=True).click()
         p.wait_for_timeout(1500)
-        p.fill("input[name=q]", "Quel thème est sélectionné dans theme_win98.png ?")
+        p.fill("input[name=q]", "How do I close the cash register?")
         p.wait_for_timeout(3000)
         ctx.close()
         nav.close()

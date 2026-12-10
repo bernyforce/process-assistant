@@ -1,0 +1,4 @@
+$ ./rejouer.sh 3
+phase 3 : obtenu PASS, attendu PASS
+OK /Users/bf/orca/workspaces/process-assistant/seaslug/docs/video/sortie/copie/preuves/rejeu-2026-12-10.json
+(code 0, 0.0 s)

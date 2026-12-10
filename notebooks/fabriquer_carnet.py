@@ -38,8 +38,8 @@ Chaque étape cite le fichier et la page du document SharePoint d'où elle vient
 
 md("""## Installation comme sur une machine cible
 
-Le dépôt est privé. Pour le cloner, ajoutez dans Colab (icône clé, Secrets) un secret `GITHUB_TOKEN` : jeton GitHub en lecture seule limité à ce dépôt.
-Le jeton n'est jamais affiché ni écrit sur disque : il passe seulement dans l'environnement du processus git.
+Le dépôt est public : le clonage marche sans rien configurer.
+Si le dépôt redevient privé, ajoutez dans Colab (icône clé, Secrets) un jeton GitHub en lecture seule, limité à ce dépôt, sous le nom attendu par la cellule suivante. Le jeton n'est jamais affiché ni écrit sur disque.
 
 Ensuite : outils système (tesseract, poppler), Ollama, modèles (`bge-m3` et un petit modèle de réponse), puis `install.sh`.""")
 code("""import os, subprocess
@@ -60,10 +60,10 @@ if not SOURCE and not os.path.isdir(DEPOT):
         os.chmod(aide, 0o700)
         env["GIT_ASKPASS"] = aide
     except Exception as e:
-        print("pas de secret GITHUB_TOKEN :", type(e).__name__)
+        print("clonage sans jeton (", type(e).__name__, ")")
     r = subprocess.run(["git", "clone", "-q", "https://github.com/bernyforce/process-assistant.git", DEPOT],
                        env=env, capture_output=True, text=True)
-    print("clonage :", "OK" if r.returncode == 0 else "ÉCHEC (dépôt privé : ajoutez le secret GITHUB_TOKEN)")
+    print("clonage :", "OK" if r.returncode == 0 else "ÉCHEC (vérifiez l'accès au dépôt)")
 print("dépôt :", DEPOT, "| port réponse :", PORT, "| modèle :", PETIT)""")
 code("""%%bash
 set -e -o pipefail

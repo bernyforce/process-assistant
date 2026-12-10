@@ -1,0 +1,56 @@
+[
+ {
+  "scene": 1,
+  "titre": "Scène 1 : Phase 0, le corpus fictif et le jeu d'or",
+  "debut_s": 0.0,
+  "fin_s": 58.07
+ },
+ {
+  "scene": 2,
+  "titre": "Scène 2 : Phase 1, le module plan",
+  "debut_s": 58.07,
+  "fin_s": 107.53
+ },
+ {
+  "scene": 3,
+  "titre": "Scène 3 : Phase 2, brancher le dossier SharePoint",
+  "debut_s": 107.53,
+  "fin_s": 151.57
+ },
+ {
+  "scene": 4,
+  "titre": "Scène 4 : Phase 3, des plans sourcés",
+  "debut_s": 151.57,
+  "fin_s": 191.37
+ },
+ {
+  "scene": 5,
+  "titre": "Scène 5 : Phase 3, la mesure",
+  "debut_s": 191.37,
+  "fin_s": 241.65
+ },
+ {
+  "scene": 6,
+  "titre": "Scène 6 : Phase 3b, le cockpit",
+  "debut_s": 241.65,
+  "fin_s": 280.41
+ },
+ {
+  "scene": 7,
+  "titre": "Scène 7 : Phase 4, l'explicabilité",
+  "debut_s": 280.41,
+  "fin_s": 340.08
+ },
+ {
+  "scene": 8,
+  "titre": "Scène 8 : Phase 6, la migration",
+  "debut_s": 340.08,
+  "fin_s": 382.68
+ },
+ {
+  "scene": 9,
+  "titre": "Scène 9 : Ce qu'il reste à faire",
+  "debut_s": 382.68,
+  "fin_s": 415.44
+ }
+]

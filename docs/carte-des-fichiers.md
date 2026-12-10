@@ -20,6 +20,13 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `00-DIRECTION/phase-3b-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-3b-task.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-3b-verdict.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-4-report.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-4-task.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-4-verdict.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-5-task.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-6-report.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-6-task.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-6-verdict.md` | Mandat, rapport ou verdict de phase. |
 | `AGENTS.md` | Consignes pour tout agent qui reprend le dépôt. |
 | `README.html` | README en HTML 5 thèmes. |
 | `README.md` | Point d'entrée : installation, badge Colab, liens. |
@@ -53,6 +60,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `outils/gen-init-docs.py` | Génère les documents d'initialisation MD et HTML. |
 | `outils/gen_corpus.py` | DÉTERMINANT : fabrique le corpus SharePoint 100 % fictif. |
 | `outils/gitleaks.toml` | Configuration gitleaks. |
+| `outils/planches.py` | Fichier du projet. |
 | `outils/rejouer.py` | Contrôles rejouables par phase, verdict attendu. |
 | `plan-jalons.html` | Version HTML du document du même nom. |
 | `plan-jalons.md` | Jalons J0 à J7 du produit complet : fait foi. |

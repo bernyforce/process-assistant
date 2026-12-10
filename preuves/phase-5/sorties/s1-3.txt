@@ -1,0 +1,11 @@
+$ find corpus-fictif -type f | sort
+corpus-fictif/SharePoint/Achats-Buying/ACH-104 Buying a Vehicle from a Customer.docx
+corpus-fictif/SharePoint/Caisse-POS/CAISSE-103 Remboursement client.jpg
+corpus-fictif/SharePoint/Caisse-POS/POS-CSH-003 Cash Closing Odoo.pdf
+corpus-fictif/SharePoint/Caisse-POS/POS-CSH-004 Cash Closing NKS.pdf
+corpus-fictif/SharePoint/RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf
+corpus-fictif/SharePoint/RH-HR/RH-ACC-101 Accueil employe saisonnier.docx
+corpus-fictif/SharePoint/Securite-Yard/COUR-SEC-102 Vidange des fluides.pdf
+corpus-fictif/SharePoint/Securite-Yard/YRD-SAF-002 Yard Safety Procedure.docx
+corpus-fictif/SharePoint/Securite-Yard/YRD-SAF-005 Battery Handling.pdf
+(code 0, 0.0 s)

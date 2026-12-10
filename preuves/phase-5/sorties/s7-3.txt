@@ -1,0 +1,6 @@
+$ python3 outils/docs_pa.py --verif
+carte complète : PASS
+liens internes : PASS
+HTML 5 thèmes + retour en haut : PASS 29 pages
+VERDICT PASS
+(code 0, 0.1 s)

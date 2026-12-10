@@ -1,0 +1,387 @@
+1
+00:00:00,000 --> 00:00:01,804
+Voici le Process Assistant.
+
+2
+00:00:01,804 --> 00:00:08,955
+C'est un outil qui transforme un objectif, par exemple fermer la caisse, en plan numéroté, étape par étape.
+
+3
+00:00:08,955 --> 00:00:15,036
+Chaque étape cite le document d'où elle vient, avec le nom du fichier et le numéro de page.
+
+4
+00:00:15,036 --> 00:00:22,454
+Pour construire sans toucher aux vraies données, j'ai inventé une entreprise fictive, Maplewood Auto Recycling.
+
+5
+00:00:22,454 --> 00:00:31,542
+Ses documents imitent un dossier SharePoint : des PDF, un PDF scanné, des fichiers Word et une photo d'écran, en anglais et en français.
+
+6
+00:00:31,542 --> 00:00:37,757
+Il y a neuf documents en tout : ressources humaines, sécurité dans la cour, caisse et achats.
+
+7
+00:00:37,757 --> 00:00:39,695
+J'ai aussi écrit un jeu d'or.
+
+8
+00:00:39,695 --> 00:00:45,709
+C'est une liste de quarante-six questions avec la bonne réponse, fixée avant toute mesure.
+
+9
+00:00:45,709 --> 00:00:54,330
+Elle contient des questions simples, des questions qui dépendent de la date, des questions ambiguës, et des questions hors sujet.
+
+10
+00:00:54,330 --> 00:00:57,070
+Verdict officiel de la phase zéro : PASS.
+
+11
+00:00:58,070 --> 00:00:59,639
+Phase un : le module plan.
+
+12
+00:00:59,639 --> 00:01:03,139
+Je réutilise le code d'un projet de référence déjà mesuré.
+
+13
+00:01:03,139 --> 00:01:07,183
+Il lit les documents, les découpe, et retrouve les passages utiles.
+
+14
+00:01:07,183 --> 00:01:10,381
+Je n'ai ajouté qu'un seul module, qui s'appelle plan.
+
+15
+00:01:10,381 --> 00:01:12,131
+Ce module fait quatre choses.
+
+16
+00:01:12,131 --> 00:01:17,562
+Il demande au modèle un plan numéroté, où chaque étape se termine par un numéro de source.
+
+17
+00:01:17,562 --> 00:01:21,244
+Il refuse de répondre quand aucun document ne parle du sujet.
+
+18
+00:01:21,244 --> 00:01:24,865
+Il pose une question quand la réponse dépend de la province.
+
+19
+00:01:24,865 --> 00:01:28,546
+Et il choisit la bonne version d'une procédure selon la date.
+
+20
+00:01:28,546 --> 00:01:35,727
+Pour la date, chaque document porte une ligne en tête de page : le système concerné et la période où il est en vigueur.
+
+21
+00:01:35,727 --> 00:01:38,624
+Les tests unitaires vérifient ces quatre règles.
+
+22
+00:01:38,624 --> 00:01:45,081
+Ils passent tous, avec le code de sortie zéro, c'est-à-dire le signal qu'une commande a réussi sans erreur.
+
+23
+00:01:45,081 --> 00:01:46,530
+Verdict officiel : PASS.
+
+24
+00:01:47,530 --> 00:01:49,711
+Phase deux : brancher le dossier.
+
+25
+00:01:49,711 --> 00:01:54,934
+Une seule commande branche un dossier : rag point sh connect, suivie du chemin.
+
+26
+00:01:54,934 --> 00:01:59,496
+Ensuite, la commande update lit chaque fichier et l'ajoute à l'index.
+
+27
+00:01:59,496 --> 00:02:04,256
+Pour les documents scannés, l'outil Tesseract lit le texte dans l'image.
+
+28
+00:02:04,256 --> 00:02:07,298
+On appelle ça la reconnaissance de caractères.
+
+29
+00:02:07,298 --> 00:02:12,917
+Résultat : neuf fichiers indexés, aucun illisible, et quatorze passages, un par page.
+
+30
+00:02:12,917 --> 00:02:17,876
+Quand je relance update, rien n'est retraité, car aucun fichier n'a changé.
+
+31
+00:02:17,876 --> 00:02:20,917
+Vous le voyez à l'écran : zéro fichier traité.
+
+32
+00:02:20,917 --> 00:02:22,438
+C'est la clé du projet.
+
+33
+00:02:22,438 --> 00:02:28,983
+Pour passer aux vrais documents, il suffira de débrancher le dossier fictif et de brancher le vrai.
+
+34
+00:02:28,983 --> 00:02:30,570
+Verdict officiel : PASS.
+
+35
+00:02:31,570 --> 00:02:33,769
+Phase trois : voir les plans pour de vrai.
+
+36
+00:02:33,769 --> 00:02:36,963
+Je demande comment fermer la caisse, à la date d'aujourd'hui.
+
+37
+00:02:36,963 --> 00:02:43,927
+Le plan suit la procédure Odoo : un fonds de caisse de deux cents dollars, et une signature du gérant au-delà de dix dollars d'écart.
+
+38
+00:02:43,927 --> 00:02:47,540
+Je pose la même question, mais au quinze avril deux mille vingt-sept.
+
+39
+00:02:47,540 --> 00:02:51,624
+Cette fois, le plan suit la procédure NKS, entrée en vigueur le premier avril.
+
+40
+00:02:51,624 --> 00:02:54,504
+Le fonds de caisse passe à deux cent cinquante dollars.
+
+41
+00:02:54,504 --> 00:02:58,274
+Ensuite, je demande quels formulaires d'impôt remplit un nouvel employé.
+
+42
+00:02:58,274 --> 00:03:02,515
+La réponse dépend de la province, alors l'assistant demande : Québec ou Ontario ?
+
+43
+00:03:02,515 --> 00:03:05,395
+Enfin, je demande la politique de vacances des gérants.
+
+44
+00:03:05,395 --> 00:03:06,757
+Aucun document n'en parle.
+
+45
+00:03:06,757 --> 00:03:09,427
+L'assistant répond : non couvert par nos documents.
+
+46
+00:03:09,427 --> 00:03:10,370
+Il n'invente rien.
+
+47
+00:03:11,370 --> 00:03:13,607
+Quelques exemples ne suffisent pas.
+
+48
+00:03:13,607 --> 00:03:16,994
+Je mesure sur les quarante-six questions du jeu d'or.
+
+49
+00:03:16,994 --> 00:03:18,912
+Un second modèle sert de juge.
+
+50
+00:03:18,912 --> 00:03:22,875
+Il vérifie que chaque réponse reste fidèle aux passages cités.
+
+51
+00:03:22,875 --> 00:03:28,116
+Une citation compte comme exacte seulement si le fichier et la page sont les bons.
+
+52
+00:03:28,116 --> 00:03:37,767
+Les seuils fixés au départ étaient de quatre-vingt-dix pour cent pour la fidélité et les refus, et de quatre-vingt-quinze pour cent pour les citations.
+
+53
+00:03:37,767 --> 00:03:40,068
+Résultat mesuré : un sur un partout.
+
+54
+00:03:40,068 --> 00:03:44,543
+Fidélité, citations exactes, refus, clarifications et plans numérotés.
+
+55
+00:03:44,543 --> 00:03:46,588
+Aucune mauvaise version choisie.
+
+56
+00:03:46,588 --> 00:03:52,788
+Le temps de réponse reste sous cinq secondes et demie dans quatre-vingt-quinze pour cent des cas.
+
+57
+00:03:52,788 --> 00:03:55,536
+Attention : le corpus est petit et inventé.
+
+58
+00:03:55,536 --> 00:03:59,116
+Sur les vrais documents, il faudra refaire cette mesure.
+
+59
+00:03:59,116 --> 00:04:00,650
+Verdict officiel : PASS.
+
+60
+00:04:01,650 --> 00:04:03,318
+Phase trois b : le cockpit.
+
+61
+00:04:03,318 --> 00:04:06,594
+C'est une page web locale, sans installation de plus.
+
+62
+00:04:06,594 --> 00:04:09,498
+L'onglet Question donne le plan et ses sources.
+
+63
+00:04:09,498 --> 00:04:14,133
+L'onglet Modèles montre chaque modèle, s'il répond, et la mémoire utilisée.
+
+64
+00:04:14,133 --> 00:04:19,572
+Vous voyez aussi les cinq thèmes : Windows quatre-vingt-dix-huit, XP, Mac, Mint et Void.
+
+65
+00:04:19,572 --> 00:04:21,858
+Changer de modèle tient en une ligne.
+
+66
+00:04:21,858 --> 00:04:27,606
+Le fichier modeles point yaml est un simple fichier texte de réglages, avec un bloc par rôle.
+
+67
+00:04:27,606 --> 00:04:30,881
+Il suffit de changer la ligne modèle du bloc réponse.
+
+68
+00:04:30,881 --> 00:04:37,926
+Le cockpit sait le faire lui-même : il sauvegarde le fichier, change la ligne, et note la bascule dans le journal.
+
+69
+00:04:37,926 --> 00:04:39,410
+Verdict officiel : PASS.
+
+70
+00:04:40,410 --> 00:04:42,245
+Phase quatre : tout expliquer.
+
+71
+00:04:42,245 --> 00:04:47,323
+Le dépôt, c'est le dossier du projet, conservé sur GitHub avec tout son historique.
+
+72
+00:04:47,323 --> 00:04:51,055
+La carte des fichiers dit à quoi sert chacun de ses fichiers.
+
+73
+00:04:51,055 --> 00:04:56,500
+Un contrôle compare cette carte à la liste réelle des fichiers enregistrés dans le dépôt.
+
+74
+00:04:56,500 --> 00:04:57,417
+Rien ne manque.
+
+75
+00:04:57,417 --> 00:05:05,493
+Chaque phase a sa page, avec le bout de code qui décide, retrouvé directement dans le code source, pour qu'il ne soit jamais périmé.
+
+76
+00:05:05,493 --> 00:05:13,018
+Le README, la page d'accueil du projet, donne l'installation pas à pas et un badge pour ouvrir le carnet dans Google Colab.
+
+77
+00:05:13,018 --> 00:05:18,768
+Colab est un service gratuit de Google qui exécute du code en ligne, avec une carte graphique.
+
+78
+00:05:18,768 --> 00:05:23,540
+Le carnet installe tout comme sur une machine neuve, puis rejoue chaque phase.
+
+79
+00:05:23,540 --> 00:05:31,799
+En le faisant tourner, j'ai trouvé un vrai défaut : le fichier des dépendances fixait deux versions de la bibliothèque d'images Pillow.
+
+80
+00:05:31,799 --> 00:05:33,941
+Je l'ai corrigé, puis j'ai relancé.
+
+81
+00:05:33,941 --> 00:05:39,080
+Le carnet a ensuite tourné en entier dans le vrai Colab, sur une carte graphique T4.
+
+82
+00:05:40,080 --> 00:05:41,738
+Phase six : la migration.
+
+83
+00:05:41,738 --> 00:05:50,297
+Je clone le dépôt, c'est-à-dire que j'en télécharge une copie complète, dans un dossier neuf, en dehors de mon espace de travail.
+
+84
+00:05:50,297 --> 00:05:53,349
+C'est ce qui se passera sur une autre machine.
+
+85
+00:05:53,349 --> 00:05:56,733
+Je lance le script d'installation : il répond PASS.
+
+86
+00:05:56,733 --> 00:05:58,790
+Puis je lance le rejeu complet.
+
+87
+00:05:58,790 --> 00:06:06,420
+Le rejeu branche tout seul le corpus fictif, indexe les documents, et compare chaque mesure au verdict de la phase.
+
+88
+00:06:06,420 --> 00:06:10,931
+Les six phases rejouées donnent PASS, en moins de quarante secondes.
+
+89
+00:06:10,931 --> 00:06:14,580
+Le journal que vous voyez est celui de cette migration.
+
+90
+00:06:14,580 --> 00:06:21,680
+Pour une autre machine, il restera seulement à démarrer les serveurs de modèles, comme le décrit le README.
+
+91
+00:06:22,680 --> 00:06:25,896
+Pour finir, ce qu'il reste à faire tient en deux gestes.
+
+92
+00:06:25,896 --> 00:06:33,132
+D'abord, déposer les vrais documents SharePoint dans un dossier, puis le brancher avec rag point sh connect, et lancer update.
+
+93
+00:06:33,132 --> 00:06:36,980
+Ensuite, migrer vers la machine cible : cloner, installer, rejouer.
+
+94
+00:06:36,980 --> 00:06:43,585
+Un conseil : écrivez un jeu d'or sur les vrais documents, et refaites la mesure avant de faire confiance aux plans.
+
+95
+00:06:43,585 --> 00:06:48,582
+Chaque phase a été vérifiée par un agent distinct, qui a rejoué les contrôles lui-même.
+
+96
+00:06:48,582 --> 00:06:53,004
+Tout le détail est dans le fichier REJOUER et dans la documentation du dépôt.
+
+97
+00:06:53,004 --> 00:06:54,440
+Merci de votre attention.

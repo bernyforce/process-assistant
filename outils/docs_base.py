@@ -36,7 +36,8 @@ def inline(t):
     def lien(m):
         cible = re.sub(r"\.md($|#)", r".html\1", m.group(2))
         return '<a href="' + cible + '">' + m.group(1) + "</a>"
-    return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lien, t)
+    t = re.sub(r"\[!\[([^\]]*)\]\(([^)]+)\)\]\(([^)]+)\)", r'<a href="\3"><img src="\2" alt="\1"></a>', t)
+    return re.sub(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)", lien, t)
 
 
 def md2html(md):

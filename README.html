@@ -17,7 +17,7 @@ document.documentElement.setAttribute('data-theme',t);
 window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
 document.querySelectorAll('.theme-selector button').forEach(function(b){b.classList.toggle('on',b.dataset.t===n)})};
 document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><div class="theme-selector"><button data-t="win98" onclick="setTheme('win98')">98</button><button data-t="winxp" onclick="setTheme('winxp')">XP</button><button data-t="macos" onclick="setTheme('macos')">Mac</button><button data-t="linuxmint" onclick="setTheme('linuxmint')">Mint</button><button data-t="void" onclick="setTheme('void')">Void</button></div><article><h1>Process Assistant</h1>
-<p><a href="https://colab.research.google.com/assets/colab-badge.svg">![Open In Colab</a>](https://colab.research.google.com/github/bernyforce/process-assistant/blob/main/notebooks/process-assistant.ipynb)</p>
+<p><a href="https://colab.research.google.com/github/bernyforce/process-assistant/blob/main/notebooks/process-assistant.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a></p>
 <p>Le Process Assistant transforme un objectif, par exemple « comment fermer la caisse ? », en plan numéroté.</p>
 <p>Chaque étape cite le fichier et la page du document SharePoint d'où elle vient.</p>
 <p>Il refuse les questions hors des documents, pose une question quand la réponse dépend de la province, et choisit la version Odoo ou NKS selon la date.</p>

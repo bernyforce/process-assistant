@@ -1,0 +1,183 @@
+{
+ "date": "2026-12-10T10:27:45",
+ "scenes_script": 9,
+ "scenes_attendues": 9,
+ "scenes_presentes": true,
+ "duree_s": 415.44,
+ "duree_entre_180_et_600": true,
+ "ffprobe_v_error_sortie": "",
+ "ffprobe_sans_sortie": true,
+ "codec_video": "h264",
+ "resolution": "1920x1080",
+ "h264_1920x1080": true,
+ "piste_sous_titres": true,
+ "chapitres": 9,
+ "titres_chapitres": [
+  "Scène 1 : Phase 0, le corpus fictif et le jeu d'or",
+  "Scène 2 : Phase 1, le module plan",
+  "Scène 3 : Phase 2, brancher le dossier SharePoint",
+  "Scène 4 : Phase 3, des plans sourcés",
+  "Scène 5 : Phase 3, la mesure",
+  "Scène 6 : Phase 3b, le cockpit",
+  "Scène 7 : Phase 4, l'explicabilité",
+  "Scène 8 : Phase 6, la migration",
+  "Scène 9 : Ce qu'il reste à faire"
+ ],
+ "fin_dernier_sous_titre_s": 414.44,
+ "ecart_fin_srt_duree_s": 1.0,
+ "ecart_inferieur_2s": true,
+ "luminance_images": [
+  {
+   "image": "s1-1.png",
+   "luminance_moyenne": 228.12,
+   "ok": true
+  },
+  {
+   "image": "s1-2.png",
+   "luminance_moyenne": 223.0,
+   "ok": true
+  },
+  {
+   "image": "s1-3.png",
+   "luminance_moyenne": 65.98,
+   "ok": true
+  },
+  {
+   "image": "s1-4.png",
+   "luminance_moyenne": 34.47,
+   "ok": true
+  },
+  {
+   "image": "s2-1.png",
+   "luminance_moyenne": 223.89,
+   "ok": true
+  },
+  {
+   "image": "s2-2.png",
+   "luminance_moyenne": 220.37,
+   "ok": true
+  },
+  {
+   "image": "s2-3.png",
+   "luminance_moyenne": 30.23,
+   "ok": true
+  },
+  {
+   "image": "s3-1.png",
+   "luminance_moyenne": 225.09,
+   "ok": true
+  },
+  {
+   "image": "s3-2.png",
+   "luminance_moyenne": 30.59,
+   "ok": true
+  },
+  {
+   "image": "s3-3.png",
+   "luminance_moyenne": 30.52,
+   "ok": true
+  },
+  {
+   "image": "s3-4.png",
+   "luminance_moyenne": 60.88,
+   "ok": true
+  },
+  {
+   "image": "s4-1.png",
+   "luminance_moyenne": 31.65,
+   "ok": true
+  },
+  {
+   "image": "s4-2.png",
+   "luminance_moyenne": 31.61,
+   "ok": true
+  },
+  {
+   "image": "s4-3.png",
+   "luminance_moyenne": 30.69,
+   "ok": true
+  },
+  {
+   "image": "s4-4.png",
+   "luminance_moyenne": 30.36,
+   "ok": true
+  },
+  {
+   "image": "s5-1.png",
+   "luminance_moyenne": 223.5,
+   "ok": true
+  },
+  {
+   "image": "s5-2.png",
+   "luminance_moyenne": 30.81,
+   "ok": true
+  },
+  {
+   "image": "s5-3.png",
+   "luminance_moyenne": 61.05,
+   "ok": true
+  },
+  {
+   "image": "s6-2.png",
+   "luminance_moyenne": 186.61,
+   "ok": true
+  },
+  {
+   "image": "s6-3.png",
+   "luminance_moyenne": 30.48,
+   "ok": true
+  },
+  {
+   "image": "s6-4.png",
+   "luminance_moyenne": 30.48,
+   "ok": true
+  },
+  {
+   "image": "s7-1.png",
+   "luminance_moyenne": 225.23,
+   "ok": true
+  },
+  {
+   "image": "s7-2.png",
+   "luminance_moyenne": 225.35,
+   "ok": true
+  },
+  {
+   "image": "s7-3.png",
+   "luminance_moyenne": 60.8,
+   "ok": true
+  },
+  {
+   "image": "s7-4.png",
+   "luminance_moyenne": 226.25,
+   "ok": true
+  },
+  {
+   "image": "s8-1.png",
+   "luminance_moyenne": 225.67,
+   "ok": true
+  },
+  {
+   "image": "s8-2.png",
+   "luminance_moyenne": 64.39,
+   "ok": true
+  },
+  {
+   "image": "s9-1.png",
+   "luminance_moyenne": 226.25,
+   "ok": true
+  },
+  {
+   "image": "s9-2.png",
+   "luminance_moyenne": 228.12,
+   "ok": true
+  },
+  {
+   "image": "s6-1.mp4 (image à 5 s)",
+   "luminance_moyenne": 227.38,
+   "ok": true
+  }
+ ],
+ "luminance_toutes_sup_20": true,
+ "verdict": "PASS"
+}

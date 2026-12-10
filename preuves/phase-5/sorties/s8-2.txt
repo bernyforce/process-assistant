@@ -1,0 +1,18 @@
+$ cat preuves/phase-6/migration.log
+Thu Dec 10 10:08:25 EST 2026
+clone 48895bb
+  embeddings: répond (bge-m3)
+  vision: répond (qwen2.5vl-3b-cpu)
+  reranker: répond (bge-reranker-v2-m3)
+PASS
+index absent : update d'amorçage
+phase 0 : obtenu PASS, attendu PASS
+phase 1 : obtenu PASS, attendu PASS
+phase 2 : obtenu PASS, attendu PASS
+phase 3 : obtenu PASS, attendu PASS
+phase 3b : obtenu PASS, attendu PASS
+phase 6 : obtenu PASS, attendu PASS
+OK /Users/bf/orca/migration-process-assistant-20261210/preuves/rejeu-2026-12-10.json
+rc_rejouer=0
+Thu Dec 10 10:09:02 EST 2026
+(code 0, 0.0 s)

@@ -1,0 +1,2 @@
+<div id="confirm" data-id="289"><p class="ok">Enregistrée (n° 289).</p><script>htmx.ajax('GET','/list','#list');htmx.ajax('GET','/urgent','#urgent')</script></div>
+<div id="confirm" data-id="290"><p class="ok">Enregistrée (n° 290).</p><script>htmx.ajax('GET','/list','#list');htmx.ajax('GET','/urgent','#urgent')</script></div>

@@ -1,0 +1,11 @@
+avant: 87234
+12:48:16.764
+curl=200 après 0.6 s
+après: 87531
+	state = running
+	runs = 2
+		state = active
+		state = active
+	job state = running
+python3.1 87531   bf    3u  IPv4 0xd2833fa3e453f2d9      0t0  TCP 127.0.0.1:8765 (LISTEN)
+ttyd      87538   bf   10u  IPv4 0x320f3b36adf93058      0t0  TCP 127.0.0.1:7681 (LISTEN)

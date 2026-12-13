@@ -1,0 +1,49 @@
+<!doctype html><html lang="fr" data-theme="macos"><head><meta charset="utf-8"><title>Démarrage automatique</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root,[data-theme=macos]{--bg:#f5f5f7;--fg:#1d1d1f;--card:#fff;--ac:#0058b8;--bd:#d2d2d7;--f:-apple-system,sans-serif;--lk:#0058b8}
+[data-theme=win98]{--bg:#008080;--fg:#000;--card:#c0c0c0;--ac:#000080;--bd:#808080;--f:Tahoma,Arial,sans-serif;--lk:#ffffff}
+[data-theme=winxp]{--bg:#3a6ea5;--fg:#000;--card:#ece9d8;--ac:#0b58d0;--bd:#7a96df;--f:Tahoma,Verdana,sans-serif;--lk:#ffffff}
+[data-theme=linuxmint]{--bg:#e8e8e8;--fg:#2e3436;--card:#fafafa;--ac:#2f6b2f;--bd:#c4c4c4;--f:Ubuntu,sans-serif;--lk:#1d5c1d}
+[data-theme=void]{--bg:#0d1117;--fg:#e6edf3;--card:#161b22;--ac:#58a6ff;--bd:#30363d;--f:system-ui,sans-serif;--lk:#79b8ff}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);margin:0;padding:1rem;line-height:1.55}
+a{color:var(--lk)}main{max-width:62rem;margin:auto}
+article{background:var(--card);border:1px solid var(--bd);padding:1rem 1.4rem;margin:.8rem 0;color:var(--fg)}
+article a{color:var(--ac)}
+pre{background:rgba(127,127,127,.15);padding:.6rem;overflow:auto}code{font-family:ui-monospace,Menlo,monospace}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:.3rem .5rem;text-align:left;vertical-align:top}
+.theme-selector{font:inherit;font-size:1rem;padding:.3rem .5rem;margin-bottom:12px;max-width:100%;border:1px solid currentColor;border-radius:4px;cursor:pointer}
+
+</style>
+<script>(function(){var t="macos";try{t=localStorage.getItem("odtheme")||"macos"}catch(e){}
+document.documentElement.setAttribute("data-theme",t);
+window.setTheme=function(n){document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("odtheme",n)}catch(e){}}})();</script>
+</head><body id="top"><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)">
+<option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option>
+<option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select>
+<script>try{document.currentScript.previousElementSibling.value=document.documentElement.getAttribute("data-theme")||"macos"}catch(e){}</script><main>
+<h1>Démarrage automatique du cockpit</h1>
+<article><p>Le cockpit (<code>./rag.sh serve</code>, http://127.0.0.1:8765) démarre seul à l'ouverture de session grâce à un LaunchAgent macOS.
+Le serveur lance aussi ttyd sur 127.0.0.1:7681 pour le terminal intégré de /visite, et l'arrête quand il s'arrête.
+Si le processus meurt, launchd le relance (KeepAlive). La mesure du 2026-12-13 donne un retour en 0,6 s (<code>preuves/visite/log/launchd-keepalive.log</code>).</p></article>
+<article><h2>Le fichier plist</h2><p>Copie de référence : <code>outils/launchd/com.bernard.process-assistant.plist</code>. Copie active : <code>~/Library/LaunchAgents/com.bernard.process-assistant.plist</code>.</p>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;
+&lt;plist version=&quot;1.0&quot;&gt;
+&lt;dict&gt;
+  &lt;key&gt;Label&lt;/key&gt;&lt;string&gt;com.bernard.process-assistant&lt;/string&gt;
+  &lt;key&gt;ProgramArguments&lt;/key&gt;
+  &lt;array&gt;&lt;string&gt;~/orca/workspaces/process-assistant/rudd/rag.sh&lt;/string&gt;&lt;string&gt;serve&lt;/string&gt;&lt;/array&gt;
+  &lt;key&gt;WorkingDirectory&lt;/key&gt;&lt;string&gt;~/orca/workspaces/process-assistant/rudd&lt;/string&gt;
+  &lt;key&gt;EnvironmentVariables&lt;/key&gt;
+  &lt;dict&gt;&lt;key&gt;PATH&lt;/key&gt;&lt;string&gt;/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin&lt;/string&gt;&lt;/dict&gt;
+  &lt;key&gt;RunAtLoad&lt;/key&gt;&lt;true/&gt;
+  &lt;key&gt;KeepAlive&lt;/key&gt;&lt;true/&gt;
+  &lt;key&gt;ThrottleInterval&lt;/key&gt;&lt;integer&gt;5&lt;/integer&gt;
+  &lt;key&gt;StandardOutPath&lt;/key&gt;&lt;string&gt;~/Library/Logs/process-assistant/serve.log&lt;/string&gt;
+  &lt;key&gt;StandardErrorPath&lt;/key&gt;&lt;string&gt;~/Library/Logs/process-assistant/serve.err.log&lt;/string&gt;
+&lt;/dict&gt;
+&lt;/plist&gt;
+</code></pre>
+<p>Dans le vrai fichier, <code>~</code> est écrit en chemin absolu, car launchd ne développe pas <code>~</code>. Journaux : <code>~/Library/Logs/process-assistant/serve.log</code> et <code>serve.err.log</code>.</p></article>
+<article><h2>Commandes</h2><table><tr><th>But</th><th>Commande</th></tr><tr><td>Installer et charger</td><td><code>cp outils/launchd/com.bernard.process-assistant.plist ~/Library/LaunchAgents/ &amp;&amp; launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.bernard.process-assistant.plist</code></td></tr><tr><td>Voir l'état</td><td><code>launchctl print gui/$(id -u)/com.bernard.process-assistant | grep -E &quot;state|runs&quot;</code></td></tr><tr><td>Redémarrer</td><td><code>launchctl kickstart -k gui/$(id -u)/com.bernard.process-assistant</code></td></tr><tr><td>Arrêter (jusqu'au prochain chargement)</td><td><code>launchctl bootout gui/$(id -u)/com.bernard.process-assistant</code></td></tr><tr><td>Retirer pour de bon</td><td><code>launchctl bootout gui/$(id -u)/com.bernard.process-assistant; rm ~/Library/LaunchAgents/com.bernard.process-assistant.plist</code></td></tr><tr><td>Vérifier les ports</td><td><code>lsof -nP -iTCP -sTCP:LISTEN | grep -E &quot;ttyd|:8765&quot;</code> (les deux sur 127.0.0.1 seulement)</td></tr></table>
+<p>Un <code>kill</code> simple ne suffit pas à arrêter le service : launchd le relance. Il faut <code>bootout</code>.</p></article>
+<p><a href="#top">Retour en haut</a></p></main></body></html>

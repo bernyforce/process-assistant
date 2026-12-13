@@ -16,6 +16,7 @@ Assistant qui transforme un objectif en plan pas à pas, chaque étape citant le
 ## Pages
 
 - [Carte des fichiers](carte-des-fichiers.md)
+- [Démarrage automatique](demarrage-auto.md)
 
 ## Phases
 

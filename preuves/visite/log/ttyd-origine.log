@@ -1,0 +1,50 @@
+== AVANT correction 2026-12-13T17:51:28Z ==
+-- A. origine etrangere, sans sous-protocole
+Origin: http://evil.example | Host: 127.0.0.1:7681 | sous-protocole: (aucun)
+poignee de main: HTTP/1.1 101 Switching Protocols
+octets recus: 10 b'\x89\x08!\xe2FQ}\x00\x00\x00'
+VERDICT: PAS DE SORTIE SHELL
+code=1
+-- B. origine etrangere, sous-protocole tty
+Origin: http://evil.example | Host: 127.0.0.1:7681 | sous-protocole: tty
+poignee de main: (connexion coupee)
+VERDICT: REFUSE (pas de 101)
+code=1
+-- C. rebinding DNS : Host et Origin evil.example:7681, tty
+Origin: http://evil.example:7681 | Host: evil.example:7681 | sous-protocole: tty
+poignee de main: HTTP/1.1 101 Switching Protocols
+octets recus: 749 b'\x82O1/Users/bf/orca/workspaces/process-assistant/rudd/outils/t'
+VERDICT: SHELL OBTENU (TEST_ORIGINE_42 calcule par le shell)
+code=0
+-- T. temoin legitime (origine 127.0.0.1:7681, tty)
+Origin: http://127.0.0.1:7681 | Host: 127.0.0.1:7681 | sous-protocole: tty
+poignee de main: HTTP/1.1 101 Switching Protocols
+octets recus: 735 b'\x82O1/Users/bf/orca/workspaces/process-assistant/rudd/outils/t'
+VERDICT: SHELL OBTENU (TEST_ORIGINE_42 calcule par le shell)
+code=0
+
+== APRES correction (ttyd -b /<jeton>, cartes.json limite a Host 127.0.0.1:8765) 2026-12-13T17:53:19Z ==
+-- A. origine etrangere, sans sous-protocole, /ws sans jeton
+Origin: http://evil.example | Host: 127.0.0.1:7681 | sous-protocole: (aucun)
+poignee de main: HTTP/1.1 101 Switching Protocols
+octets recus: 10 b'\x89\x08\x0f\xfe\xdaW}\x00\x00\x00'
+VERDICT: PAS DE SORTIE SHELL
+code=1
+-- B. origine etrangere, tty, /ws sans jeton
+Origin: http://evil.example | Host: 127.0.0.1:7681 | sous-protocole: tty
+poignee de main: (connexion coupee)
+VERDICT: REFUSE (pas de 101)
+code=1
+-- C. rebinding DNS, tty, /ws sans jeton
+Origin: http://evil.example:7681 | Host: evil.example:7681 | sous-protocole: tty
+poignee de main: (connexion coupee)
+VERDICT: REFUSE (pas de 101)
+code=1
+-- D. rebinding DNS vers 8765 pour lire le jeton : code HTTP de /visite/cartes.json avec Host evil.example:8765
+403
+-- T. temoin legitime : chemin /<jeton>/ws lu en memoire (non affiche), origine 127.0.0.1:7681, tty
+Origin: http://127.0.0.1:7681 | Host: 127.0.0.1:7681 | sous-protocole: tty
+poignee de main: HTTP/1.1 101 Switching Protocols
+octets recus: 732 b'\x82O1/Users/bf/orca/workspaces/process-assistant/rudd/outils/t'
+VERDICT: SHELL OBTENU (TEST_ORIGINE_42 calcule par le shell)
+code=0

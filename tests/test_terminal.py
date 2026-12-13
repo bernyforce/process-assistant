@@ -10,7 +10,8 @@ from rag import terminal, visite
 
 class TestTerminal(unittest.TestCase):
     def test_ligne_ttyd_localhost(self):
-        c = terminal.commande(7681)
+        c = terminal.commande(7681, "jeton-test")
+        self.assertEqual(c[c.index("-b") + 1], "/jeton-test")
         self.assertEqual(c[c.index("-i") + 1], "127.0.0.1")
         for opt in ("-W", "-a", "-O"):
             self.assertIn(opt, c)
@@ -32,6 +33,21 @@ class TestTerminal(unittest.TestCase):
 
     def test_cartes_portent_port(self):
         self.assertTrue(all(c["ttyd"] == visite.TTYD_PORT for c in visite.cartes()))
+
+    def test_sans_jeton_pas_d_url(self):
+        ancien, terminal.JETON = terminal.JETON, None
+        try:
+            self.assertIsNone(terminal.url("repondre"))
+            self.assertTrue(all(c["terminal"] is None for c in visite.cartes()))
+        finally:
+            terminal.JETON = ancien
+
+    def test_url_porte_jeton(self):
+        ancien, terminal.JETON = terminal.JETON, "abc"
+        try:
+            self.assertEqual(terminal.url("repondre", 1), "http://127.0.0.1:%d/abc/?arg=repondre&arg=1" % terminal.PORT)
+        finally:
+            terminal.JETON = ancien
 
 
 if __name__ == "__main__":

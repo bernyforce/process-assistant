@@ -9,8 +9,9 @@
       var n = c.commandes.length > 1 ? "Essayer " + (i + 1) + "/" + c.commandes.length : "Essayer";
       var x = el("button", "bouton", n); x.title = cmd;
       x.onclick = function () {
+        if (!c.terminal) { etat.textContent = "Terminal intégré indisponible (ttyd non lancé par le serveur)."; return; }
         if (!cadre) { cadre = el("iframe", "terminal"); cadre.title = "Terminal intégré"; d.appendChild(cadre); }
-        cadre.src = "http://127.0.0.1:" + (c.ttyd || 7681) + "/?arg=" + encodeURIComponent(c.cle) + "&arg=" + i;
+        cadre.src = c.terminal + "?arg=" + encodeURIComponent(c.cle) + "&arg=" + i;
         etat.textContent = "Terminal intégré ouvert sous la carte : appuie sur Entrée pour lancer.";
       };
       b.appendChild(x);

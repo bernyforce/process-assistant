@@ -22,7 +22,7 @@ window.setTheme=function(n){document.documentElement.setAttribute("data-theme",n
 <script>try{document.currentScript.previousElementSibling.value=document.documentElement.getAttribute("data-theme")||"macos"}catch(e){}</script><main>
 <h1>Démarrage automatique du cockpit</h1>
 <article><p>Le cockpit (<code>./rag.sh serve</code>, http://127.0.0.1:8765) démarre seul à l'ouverture de session grâce à un LaunchAgent macOS.
-Le serveur lance aussi ttyd sur 127.0.0.1:7681 pour le terminal intégré de /visite, et l'arrête quand il s'arrête.
+Le serveur lance aussi ttyd sur 127.0.0.1:7681 pour le terminal intégré de /visite, et l'arrête quand il s'arrête. ttyd sert sous un chemin secret (-b /jeton) tiré à chaque démarrage, gardé en mémoire seulement : sans lui, une page d'un autre site ne peut pas ouvrir de shell, même par rebinding DNS. Le plist n'a pas à changer.
 Si le processus meurt, launchd le relance (KeepAlive). La mesure du 2026-12-13 donne un retour en 0,6 s (<code>preuves/visite/log/launchd-keepalive.log</code>).</p></article>
 <article><h2>Le fichier plist</h2><p>Copie de référence : <code>outils/launchd/com.bernard.process-assistant.plist</code>. Copie active : <code>~/Library/LaunchAgents/com.bernard.process-assistant.plist</code>.</p>
 <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;

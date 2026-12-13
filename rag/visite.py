@@ -7,6 +7,8 @@ import subprocess
 import urllib.parse
 from pathlib import Path
 
+from rag import terminal
+
 R = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).resolve().parent / "static"
 VIDEOS = Path(os.environ.get("RAG_VIDEOS", "/Users/bf/projets/Process Assistant/05-Livrables/videos/mp4"))
@@ -154,13 +156,13 @@ def video(num):
 
 def cartes():
     return [{"num": n, "cle": c, "titre": t, "texte": x, "question": q,
-             "essayer": "/?q=" + urllib.parse.quote(q), "commandes": COMMANDES[c], "ttyd": TTYD_PORT,
+             "essayer": "/?q=" + urllib.parse.quote(q), "commandes": COMMANDES[c], "ttyd": TTYD_PORT, "terminal": terminal.base(),
              "video": f"/visite/video/{VIDEO_CARTE.get(n, n)}" if video(n) else None,
              "phases": PHASES_CARTE[c], "notebooks": [lien_notebook(f"phase-{p}") for p in sorted(PHASES_CARTE[c], key=ORDRE_PHASES.index)]}
             for n, c, t, x, q in CARTES] + [
         {"num": "C", "cle": "complet", "titre": "Essayer le projet complet",
          "texte": "Une seule commande rejoue toutes les phases dans l'ordre, comme la vidéo complète.",
-         "question": "", "essayer": "/", "commandes": COMMANDES["complet"], "ttyd": TTYD_PORT,
+         "question": "", "essayer": "/", "commandes": COMMANDES["complet"], "ttyd": TTYD_PORT, "terminal": terminal.base(),
          "video": "/visite/video/complet" if video_complete() else None, "phases": [],
          "notebooks": [{"nom": "process-assistant", "phase": "0 à 6", "titre": "Toutes les phases",
                         "local": "/visite/notebook/process-assistant.ipynb", "colab": f"{COLAB}process-assistant.ipynb"}]}]
@@ -191,7 +193,10 @@ def get(h, chemin):
     if m and (STATIC / m.group(1) / m.group(2)).is_file():
         h._rendre((STATIC / m.group(1) / m.group(2)).read_bytes(), type_=TYPES[m.group(1)])
         return True
-    if chemin == "/visite/cartes.json":
+    if chemin == "/visite/cartes.json":  # porte le jeton ttyd : Host étranger (rebinding DNS) refusé
+        if not origine_ok(h):
+            h._rendre(json.dumps({"erreur": "origine refusée"}), 403, type_="application/json")
+            return True
         h._rendre(json.dumps(cartes(), ensure_ascii=False), type_="application/json")
         return True
     m = re.fullmatch(r"/visite/notebook/((?:phase-(?:0|1|2|3|3b|4|5|6))|process-assistant)\.ipynb", chemin)

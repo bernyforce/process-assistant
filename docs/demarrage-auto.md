@@ -1,7 +1,7 @@
 # Démarrage automatique du cockpit
 
 Le cockpit (`./rag.sh serve`, http://127.0.0.1:8765) démarre seul à l'ouverture de session grâce à un LaunchAgent macOS.
-Le serveur lance aussi ttyd sur 127.0.0.1:7681 pour le terminal intégré de /visite, et l'arrête quand il s'arrête.
+Le serveur lance aussi ttyd sur 127.0.0.1:7681 pour le terminal intégré de /visite, et l'arrête quand il s'arrête. ttyd sert sous un chemin secret (-b /jeton) tiré à chaque démarrage, gardé en mémoire seulement : sans lui, une page d'un autre site ne peut pas ouvrir de shell, même par rebinding DNS. Le plist n'a pas à changer.
 Si le processus meurt, launchd le relance (KeepAlive). La mesure du 2026-12-13 donne un retour en 0,6 s (`preuves/visite/log/launchd-keepalive.log`).
 
 ## Le fichier plist

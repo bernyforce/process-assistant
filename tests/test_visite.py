@@ -25,7 +25,7 @@ class TestVisite(unittest.TestCase):
         cls.srv.shutdown()
 
     def get(self, chemin, entetes=None):
-        with urllib.request.urlopen(urllib.request.Request(self.url + chemin, headers=entetes or {}), timeout=10) as r:
+        with urllib.request.urlopen(urllib.request.Request(self.url + chemin, headers=entetes or {"Host": "127.0.0.1:8765"}), timeout=10) as r:
             return r.status, r.headers, r.read()
 
     def post(self, corps):
@@ -175,6 +175,12 @@ class TestVisite(unittest.TestCase):
             code, j = self.terminal("cle=repondre", e)
             self.assertEqual(code, 403, e)
         self.assertEqual(self.scripts, [])
+
+    def test_cartes_json_host_etranger_refuse(self):
+        """cartes.json porte le jeton ttyd : un Host étranger (rebinding DNS) reçoit 403."""
+        with self.assertRaises(urllib.error.HTTPError) as e:
+            self.get("/visite/cartes.json", {"Host": "evil.example:8765"})
+        self.assertEqual(e.exception.code, 403)
 
 
 if __name__ == "__main__":

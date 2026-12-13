@@ -24,6 +24,8 @@ def _morceaux(texte, taille, chev):
 
 
 def decouper(unites, reglages):
+    """Coupe chaque page en passages d'environ decoupage_taille caractères, avec chevauchement.
+    Chaque passage commence par « [fichier, page n] » : la source voyage avec le texte jusqu'au modèle."""
     taille, chev = reglages["decoupage_taille"], reglages["decoupage_chevauchement"]
     passages, compteur = [], {}
     for u in unites:

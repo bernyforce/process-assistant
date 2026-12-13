@@ -16,7 +16,7 @@ table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{bo
 document.documentElement.setAttribute('data-theme',t);
 window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
 var s=document.querySelector('select.theme-selector');if(s)s.value=n};
-document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><script>try{document.currentScript.previousElementSibling.value=document.documentElement.getAttribute("data-theme")||"macos"}catch(e){}</script><article><h1>Phase 3 : Plans sourcés et mesure</h1>
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><article><h1>Phase 3 : Plans sourcés et mesure</h1>
 <p><strong>But.</strong> Mesurer sur le jeu d'or : fidélité, citations exactes, refus, clarification, version.</p>
 <h2>Commandes</h2>
 <ul>
@@ -26,9 +26,11 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <li><code>./rejouer.sh 3</code>.</li>
 </ul>
 <h2>Code déterminant</h2>
-<h3><code>outils/evaluer.py:40-44</code> (citation_exacte)</h3>
+<h3><code>outils/evaluer.py:40-46</code> (citation_exacte)</h3>
 <p>Une citation n'est exacte que si le fichier ET la page sont les bons.</p>
 <pre><code>def citation_exacte(sources, fichier_or, page_or):
+    &quot;&quot;&quot;Vrai si une des sources citées a le bon fichier ET la bonne page du jeu d&#x27;or.
+    Le bon fichier seul ne suffit pas : l&#x27;utilisateur doit pouvoir ouvrir la page exacte.&quot;&quot;&quot;
     for s in sources:
         if fichier_or.replace(&quot;\\&quot;, &quot;/&quot;).endswith(s[&quot;fichier&quot;]) and str(s[&quot;page&quot;]) == str(page_or):
             return True

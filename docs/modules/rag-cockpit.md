@@ -21,12 +21,12 @@ Cockpit : question + gestion des modèles par rôle. Bibliothèque standard, HTM
 | `possibilites` | 133 | {charger: raison/None, decharger: raison/None} ; None = permis, texte = bouton désactivé avec la raison. |
 | `agir` | 143 | charger / decharger / redemarrer. Rend (ok, message). Jamais de kill ni de sudo. |
 | `basculer` | 175 | Change `modele:` du bloc du rôle dans modeles.yaml (commentaires conservés), sauvegarde horodatée avant. |
-| `page` | 231 | - |
-| `fragment_question` | 243 | - |
-| `fragment_modeles` | 257 | - |
-| `fragment_actif` | 282 | - |
-| `Gestionnaire` | 287 | - |
-| `servir` | 334 | - |
+| `page` | 231 | Page HTML du cockpit : sélecteur de thème, onglets Question et Modèles chargés par HTMX. |
+| `fragment_question` | 245 | - |
+| `fragment_modeles` | 259 | - |
+| `fragment_actif` | 284 | - |
+| `Gestionnaire` | 289 | - |
+| `servir` | 340 | - |
 
 ## Changer de modèle
 

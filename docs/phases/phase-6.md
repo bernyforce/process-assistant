@@ -9,12 +9,13 @@
 
 ## Code déterminant
 
-### `outils/rejouer.py:75-82` (p6)
+### `outils/rejouer.py:75-83` (p6)
 
 Export de l'index et scan gitleaks : ce qui part sur l'autre machine ne contient aucun secret.
 
 ```python
 def p6():
+    """Phase 6 en léger : exporter l'index dans une archive, puis vérifier avec gitleaks qu'aucun secret ne part."""
     tmp = Path(tempfile.mkdtemp(prefix="rejeu-mig-")).resolve()
     arch = tmp / "rag.tar.gz"
     c, o = run(["./rag.sh", "export", str(arch)])

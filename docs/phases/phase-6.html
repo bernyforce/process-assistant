@@ -16,7 +16,7 @@ table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{bo
 document.documentElement.setAttribute('data-theme',t);
 window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
 var s=document.querySelector('select.theme-selector');if(s)s.value=n};
-document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><script>try{document.currentScript.previousElementSibling.value=document.documentElement.getAttribute("data-theme")||"macos"}catch(e){}</script><article><h1>Phase 6 : Migration rejouée</h1>
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><article><h1>Phase 6 : Migration rejouée</h1>
 <p><strong>But.</strong> Cloner le dépôt dans un dossier neuf, installer et rejouer comme sur une autre machine.</p>
 <h2>Commandes</h2>
 <ul>
@@ -26,9 +26,10 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <li><code>./install.sh</code> puis <code>./rejouer.sh tout</code>.</li>
 </ul>
 <h2>Code déterminant</h2>
-<h3><code>outils/rejouer.py:75-82</code> (p6)</h3>
+<h3><code>outils/rejouer.py:75-83</code> (p6)</h3>
 <p>Export de l'index et scan gitleaks : ce qui part sur l'autre machine ne contient aucun secret.</p>
 <pre><code>def p6():
+    &quot;&quot;&quot;Phase 6 en léger : exporter l&#x27;index dans une archive, puis vérifier avec gitleaks qu&#x27;aucun secret ne part.&quot;&quot;&quot;
     tmp = Path(tempfile.mkdtemp(prefix=&quot;rejeu-mig-&quot;)).resolve()
     arch = tmp / &quot;rag.tar.gz&quot;
     c, o = run([&quot;./rag.sh&quot;, &quot;export&quot;, str(arch)])

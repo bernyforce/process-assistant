@@ -9,7 +9,7 @@ Module découpage : unités -> passages {id, relatif, page, type, texte}.
 | Fonction | Ligne | Rôle |
 |---|---|---|
 | `_morceaux` | 7 | - |
-| `decouper` | 26 | - |
+| `decouper` | 26 | Coupe chaque page en passages d'environ decoupage_taille caractères, avec chevauchement. |
 
 ## Changer de modèle
 

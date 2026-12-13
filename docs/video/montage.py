@@ -18,6 +18,8 @@ def sh(cmd, **kw):
 
 
 def lire_script():
+    """Lit script.md et rend une liste de scènes (numéro, titre, images, narration, commande, preuve).
+    Tout le montage part de ce fichier : changer la vidéo, c'est changer script.md."""
     scenes, cur = [], None
     for ligne in (HERE / "script.md").read_text(encoding="utf-8").splitlines():
         m = re.match(r"## Scène (\d+) : (.*)", ligne)

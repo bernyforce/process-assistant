@@ -56,6 +56,20 @@ CARTES = [
 ]
 
 
+# Carte -> phase(s) : une carte peut couvrir plusieurs phases ; chaque phase a son notebook.
+PHASES_CARTE = {
+    "brancher": ["2"], "decouper": ["2"], "repondre": ["3"], "garde-fous": ["1", "3"], "version": ["1", "3"],
+    "cockpit": ["3b"], "rejouer": ["0", "1", "2", "3", "3b", "6"], "explicabilite": ["4"], "migration": ["6"],
+}
+NOTEBOOKS = R / "notebooks"
+COLAB = "https://colab.research.google.com/github/bernyforce/process-assistant/blob/main/notebooks/"
+
+
+def lien_notebook(nom):
+    """Lien local (servi en lecture seule par /visite/notebook/) et lien Colab vers le même chemin sur main."""
+    return {"nom": nom, "local": f"/visite/notebook/{nom}.ipynb", "colab": f"{COLAB}{nom}.ipynb"}
+
+
 def video(num):
     """Chemin de la vidéo d'une brique : -anime.mp4 d'abord, sinon .mp4. None si absente."""
     if not re.fullmatch(r"\d\d", num) or not VIDEOS.is_dir():
@@ -68,7 +82,9 @@ def video(num):
 def cartes():
     return [{"num": n, "cle": c, "titre": t, "texte": x, "question": q,
              "essayer": "/?q=" + urllib.parse.quote(q),
-             "video": f"/visite/video/{n}" if video(n) else None} for n, c, t, x, q in CARTES]
+             "video": f"/visite/video/{n}" if video(n) else None,
+             "phases": PHASES_CARTE[c], "notebooks": [lien_notebook(f"phase-{p}") for p in PHASES_CARTE[c]]}
+            for n, c, t, x, q in CARTES]
 
 
 def tester(cle, timeout=600):
@@ -98,6 +114,14 @@ def get(h, chemin):
         return True
     if chemin == "/visite/cartes.json":
         h._rendre(json.dumps(cartes(), ensure_ascii=False), type_="application/json")
+        return True
+    m = re.fullmatch(r"/visite/notebook/((?:phase-(?:0|1|2|3|3b|4|5|6))|process-assistant)\.ipynb", chemin)
+    if m:  # nom validé par l'expression : aucun autre fichier ne peut être lu
+        f = NOTEBOOKS / f"{m.group(1)}.ipynb"
+        if f.is_file():
+            h._rendre(f.read_bytes(), type_="application/json; charset=utf-8")
+        else:
+            h._rendre("notebook absent", 404, "text/plain; charset=utf-8")
         return True
     m = re.fullmatch(r"/visite/video/(\d\d)", chemin)
     if m:

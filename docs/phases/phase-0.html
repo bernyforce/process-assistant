@@ -16,7 +16,7 @@ table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{bo
 document.documentElement.setAttribute('data-theme',t);
 window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
 var s=document.querySelector('select.theme-selector');if(s)s.value=n};
-document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><script>try{document.currentScript.previousElementSibling.value=document.documentElement.getAttribute("data-theme")||"macos"}catch(e){}</script><article><h1>Phase 0 : Corpus fictif et jeu d'or</h1>
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><article><h1>Phase 0 : Corpus fictif et jeu d'or</h1>
 <p><strong>But.</strong> Fabriquer un corpus SharePoint inventé (PDF, PDF scanné, Word, image JPG ; anglais et français) et un jeu d'or de 46 questions.</p>
 <h2>Commandes</h2>
 <ul>
@@ -26,9 +26,11 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <li><code>./rejouer.sh 0</code>.</li>
 </ul>
 <h2>Code déterminant</h2>
-<h3><code>outils/gen_corpus.py:137-157</code> (main)</h3>
+<h3><code>outils/gen_corpus.py:137-159</code> (main)</h3>
 <p>Chaque format est produit à part : Word direct, PDF par LibreOffice, scan par image bruitée. Le scan force l'OCR.</p>
 <pre><code>def main():
+    &quot;&quot;&quot;Fabrique les 9 documents fictifs dans le dossier demandé (efface d&#x27;abord ce dossier).
+    Word direct, PDF via LibreOffice, scan = image bruitée pour forcer l&#x27;OCR.&quot;&quot;&quot;
     sortie = Path(sys.argv[1] if len(sys.argv) &gt; 1 else RACINE / &quot;corpus-fictif&quot; / &quot;SharePoint&quot;)
     if sortie.exists():
         shutil.rmtree(sortie)

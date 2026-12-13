@@ -16,7 +16,7 @@ table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{bo
 document.documentElement.setAttribute('data-theme',t);
 window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
 var s=document.querySelector('select.theme-selector');if(s)s.value=n};
-document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><script>try{document.currentScript.previousElementSibling.value=document.documentElement.getAttribute("data-theme")||"macos"}catch(e){}</script><article><h1>Module <code>rag/reclassement.py</code></h1>
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><article><h1>Module <code>rag/reclassement.py</code></h1>
 <p>Reclassement optionnel (reranker).</p>
 <p>Module reclassement : réordonne les meilleurs candidats par un reranker (rôle « reranker » de modeles.yaml).</p>
 <p>Sans bloc actif, ou en cas d'échec du serveur, l'ordre d'entrée est conservé (repli sûr, erreur journalisée).</p>

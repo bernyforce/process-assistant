@@ -17,8 +17,8 @@ déclare ce qu'il obtient et compare. Code 0 seulement si TOUTES les phases rejo
 | `p2` | 51 | - |
 | `p3` | 62 | - |
 | `p3b` | 70 | - |
-| `p6` | 75 | - |
-| `main` | 88 | - |
+| `p6` | 75 | Phase 6 en léger : exporter l'index dans une archive, puis vérifier avec gitleaks qu'aucun secret ne part. |
+| `main` | 89 | - |
 
 ## Changer de modèle
 

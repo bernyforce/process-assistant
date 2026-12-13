@@ -229,6 +229,8 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 
 
 def page(q=""):
+    """Page HTML du cockpit : sélecteur de thème, onglets Question et Modèles chargés par HTMX.
+    `q` pré-remplit la question (lien « Essayer » de la visite)."""
     th = "".join(f'<option value="{k}">{v}</option>' for k, v in THEMES)
     return f"""<!doctype html><html lang="fr" data-theme="macos"><head><meta charset="utf-8"><title>Cockpit RAG</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>{CSS}</style><script>{JS}</script>

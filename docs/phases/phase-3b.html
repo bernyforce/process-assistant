@@ -16,7 +16,7 @@ table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{bo
 document.documentElement.setAttribute('data-theme',t);
 window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
 var s=document.querySelector('select.theme-selector');if(s)s.value=n};
-document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><script>try{document.currentScript.previousElementSibling.value=document.documentElement.getAttribute("data-theme")||"macos"}catch(e){}</script><article><h1>Phase 3b : Cockpit et page des modèles</h1>
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><article><h1>Phase 3b : Cockpit et page des modèles</h1>
 <p><strong>But.</strong> Poser une question dans une page web et voir ou changer les modèles.</p>
 <h2>Commandes</h2>
 <ul>
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
         raise RuntimeError(&quot;écriture non conforme, original restauré&quot;)
     journaliser_modele(role, modele, &quot;bascule&quot;, qui)
     return str(sauve)</code></pre>
-<h3><code>rag/cockpit.py:243-254</code> (fragment_question)</h3>
+<h3><code>rag/cockpit.py:245-256</code> (fragment_question)</h3>
 <p>L'onglet Question appelle le module plan et affiche le plan avec ses sources.</p>
 <pre><code>def fragment_question(q=&quot;&quot;):
     corps = &quot;&quot;

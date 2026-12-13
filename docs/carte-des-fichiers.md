@@ -5,7 +5,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | Fichier | Rôle |
 |---|---|
 | `.gitignore` | Fichiers exclus de git (index, .venv, sauvegardes). |
-| `00-DIRECTION/final-report.md` | Rapport final du projet. |
+| `00-DIRECTION/final-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-0-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-0-task.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-0-verdict.md` | Mandat, rapport ou verdict de phase. |
@@ -53,17 +53,28 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `dossiers.example.yaml` | Modèle de dossiers.yaml (le vrai reste hors git). |
 | `install.sh` | Installation en une commande, imprime PASS ou FAIL. |
 | `modeles.yaml` | Un bloc par rôle (réponse, embeddings, vision, reranker) : changer de modèle = changer une ligne. |
+| `notebooks/README.md` | Fichier du projet. |
 | `notebooks/fabriquer_carnet.py` | Écrit le carnet Colab. |
+| `notebooks/phase-0.ipynb` | Fichier du projet. |
+| `notebooks/phase-1.ipynb` | Fichier du projet. |
+| `notebooks/phase-2.ipynb` | Fichier du projet. |
+| `notebooks/phase-3.ipynb` | Fichier du projet. |
+| `notebooks/phase-3b.ipynb` | Fichier du projet. |
+| `notebooks/phase-4.ipynb` | Fichier du projet. |
+| `notebooks/phase-5.ipynb` | Fichier du projet. |
+| `notebooks/phase-6.ipynb` | Fichier du projet. |
 | `notebooks/process-assistant.ipynb` | Carnet Colab (GPU T4) : installation et rejeu par phase. |
 | `outils/captures.py` | Captures réelles (cockpit, commandes). |
 | `outils/docs_base.py` | Markdown vers HTML 5 thèmes. |
 | `outils/docs_pa.py` | Génère docs/ et contrôle la carte, les extraits et les liens. |
 | `outils/evaluer.py` | DÉTERMINANT : mesure fidélité, citations, refus, clarification, version. |
+| `outils/executer_notebooks.sh` | Fichier du projet. |
 | `outils/gen-init-docs.py` | Génère les documents d'initialisation MD et HTML. |
 | `outils/gen_corpus.py` | DÉTERMINANT : fabrique le corpus SharePoint 100 % fictif. |
 | `outils/gitleaks.toml` | Configuration gitleaks. |
 | `outils/planches.py` | Fichier du projet. |
 | `outils/rejouer.py` | Contrôles rejouables par phase, verdict attendu. |
+| `outils/verifier_notebooks.py` | Fichier du projet. |
 | `plan-jalons.html` | Version HTML du document du même nom. |
 | `plan-jalons.md` | Jalons J0 à J7 du produit complet : fait foi. |
 | `rag.sh` | Lanceur de la CLI (connect, update, ask, serve, export). |
@@ -83,13 +94,13 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `rag/recherche.py` | Recherche hybride cosinus + BM25, fusion RRF. |
 | `rag/reclassement.py` | Reclassement optionnel (reranker). |
 | `rag/reponse.py` | Réponse citée du RAG de référence (gardée, texte de refus commun). |
-| `rag/static/css/visite.css` | Styles 5 thèmes de la visite guidée. |
-| `rag/static/html/visite.html` | Page de la visite guidée (/visite). |
+| `rag/static/css/visite.css` | Fichier du projet. |
+| `rag/static/html/visite.html` | Version HTML du document du même nom. |
 | `rag/static/htmx.min.js` | HTMX servi en local par le cockpit. |
-| `rag/static/js/theme.js` | Sélecteur de thème persistant (clé odtheme). |
-| `rag/static/js/visite.js` | Cartes, vidéos et boutons Essayer et Tester de la visite. |
+| `rag/static/js/theme.js` | Fichier du projet. |
+| `rag/static/js/visite.js` | Fichier du projet. |
 | `rag/vision.py` | OCR tesseract, puis modèle de vision si actif. |
-| `rag/visite.py` | Route /visite : cartes, vidéos en lecture seule, liste blanche des tests. |
+| `rag/visite.py` | Fichier du projet. |
 | `rejouer.sh` | Rejeu des contrôles par phase ; branche le corpus fictif sur un clone neuf. |
 | `requirements.lock` | Versions exactes installées par install.sh. |
 | `requirements.txt` | Dépendances Python directes. |

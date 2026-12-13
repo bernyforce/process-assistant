@@ -9,12 +9,14 @@
 
 ## Code déterminant
 
-### `outils/gen_corpus.py:137-157` (main)
+### `outils/gen_corpus.py:137-159` (main)
 
 Chaque format est produit à part : Word direct, PDF par LibreOffice, scan par image bruitée. Le scan force l'OCR.
 
 ```python
 def main():
+    """Fabrique les 9 documents fictifs dans le dossier demandé (efface d'abord ce dossier).
+    Word direct, PDF via LibreOffice, scan = image bruitée pour forcer l'OCR."""
     sortie = Path(sys.argv[1] if len(sys.argv) > 1 else RACINE / "corpus-fictif" / "SharePoint")
     if sortie.exists():
         shutil.rmtree(sortie)

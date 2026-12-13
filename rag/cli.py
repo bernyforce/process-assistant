@@ -19,6 +19,8 @@ def _sortie(obj):
 
 # ---------- connect / disconnect ----------
 def cmd_connect(a):
+    """Branche un dossier : l'ajoute à dossiers.yaml avec un nom de collection stable.
+    Rien n'est lu ici ; la lecture et l'indexation se font avec `update`."""
     chemin = Path(a.dossier).expanduser().resolve()
     if not chemin.is_dir():
         print(f"Dossier introuvable: {chemin}", file=sys.stderr)
@@ -78,6 +80,9 @@ def _meta_conflit(collection):
 
 
 def _maj_collection(entree, complet, reg):
+    """Met à jour l'index d'un dossier branché et rend des compteurs (traités, inchangés, retirés...).
+    Un fichier dont l'empreinte n'a pas changé n'est pas relu : la seconde mise à jour coûte presque rien.
+    Un fichier illisible est noté dans illisibles.json et ne bloque pas les autres."""
     nom, dossier = entree["collection"], Path(entree["chemin"])
     rep = config.dossier_collection(nom)
     if complet:
@@ -132,6 +137,7 @@ def _maj_collection(entree, complet, reg):
 
 
 def cmd_update(a):
+    """Indexe tous les dossiers branchés. Refuse (code 2) si le modèle d'embeddings a changé sans --full."""
     reg = config.reglages()
     cibles = [d for d in config.dossiers() if not a.collection or d["collection"] == a.collection]
     if not a.full:
@@ -205,6 +211,8 @@ def _sha(p):
 
 
 def cmd_export(a):
+    """Met config, modèles, dossiers et index dans une archive tar.gz, avec un MANIFEST.json de SHA-256.
+    Le manifeste permet à l'import de prouver que rien n'a été abîmé pendant le transport."""
     fichiers = {"config.yaml": config.fichier_config(), "modeles.yaml": config.fichier_modeles(),
                 "dossiers.yaml": config.fichier_dossiers()}
     base = config.data() / "collections"
@@ -226,6 +234,9 @@ def cmd_export(a):
 
 
 def cmd_import(a):
+    """Réinstalle une archive d'export sur une autre machine.
+    Sécurité : refuse les chemins absolus ou avec « .. », vérifie chaque SHA du manifeste avant d'écrire.
+    --remap ANCIEN=NOUVEAU corrige les chemins des dossiers quand la machine cible les range ailleurs."""
     remap = []
     for r in a.remap or []:
         if "=" not in r:

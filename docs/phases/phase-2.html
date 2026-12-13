@@ -16,7 +16,7 @@ table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{bo
 document.documentElement.setAttribute('data-theme',t);
 window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
 var s=document.querySelector('select.theme-selector');if(s)s.value=n};
-document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><script>try{document.currentScript.previousElementSibling.value=document.documentElement.getAttribute("data-theme")||"macos"}catch(e){}</script><article><h1>Phase 2 : Brancher le dossier SharePoint</h1>
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><article><h1>Phase 2 : Brancher le dossier SharePoint</h1>
 <p><strong>But.</strong> Brancher un dossier avec <code>rag.sh connect</code>, l'indexer, et vérifier que toutes les pages sont lues.</p>
 <h2>Commandes</h2>
 <ul>
@@ -29,9 +29,11 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <li><code>./rejouer.sh 2</code>.</li>
 </ul>
 <h2>Code déterminant</h2>
-<h3><code>rag/cli.py:21-32</code> (cmd_connect)</h3>
+<h3><code>rag/cli.py:21-34</code> (cmd_connect)</h3>
 <p>Brancher un dossier = l'écrire dans dossiers.yaml. Pour les vrais documents, seul ce chemin change.</p>
 <pre><code>def cmd_connect(a):
+    &quot;&quot;&quot;Branche un dossier : l&#x27;ajoute à dossiers.yaml avec un nom de collection stable.
+    Rien n&#x27;est lu ici ; la lecture et l&#x27;indexation se font avec `update`.&quot;&quot;&quot;
     chemin = Path(a.dossier).expanduser().resolve()
     if not chemin.is_dir():
         print(f&quot;Dossier introuvable: {chemin}&quot;, file=sys.stderr)

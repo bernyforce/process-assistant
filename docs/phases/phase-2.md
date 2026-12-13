@@ -10,12 +10,14 @@
 
 ## Code déterminant
 
-### `rag/cli.py:21-32` (cmd_connect)
+### `rag/cli.py:21-34` (cmd_connect)
 
 Brancher un dossier = l'écrire dans dossiers.yaml. Pour les vrais documents, seul ce chemin change.
 
 ```python
 def cmd_connect(a):
+    """Branche un dossier : l'ajoute à dossiers.yaml avec un nom de collection stable.
+    Rien n'est lu ici ; la lecture et l'indexation se font avec `update`."""
     chemin = Path(a.dossier).expanduser().resolve()
     if not chemin.is_dir():
         print(f"Dossier introuvable: {chemin}", file=sys.stderr)

@@ -12,8 +12,8 @@ Mesures : fidélité (juge Qwen4-35B, OUI/NON), citations exactes, refus, temps.
 |---|---|---|
 | `_rag` | 21 | - |
 | `juger` | 28 | - |
-| `citation_exacte` | 40 | - |
-| `main` | 47 | - |
+| `citation_exacte` | 40 | Vrai si une des sources citées a le bon fichier ET la bonne page du jeu d'or. |
+| `main` | 49 | - |
 
 ## Changer de modèle
 

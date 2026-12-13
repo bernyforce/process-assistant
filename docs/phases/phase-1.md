@@ -9,13 +9,15 @@
 
 ## Code déterminant
 
-### `rag/plan.py:55-63` (filtrer_version)
+### `rag/plan.py:59-69` (filtrer_version)
 
 Un document n'est gardé que s'il est en vigueur au jour demandé. C'est ce qui fait passer de Odoo à NKS sans bascule manuelle.
 
 ```python
 def filtrer_version(resultats, jour, lire=entete_fichier):
-    """Retire les passages des documents qui ne sont pas en vigueur au jour demandé ; ajoute r['systeme']."""
+    """Retire les passages des documents qui ne sont pas en vigueur au jour demandé ; ajoute r['systeme'].
+    Pourquoi : une procédure Odoo et une procédure NKS disent des choses opposées ; seule la date tranche.
+    `lire` est injectable pour tester sans index (les tests passent une fonction qui rend un en-tête fixe)."""
     garde = []
     for r in resultats:
         e = lire(r["collection"], r["relatif"])
@@ -25,13 +27,16 @@ def filtrer_version(resultats, jour, lire=entete_fichier):
     return garde
 ```
 
-### `rag/plan.py:72-90` (clarification)
+### `rag/plan.py:78-99` (clarification)
 
 Si la ligne la plus proche de la question dit « Varies by province » et que la province n'est pas donnée, l'assistant pose une question au lieu de deviner.
 
 ```python
 def clarification(question, resultats, n=3):
-    """Rend une question de précision si la réponse dépend de la province et que la question ne la donne pas."""
+    """Rend une question de précision si la réponse dépend de la province et que la question ne la donne pas.
+    Étapes : 1) la question cite déjà une province : rien à demander ; 2) on cherche les lignes marquées
+    « varies by province » dans les meilleurs passages ; 3) on ne demande que si une de ces lignes est
+    parmi les plus proches de la question (mots en commun), pour ne pas déranger l'utilisateur à tort."""
     q = " " + question.lower() + " "
     if any(p in q for p in PROVINCES):
         return None
@@ -51,13 +56,16 @@ def clarification(question, resultats, n=3):
     return None
 ```
 
-### `rag/plan.py:97-127` (construire)
+### `rag/plan.py:106-139` (construire)
 
 Le modèle reçoit des passages numérotés et doit finir chaque étape par [n]. Le code relie [n] au fichier et à la page.
 
 ```python
 def construire(question, resultats, reglages, jour):
-    """Plan numéroté à partir des passages déjà filtrés. Chaque étape finit par [n]."""
+    """Plan numéroté à partir des passages déjà filtrés. Chaque étape finit par [n].
+    Ordre des décisions : refus si rien n'est assez proche (seuil_refus), sinon clarification si la
+    province manque, sinon appel du modèle de réponse. Le code (pas le modèle) relie chaque [n] au
+    fichier et à la page : la source citée ne peut donc pas être inventée."""
     if not resultats or max(r["cosinus"] for r in resultats) < reglages["seuil_refus"]:
         return _refus()
     clar = clarification(question, resultats)

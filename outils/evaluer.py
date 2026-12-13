@@ -38,6 +38,8 @@ def juger(question, attendue, reponse, passages):
 
 
 def citation_exacte(sources, fichier_or, page_or):
+    """Vrai si une des sources citées a le bon fichier ET la bonne page du jeu d'or.
+    Le bon fichier seul ne suffit pas : l'utilisateur doit pouvoir ouvrir la page exacte."""
     for s in sources:
         if fichier_or.replace("\\", "/").endswith(s["fichier"]) and str(s["page"]) == str(page_or):
             return True

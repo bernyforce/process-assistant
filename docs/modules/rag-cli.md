@@ -9,20 +9,20 @@ Module cli : connect, disconnect, update, status, ask, search, serve, export, im
 | Fonction | Ligne | Rôle |
 |---|---|---|
 | `_sortie` | 16 | - |
-| `cmd_connect` | 21 | - |
-| `cmd_disconnect` | 35 | - |
-| `_embeddings_par_lots` | 50 | - |
-| `_meta_conflit` | 57 | Rend un message si la meta de la collection diffère du bloc embeddings, sinon None. |
-| `_maj_collection` | 80 | - |
-| `cmd_update` | 134 | - |
-| `cmd_status` | 158 | - |
-| `cmd_search` | 174 | - |
-| `cmd_ask` | 185 | - |
-| `cmd_serve` | 197 | - |
-| `_sha` | 203 | - |
-| `cmd_export` | 207 | - |
-| `cmd_import` | 228 | - |
-| `main` | 272 | - |
+| `cmd_connect` | 21 | Branche un dossier : l'ajoute à dossiers.yaml avec un nom de collection stable. |
+| `cmd_disconnect` | 37 | - |
+| `_embeddings_par_lots` | 52 | - |
+| `_meta_conflit` | 59 | Rend un message si la meta de la collection diffère du bloc embeddings, sinon None. |
+| `_maj_collection` | 82 | Met à jour l'index d'un dossier branché et rend des compteurs (traités, inchangés, retirés...). |
+| `cmd_update` | 139 | Indexe tous les dossiers branchés. Refuse (code 2) si le modèle d'embeddings a changé sans --full. |
+| `cmd_status` | 164 | - |
+| `cmd_search` | 180 | - |
+| `cmd_ask` | 191 | - |
+| `cmd_serve` | 203 | - |
+| `_sha` | 209 | - |
+| `cmd_export` | 213 | Met config, modèles, dossiers et index dans une archive tar.gz, avec un MANIFEST.json de SHA-256. |
+| `cmd_import` | 236 | Réinstalle une archive d'export sur une autre machine. |
+| `main` | 283 | - |
 
 ## Changer de modèle
 

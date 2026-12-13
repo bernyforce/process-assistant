@@ -45,7 +45,7 @@ def basculer(role, modele, qui="cockpit"):
     return str(sauve)
 ```
 
-### `rag/cockpit.py:243-254` (fragment_question)
+### `rag/cockpit.py:245-256` (fragment_question)
 
 L'onglet Question appelle le module plan et affiche le plan avec ses sources.
 

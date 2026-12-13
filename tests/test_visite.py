@@ -52,6 +52,19 @@ class TestVisite(unittest.TestCase):
             self.assertIn(c["cle"], visite.LISTE_BLANCHE)
             self.assertTrue(c["essayer"].startswith("/?q="))
 
+    def test_notebooks(self):
+        cs = json.loads(self.get("/visite/cartes.json")[2])
+        for c in cs:
+            self.assertTrue(c["notebooks"], c["cle"])
+            for n in c["notebooks"]:
+                code, h, b = self.get(n["local"])
+                self.assertEqual(code, 200)
+                self.assertIn("cells", json.loads(b))
+                self.assertTrue(n["colab"].endswith(n["local"].rsplit("/", 1)[1]))
+        self.assertIn("/visite/notebook/process-assistant.ipynb", self.get("/visite")[2].decode())
+        with self.assertRaises(urllib.error.HTTPError):
+            self.get("/visite/notebook/..%2Fmodeles.ipynb")
+
     def test_essayer_prerempli(self):
         self.assertIn("/fragment/question?q=hello%20world", self.get("/?q=hello%20world")[2].decode())
 

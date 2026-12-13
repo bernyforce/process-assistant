@@ -16,13 +16,13 @@ table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{bo
 document.documentElement.setAttribute('data-theme',t);
 window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
 var s=document.querySelector('select.theme-selector');if(s)s.value=n};
-document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><script>try{document.currentScript.previousElementSibling.value=document.documentElement.getAttribute("data-theme")||"macos"}catch(e){}</script><article><h1>Module <code>outils/gen_corpus.py</code></h1>
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><article><h1>Module <code>outils/gen_corpus.py</code></h1>
 <p>DÉTERMINANT : fabrique le corpus SharePoint 100 % fictif.</p>
 <p>Génère le corpus SharePoint 100 % fictif (entreprise inventée « Maplewood Auto Recycling »).</p>
 <p>Usage : .venv/bin/python outils/gen_corpus.py [dossier]   (défaut : corpus-fictif/SharePoint)</p>
 <p>Dépendances : python-docx, pillow, soffice (LibreOffice) pour Word -&gt; PDF.</p>
 <h2>Fonctions</h2>
-<table><thead><tr><th>Fonction</th><th>Ligne</th><th>Rôle</th></tr></thead><tbody><tr><td><code>_docx</code></td><td>94</td><td>-</td></tr><tr><td><code>_police</code></td><td>107</td><td>-</td></tr><tr><td><code>_scan</code></td><td>114</td><td>Page « scannée » : texte sur fond gris, points de bruit, légère rotation et flou.</td></tr><tr><td><code>main</code></td><td>137</td><td>-</td></tr></tbody></table>
+<table><thead><tr><th>Fonction</th><th>Ligne</th><th>Rôle</th></tr></thead><tbody><tr><td><code>_docx</code></td><td>94</td><td>-</td></tr><tr><td><code>_police</code></td><td>107</td><td>-</td></tr><tr><td><code>_scan</code></td><td>114</td><td>Page « scannée » : texte sur fond gris, points de bruit, légère rotation et flou.</td></tr><tr><td><code>main</code></td><td>137</td><td>Fabrique les 9 documents fictifs dans le dossier demandé (efface d'abord ce dossier).</td></tr></tbody></table>
 <h2>Changer de modèle</h2>
 <p>Dans <code>modeles.yaml</code>, changer la ligne <code>modele:</code> du bloc concerné (et <code>base_url:</code> si le serveur change). Rien d'autre.</p>
 <p><a href="../index.html">Retour à l'index</a></p></article><p><a href="#top">Retour en haut</a></p></main></body></html>

@@ -16,7 +16,7 @@ table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{bo
 document.documentElement.setAttribute('data-theme',t);
 window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
 var s=document.querySelector('select.theme-selector');if(s)s.value=n};
-document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><script>try{document.currentScript.previousElementSibling.value=document.documentElement.getAttribute("data-theme")||"macos"}catch(e){}</script><article><h1>Phase 1 : Module plan et tests</h1>
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><article><h1>Phase 1 : Module plan et tests</h1>
 <p><strong>But.</strong> Ajouter au RAG de référence le plan numéroté, la version par date et la clarification, avec des tests.</p>
 <h2>Commandes</h2>
 <ul>
@@ -26,10 +26,12 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <li><code>./rejouer.sh 1</code>.</li>
 </ul>
 <h2>Code déterminant</h2>
-<h3><code>rag/plan.py:55-63</code> (filtrer_version)</h3>
+<h3><code>rag/plan.py:59-69</code> (filtrer_version)</h3>
 <p>Un document n'est gardé que s'il est en vigueur au jour demandé. C'est ce qui fait passer de Odoo à NKS sans bascule manuelle.</p>
 <pre><code>def filtrer_version(resultats, jour, lire=entete_fichier):
-    &quot;&quot;&quot;Retire les passages des documents qui ne sont pas en vigueur au jour demandé ; ajoute r[&#x27;systeme&#x27;].&quot;&quot;&quot;
+    &quot;&quot;&quot;Retire les passages des documents qui ne sont pas en vigueur au jour demandé ; ajoute r[&#x27;systeme&#x27;].
+    Pourquoi : une procédure Odoo et une procédure NKS disent des choses opposées ; seule la date tranche.
+    `lire` est injectable pour tester sans index (les tests passent une fonction qui rend un en-tête fixe).&quot;&quot;&quot;
     garde = []
     for r in resultats:
         e = lire(r[&quot;collection&quot;], r[&quot;relatif&quot;])
@@ -37,10 +39,13 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
             r = dict(r, systeme=(e or {}).get(&quot;systeme&quot;, &quot;&quot;))
             garde.append(r)
     return garde</code></pre>
-<h3><code>rag/plan.py:72-90</code> (clarification)</h3>
+<h3><code>rag/plan.py:78-99</code> (clarification)</h3>
 <p>Si la ligne la plus proche de la question dit « Varies by province » et que la province n'est pas donnée, l'assistant pose une question au lieu de deviner.</p>
 <pre><code>def clarification(question, resultats, n=3):
-    &quot;&quot;&quot;Rend une question de précision si la réponse dépend de la province et que la question ne la donne pas.&quot;&quot;&quot;
+    &quot;&quot;&quot;Rend une question de précision si la réponse dépend de la province et que la question ne la donne pas.
+    Étapes : 1) la question cite déjà une province : rien à demander ; 2) on cherche les lignes marquées
+    « varies by province » dans les meilleurs passages ; 3) on ne demande que si une de ces lignes est
+    parmi les plus proches de la question (mots en commun), pour ne pas déranger l&#x27;utilisateur à tort.&quot;&quot;&quot;
     q = &quot; &quot; + question.lower() + &quot; &quot;
     if any(p in q for p in PROVINCES):
         return None
@@ -58,10 +63,13 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
             return &quot;Dans quelle province se trouve votre site : Québec ou Ontario ? La procédure change selon la province.&quot;
         return &quot;Which province is your site in: Quebec or Ontario? The procedure depends on the province.&quot;
     return None</code></pre>
-<h3><code>rag/plan.py:97-127</code> (construire)</h3>
+<h3><code>rag/plan.py:106-139</code> (construire)</h3>
 <p>Le modèle reçoit des passages numérotés et doit finir chaque étape par [n]. Le code relie [n] au fichier et à la page.</p>
 <pre><code>def construire(question, resultats, reglages, jour):
-    &quot;&quot;&quot;Plan numéroté à partir des passages déjà filtrés. Chaque étape finit par [n].&quot;&quot;&quot;
+    &quot;&quot;&quot;Plan numéroté à partir des passages déjà filtrés. Chaque étape finit par [n].
+    Ordre des décisions : refus si rien n&#x27;est assez proche (seuil_refus), sinon clarification si la
+    province manque, sinon appel du modèle de réponse. Le code (pas le modèle) relie chaque [n] au
+    fichier et à la page : la source citée ne peut donc pas être inventée.&quot;&quot;&quot;
     if not resultats or max(r[&quot;cosinus&quot;] for r in resultats) &lt; reglages[&quot;seuil_refus&quot;]:
         return _refus()
     clar = clarification(question, resultats)

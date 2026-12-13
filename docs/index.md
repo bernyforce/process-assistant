@@ -46,6 +46,7 @@ Assistant qui transforme un objectif en plan pas à pas, chaque étape citant le
 - [rag/reclassement.py](modules/rag-reclassement.md)
 - [rag/reponse.py](modules/rag-reponse.md)
 - [rag/vision.py](modules/rag-vision.md)
+- [rag/visite.py](modules/rag-visite.md)
 - [outils/gen_corpus.py](modules/outils-gen_corpus.md)
 - [outils/evaluer.py](modules/outils-evaluer.md)
 - [outils/rejouer.py](modules/outils-rejouer.md)

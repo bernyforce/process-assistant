@@ -10,6 +10,12 @@
     var b = el("p", "boutons");
     var a = el("a", "bouton", "Essayer"); a.href = c.essayer; a.target = "_blank"; a.rel = "noopener"; b.appendChild(a);
     var t = el("button", null, "Tester"); b.appendChild(t); d.appendChild(b);
+    var nb = el("p", "notebooks", "Phase" + (c.phases.length > 1 ? "s " : " ") + c.phases.join(", ") + " : ");
+    (c.notebooks || []).forEach(function (n) {
+      var l = el("a", "bouton", "Notebook " + n.nom.replace("phase-", "")); l.href = n.local; nb.appendChild(l); nb.appendChild(document.createTextNode(" "));
+      var k = el("a", null, "Colab"); k.href = n.colab; k.target = "_blank"; k.rel = "noopener"; nb.appendChild(k); nb.appendChild(document.createTextNode(" "));
+    });
+    d.appendChild(nb);
     var res = el("div", "resultat"); d.appendChild(res);
     t.onclick = function () {
       t.disabled = true; res.textContent = "Test en cours…";

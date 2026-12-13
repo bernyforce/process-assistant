@@ -11,7 +11,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import client, config, recherche, reponse, plan
+from . import client, config, recherche, reponse, plan, visite
 
 STATIC = Path(__file__).resolve().parent / "static"
 THEMES = [("win98", "98"), ("winxp", "XP"), ("macos", "Mac"), ("linuxmint", "Mint"), ("void", "Void")]
@@ -228,15 +228,15 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 """
 
 
-def page():
+def page(q=""):
     th = "".join(f'<button data-t="{k}" onclick="setTheme(\'{k}\')">{v}</button>' for k, v in THEMES)
     return f"""<!doctype html><html lang="fr" data-theme="macos"><head><meta charset="utf-8"><title>Cockpit RAG</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>{CSS}</style><script>{JS}</script>
 <script src="/static/htmx.min.js"></script></head><body id="top"><main>
 <h1>Cockpit RAG</h1><div class="theme-selector">{th}</div>
 <nav><button hx-get="/fragment/question" hx-target="#contenu">Question</button>
-<button hx-get="/fragment/modeles" hx-target="#contenu">Modèles</button></nav>
-<div id="contenu" hx-get="/fragment/question" hx-trigger="load"></div>
+<button hx-get="/fragment/modeles" hx-target="#contenu">Modèles</button> <a href="/visite">Visite guidée</a></nav>
+<div id="contenu" hx-get="/fragment/question{"?q=" + urllib.parse.quote(q) if q else ""}" hx-trigger="load"></div>
 <p><a href="#top">Retour en haut</a></p></main></body></html>"""
 
 
@@ -298,7 +298,9 @@ class Gestionnaire(BaseHTTPRequestHandler):
         p = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
         try:
             if u.path == "/":
-                return self._rendre(page())
+                return self._rendre(page(p.get("q", "").strip()))
+            if u.path.startswith("/visite") and visite.get(self, u.path):
+                return
             if u.path == "/static/htmx.min.js":
                 return self._rendre((STATIC / "htmx.min.js").read_bytes(), type_="application/javascript")
             if u.path == "/fragment/question":
@@ -317,6 +319,8 @@ class Gestionnaire(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length", 0))
         p = {k: v[0] for k, v in urllib.parse.parse_qs(self.rfile.read(n).decode("utf-8")).items()}
         try:
+            if visite.post(self, self.path, p):
+                return
             if self.path == "/action":
                 ok, msg = agir(p["role"], p["action"])
                 return self._rendre(fragment_modeles(("OK : " if ok else "Échec : ") + msg))

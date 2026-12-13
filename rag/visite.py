@@ -1,0 +1,155 @@
+"""Visite guidée du cockpit : route /visite, vidéos en lecture seule, liste blanche de tests."""
+import json
+import os
+import re
+import subprocess
+import urllib.parse
+from pathlib import Path
+
+R = Path(__file__).resolve().parent.parent
+STATIC = Path(__file__).resolve().parent / "static"
+VIDEOS = Path(os.environ.get("RAG_VIDEOS", "/Users/bf/projets/Process Assistant/05-Livrables/videos/mp4"))
+PY = str(R / ".venv" / "bin" / "python")
+UT = [PY, "-m", "unittest"]
+
+# Liste blanche fixe : le navigateur n'envoie qu'une clé, jamais une commande.
+LISTE_BLANCHE = {
+    "brancher": UT + ["tests.test_plug_and_play"],
+    "decouper": UT + ["tests.test_contrats"],
+    "repondre": UT + ["tests.test_phase3"],
+    "garde-fous": UT + ["tests.test_plan", "-k", "clarification", "-k", "refus"],
+    "version": UT + ["tests.test_plan", "-k", "version", "-k", "date"],
+    "cockpit": UT + ["tests.test_cockpit", "tests.test_visite"],
+    "rejouer": UT + ["tests.test_plan", "tests.test_contrats", "tests.test_cockpit"],
+    "explicabilite": [PY, "outils/docs_pa.py", "--verif"],
+    "migration": UT + ["tests.test_export_import"],
+}
+
+CARTES = [
+    ("01", "brancher", "Brancher les documents",
+     "Je donne au RAG le chemin d'un dossier, par exemple le dossier SharePoint fictif. L'outil lit les PDF, les fichiers Word et les images qu'il y trouve. Un fichier illisible est listé, il ne bloque pas le reste.",
+     "Which form does HR use to create the new employee file?"),
+    ("02", "decouper", "Découper et indexer",
+     "Chaque document est coupé en petits passages, page par page. Chaque passage reçoit une empreinte numérique (embedding) calculée en local. Une seconde mise à jour ne retraite que les fichiers modifiés.",
+     "How long is the safety orientation on a new employee's first day and what form is signed?"),
+    ("03", "repondre", "Répondre par un plan sourcé",
+     "Je pose une question en langage courant. Le RAG retrouve les meilleurs passages et rédige un plan en étapes. Chaque étape cite le fichier et la page d'où elle vient.",
+     "When should the hiring manager send the welcome email to a new employee?"),
+    ("04", "garde-fous", "Garde-fous",
+     "Si la question sort des documents, le RAG refuse au lieu d'inventer. Si la question est ambiguë, il demande une précision. Il ne répond jamais sans source.",
+     "What is the vacation policy for managers?"),
+    ("05", "version", "Version selon la date",
+     "Une procédure peut changer à une date donnée, par exemple le passage de NKS à Odoo. Le RAG choisit la version valable à la date de la question. Sans date, il prend celle du jour.",
+     "How do I close the cash register? (date 2026-12-10)"),
+    ("06", "cockpit", "Cockpit web",
+     "Le cockpit est une page locale pour poser des questions sans terminal. Il montre aussi l'état des modèles et permet de les charger ou de les basculer. Tout reste sur la machine.",
+     "What float stays in the cash drawer at closing?"),
+    ("07", "rejouer", "Preuve : rejouer",
+     "Une seule commande, ./rejouer.sh tout, rejoue les preuves de chaque phase. Elle compare le résultat obtenu au résultat attendu. Elle écrit un fichier JSON daté dans preuves.",
+     "Which form does HR use to create the new employee file?"),
+    ("P4", "explicabilite", "Phase 4 : explicabilité",
+     "La documentation montre le code qui décide, extrait du vrai fichier au moment de la génération. Les extraits ne peuvent donc pas dériver du code. Un carnet Colab et des captures complètent l'ensemble.",
+     "How does a manager request a badge and computer accounts for a new hire?"),
+    ("P6", "migration", "Phase 6 : migration",
+     "L'index s'exporte en une archive et se réimporte sur une autre machine. La migration a été rejouée pour le prouver. Un scan gitleaks vérifie qu'aucun secret ne part avec.",
+     "What is the steel-toe boot allowance for new employees?"),
+]
+
+
+def video(num):
+    """Chemin de la vidéo d'une brique : -anime.mp4 d'abord, sinon .mp4. None si absente."""
+    if not re.fullmatch(r"\d\d", num) or not VIDEOS.is_dir():
+        return None
+    tous = sorted(VIDEOS.glob(f"brique-{num}-*.mp4"))
+    anime = [f for f in tous if f.name.endswith("-anime.mp4")]
+    return (anime or tous or [None])[0]
+
+
+def cartes():
+    return [{"num": n, "cle": c, "titre": t, "texte": x, "question": q,
+             "essayer": "/?q=" + urllib.parse.quote(q),
+             "video": f"/visite/video/{n}" if video(n) else None} for n, c, t, x, q in CARTES]
+
+
+def tester(cle, timeout=600):
+    """Lance la commande de la liste blanche pour cette clé. KeyError si la clé est inconnue."""
+    cmd = LISTE_BLANCHE[cle]
+    try:
+        p = subprocess.run(cmd, cwd=R, capture_output=True, text=True, timeout=timeout,
+                           env={**os.environ, "PYTHONPATH": str(R), "PYTHONDONTWRITEBYTECODE": "1"})
+        code, sortie = p.returncode, (p.stdout + p.stderr)[-4000:]
+    except subprocess.TimeoutExpired:
+        code, sortie = -1, "délai dépassé"
+    return {"cle": cle, "commande": " ".join(Path(a).name if a == PY else a for a in cmd),
+            "code": code, "verdict": "PASS" if code == 0 else "FAIL", "sortie": sortie}
+
+
+TYPES = {"html": "text/html; charset=utf-8", "css": "text/css; charset=utf-8", "js": "application/javascript"}
+
+
+def get(h, chemin):
+    """Traite un GET /visite... Renvoie True si la route est connue."""
+    if chemin in ("/visite", "/visite/"):
+        h._rendre((STATIC / "html" / "visite.html").read_bytes(), type_=TYPES["html"])
+        return True
+    m = re.fullmatch(r"/visite/(css|js)/([a-z-]+\.(?:css|js))", chemin)
+    if m and (STATIC / m.group(1) / m.group(2)).is_file():
+        h._rendre((STATIC / m.group(1) / m.group(2)).read_bytes(), type_=TYPES[m.group(1)])
+        return True
+    if chemin == "/visite/cartes.json":
+        h._rendre(json.dumps(cartes(), ensure_ascii=False), type_="application/json")
+        return True
+    m = re.fullmatch(r"/visite/video/(\d\d)", chemin)
+    if m:
+        f = video(m.group(1))
+        if not f:
+            h._rendre("vidéo absente", 404, "text/plain; charset=utf-8")
+        else:
+            envoyer_video(h, f)
+        return True
+    return False
+
+
+def envoyer_video(h, f):
+    """Envoi en lecture seule avec prise en charge de Range (nécessaire au lecteur HTML5)."""
+    taille = f.stat().st_size
+    debut, fin, code = 0, taille - 1, 200
+    m = re.fullmatch(r"bytes=(\d*)-(\d*)", h.headers.get("Range", "") or "")
+    if m and (m.group(1) or m.group(2)):
+        if m.group(1):
+            debut = int(m.group(1))
+            fin = min(int(m.group(2)), taille - 1) if m.group(2) else taille - 1
+        else:
+            debut = max(0, taille - int(m.group(2)))
+        code = 206
+    h.send_response(code)
+    h.send_header("Content-Type", "video/mp4")
+    h.send_header("Accept-Ranges", "bytes")
+    h.send_header("Content-Length", str(fin - debut + 1))
+    if code == 206:
+        h.send_header("Content-Range", f"bytes {debut}-{fin}/{taille}")
+    h.end_headers()
+    with open(f, "rb") as src:
+        src.seek(debut)
+        reste = fin - debut + 1
+        try:
+            while reste > 0:
+                bloc = src.read(min(65536, reste))
+                if not bloc:
+                    break
+                h.wfile.write(bloc)
+                reste -= len(bloc)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+
+def post(h, chemin, params):
+    """POST /visite/tester avec cle=<clé>. Clé hors liste blanche : 400."""
+    if chemin != "/visite/tester":
+        return False
+    cle = params.get("cle", "")
+    if cle not in LISTE_BLANCHE:
+        h._rendre(json.dumps({"erreur": "clé hors liste blanche"}, ensure_ascii=False), 400, "application/json")
+    else:
+        h._rendre(json.dumps(tester(cle), ensure_ascii=False), type_="application/json")
+    return True

@@ -1,0 +1,7 @@
+{
+ "cle": "explicabilite",
+ "commande": "python outils/docs_pa.py --verif",
+ "code": 0,
+ "verdict": "PASS",
+ "sortie": "carte complète : PASS\nliens internes : PASS\nHTML 5 thèmes + retour en haut : PASS 29 pages\nVERDICT PASS\n"
+}

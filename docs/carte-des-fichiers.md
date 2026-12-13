@@ -5,6 +5,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | Fichier | Rôle |
 |---|---|
 | `.gitignore` | Fichiers exclus de git (index, .venv, sauvegardes). |
+| `00-DIRECTION/final-report.md` | Rapport final du projet. |
 | `00-DIRECTION/phase-0-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-0-task.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-0-verdict.md` | Mandat, rapport ou verdict de phase. |
@@ -23,6 +24,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `00-DIRECTION/phase-4-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-4-task.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-4-verdict.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase-5-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-5-task.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-6-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-6-task.md` | Mandat, rapport ou verdict de phase. |
@@ -81,8 +83,13 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `rag/recherche.py` | Recherche hybride cosinus + BM25, fusion RRF. |
 | `rag/reclassement.py` | Reclassement optionnel (reranker). |
 | `rag/reponse.py` | Réponse citée du RAG de référence (gardée, texte de refus commun). |
+| `rag/static/css/visite.css` | Styles 5 thèmes de la visite guidée. |
+| `rag/static/html/visite.html` | Page de la visite guidée (/visite). |
 | `rag/static/htmx.min.js` | HTMX servi en local par le cockpit. |
+| `rag/static/js/theme.js` | Sélecteur de thème persistant (clé odtheme). |
+| `rag/static/js/visite.js` | Cartes, vidéos et boutons Essayer et Tester de la visite. |
 | `rag/vision.py` | OCR tesseract, puis modèle de vision si actif. |
+| `rag/visite.py` | Route /visite : cartes, vidéos en lecture seule, liste blanche des tests. |
 | `rejouer.sh` | Rejeu des contrôles par phase ; branche le corpus fictif sur un clone neuf. |
 | `requirements.lock` | Versions exactes installées par install.sh. |
 | `requirements.txt` | Dépendances Python directes. |
@@ -97,5 +104,6 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `tests/test_plug_and_play.py` | Test unitaire. |
 | `tests/test_reclassement.py` | Test unitaire. |
 | `tests/test_vision_toujours.py` | Test unitaire. |
+| `tests/test_visite.py` | Test unitaire. |
 
 [Retour à l'index](index.md)

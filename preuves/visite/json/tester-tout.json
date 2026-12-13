@@ -1,0 +1,65 @@
+{
+ "brancher": {
+  "cle": "brancher",
+  "commande": "python -m unittest tests.test_plug_and_play",
+  "code": 0,
+  "verdict": "PASS",
+  "sortie": "...\n----------------------------------------------------------------------\nRan 3 tests in 2.645s\n\nOK\n"
+ },
+ "decouper": {
+  "cle": "decouper",
+  "commande": "python -m unittest tests.test_contrats",
+  "code": 0,
+  "verdict": "PASS",
+  "sortie": ".....\n----------------------------------------------------------------------\nRan 5 tests in 2.932s\n\nOK\n"
+ },
+ "repondre": {
+  "cle": "repondre",
+  "commande": "python -m unittest tests.test_phase3",
+  "code": 0,
+  "verdict": "PASS",
+  "sortie": "..\n----------------------------------------------------------------------\nRan 2 tests in 1.395s\n\nOK\n"
+ },
+ "garde-fous": {
+  "cle": "garde-fous",
+  "commande": "python -m unittest tests.test_plan -k clarification -k refus",
+  "code": 0,
+  "verdict": "PASS",
+  "sortie": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+ },
+ "version": {
+  "cle": "version",
+  "commande": "python -m unittest tests.test_plan -k version -k date",
+  "code": 0,
+  "verdict": "PASS",
+  "sortie": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+ },
+ "cockpit": {
+  "cle": "cockpit",
+  "commande": "python -m unittest tests.test_cockpit tests.test_visite",
+  "code": 0,
+  "verdict": "PASS",
+  "sortie": "...........\n----------------------------------------------------------------------\nRan 11 tests in 3.107s\n\nOK\n"
+ },
+ "rejouer": {
+  "cle": "rejouer",
+  "commande": "python -m unittest tests.test_plan tests.test_contrats tests.test_cockpit",
+  "code": 0,
+  "verdict": "PASS",
+  "sortie": "................\n----------------------------------------------------------------------\nRan 16 tests in 4.955s\n\nOK\n"
+ },
+ "explicabilite": {
+  "cle": "explicabilite",
+  "commande": "python outils/docs_pa.py --verif",
+  "code": 1,
+  "verdict": "FAIL",
+  "sortie": "carte complète : FAIL ['00-DIRECTION/final-report.md', '00-DIRECTION/phase-5-report.md', 'rag/static/css/visite.css', 'rag/static/html/visite.html', 'rag/static/js/theme.js']\nliens internes : PASS\nHTML 5 thèmes + retour en haut : PASS 29 pages\nVERDICT FAIL\n"
+ },
+ "migration": {
+  "cle": "migration",
+  "commande": "python -m unittest tests.test_export_import",
+  "code": 0,
+  "verdict": "PASS",
+  "sortie": "..\n----------------------------------------------------------------------\nRan 2 tests in 1.619s\n\nOK\n"
+ }
+}

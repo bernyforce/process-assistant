@@ -56,3 +56,21 @@ Phase 5 : le montage complet demande la voix clonée locale ; le notebook rejoue
 | Ajouter une 10e carte dans cartes.json | 🔴 Rejetée | Casse test_cartes_ordre ; carte Notebook complet placée en HTML. |
 
 Auto-critique : le contrôle de la phase 3 dépend d'un modèle local, donc sa sortie peut varier ; la partie Colab est écrite mais non prouvée. Pas de recherche web lancée : la tâche interdit les sous-agents et aucun point technique ne restait ouvert.
+
+## Correction : carte des fichiers (tâche task_0059ef808749)
+Cause : j'avais exécuté les notebooks avant de committer ce rapport ; le nouveau fichier n'était pas dans la carte, donc docs_pa --verif échouait ensuite.
+Correction : docs régénérées (carte de 113 fichiers), verifier_notebooks.py lit seulement les sorties des cellules et exige « BILAN : PASS » pour le complet (commit 67301d7).
+Rejeu : 9 notebooks en code 0 (de 1 à 10 s), verifier_notebooks.py code 0, FAIL=0 dans toutes les sorties.
+
+Sortie du BILAN (preuves/notebooks/ipynb/process-assistant.ipynb) :
+```text
+phase  0 : PASS
+phase  1 : PASS
+phase  2 : PASS
+phase  3 : PASS
+phase 3b : PASS
+phase  4 : PASS
+phase  5 : PASS
+phase  6 : PASS
+BILAN : PASS
+```

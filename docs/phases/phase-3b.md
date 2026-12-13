@@ -71,6 +71,34 @@ def fragment_question(q=""):
 - [cockpit-telephone-360](../../preuves/captures/cockpit-telephone-360.png)
 - [cmd-modele-une-ligne](../../preuves/captures/cmd-modele-une-ligne.png)
 
+## Fichiers ajoutés
+
+- `rag/cockpit.py` : serveur web du cockpit (question, modèles, routes).
+- `rag/interface.py` : alias vers le cockpit.
+- `rag/source.py` : sources cliquables : GET /source, POST /source/ouvrir (commit 6c45d6b).
+- `rag/apercu.py` : fiches des modèles (/api/modeles), pages /plan et /apprendre (commit 85d7a5f).
+- `outils/controle_liens.py` : contrôle les liens de /apprendre (commit 85d7a5f).
+- `notebooks/phase-3b.ipynb` : carnet qui rejoue la phase 3b.
+
+## Chaîne d'appel
+
+`./rag.sh serve` appelle `cmd_serve`, puis `cockpit`. Le cockpit route vers `plan`, `apercu`, `source`, `visite` et `terminal`.
+
+## Preuve
+
+`tests/test_cockpit.py`, `tests/test_source.py`, `tests/test_apercu.py` ; contrôle rejouable : `./rejouer.sh 3b`.
+
+## Changements
+
+- 2026-12-13 : commit `85d7a5f`, Cockpit : fiches des modèles (rôle, flux, service, emplacement sur disque), pages /plan et /apprendre, contrôle des liens
+- 2026-12-13 : commit `a240d1d`, Visite : terminal intégré ttyd (127.0.0.1:7681) sous chaque carte, commande relue dans COMMANDES ; Terminal.app en lien discret
+- 2026-12-13 : commit `6c45d6b`, Cockpit : sources cliquables (GET /source restreint aux dossiers connectés, POST /source/ouvrir pour les Word)
+- 2026-12-13 : commit `f34bbd6`, Notebooks par phase (0 à 6 avec 3b) et complet réaligné, générés par fabriquer_carnet.py ; docstrings ; liens Notebook dans /visite
+- 2026-12-13 : commit `0804c3e`, Thèmes : liste déroulante unique à la place des 5 boutons
+- 2026-12-13 : commit `1439227`, Visite guidée /visite : cartes, vidéos en lecture seule, liste blanche des tests, carte des fichiers complétée
+- 2026-12-10 : commit `f9454c6`, Process Assistant : code RAG, module plan, corpus fictif, jeu d'or, outils, carnet Colab
+- 2026-12-13 : fiche complétée (fichiers, chaîne d'appel, preuve, changements), mandat `documentation-phases-task.md`.
+
 Mandat, rapport et verdict : `00-DIRECTION/phase-3b-task.md`, `phase-3b-report.md`, `phase-3b-verdict.md`.
 
 [Retour à l'index](../index.md)

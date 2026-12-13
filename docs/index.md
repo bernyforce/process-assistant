@@ -16,6 +16,20 @@ Assistant qui transforme un objectif en plan pas à pas, chaque étape citant le
 ## Pages
 
 - [Carte des fichiers](carte-des-fichiers.md)
+- [Démarrage automatique](demarrage-auto.md)
+- [Journal des changements](journal-des-changements.md)
+
+## Outils transverses
+
+Ces ajouts du 2026-12-13 ne relèvent d'aucune phase. Chacun cite son commit.
+
+- Visite guidée `/visite` : `rag/visite.py` sert les cartes, les vidéos en lecture seule et la liste blanche des tests (commits `1439227`, `61a71e7`, `82b03a5`, `10c3027`). Les questions des cartes 02 et 03 reprennent les commandes de leur vidéo (mandat `documentation-phases-task.md`).
+- Terminal intégré ttyd : `rag/terminal.py` lance ttyd sur 127.0.0.1:7681 sous un chemin secret, `outils/ttyd-shell.sh` pose la commande de la carte à l'invite sans l'exécuter, `outils/test-ttyd-origine.py` prouve qu'une origine étrangère est refusée (commits `a240d1d`, `21dc09d`).
+- Démarrage automatique : LaunchAgent `outils/launchd/com.bernard.process-assistant.plist` (RunAtLoad, KeepAlive), expliqué dans [Démarrage automatique](demarrage-auto.md) (commit `661190e`).
+- Notebooks : un carnet par phase, de `notebooks/phase-0.ipynb` à `notebooks/phase-6.ipynb`, et le carnet complet `notebooks/process-assistant.ipynb`, générés par `notebooks/fabriquer_carnet.py` (commits `f34bbd6`, `d96cc6a`, `7b4796f`). Voir la [phase 4](phases/phase-4.md).
+- Sources cliquables : `rag/source.py` ouvre le fichier source cité par une étape (commit `6c45d6b`). Voir la [phase 3b](phases/phase-3b.md).
+- Sélecteur de thème : une liste déroulante unique à la place des 5 boutons, dans `outils/docs_base.py` et `rag/static/js/theme.js` (commit `0804c3e`).
+- Contrôle de fraîcheur : `python3 outils/verifier_docs.py` échoue si une fiche est plus ancienne que le code qu'elle cite.
 
 ## Phases
 

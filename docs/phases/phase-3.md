@@ -49,6 +49,29 @@ def juger(question, attendue, reponse, passages):
 - [cmd-refus](../../preuves/captures/cmd-refus.png)
 - [cmd-metriques](../../preuves/captures/cmd-metriques.png)
 
+## Fichiers ajoutés
+
+- `rag/recherche.py` : recherche hybride cosinus et BM25, fusion RRF.
+- `rag/reclassement.py` : reclassement optionnel.
+- `rag/reponse.py` : réponse citée et texte de refus commun.
+- `rag/client.py` : seul module qui parle aux serveurs de modèles.
+- `outils/evaluer.py` : mesure sur le jeu d'or.
+- `notebooks/phase-3.ipynb` : carnet qui rejoue la phase 3.
+
+## Chaîne d'appel
+
+`outils/evaluer.py` lance `rag.sh` pour chaque question du jeu d'or, puis un juge local sur `127.0.0.1:8000`. `recherche` appelle `client`, `index` et `reclassement`.
+
+## Preuve
+
+`preuves/phase-3/metriques.json` ; contrôle rejouable : `./rejouer.sh 3`.
+
+## Changements
+
+- 2026-12-13 : commit `f34bbd6`, Notebooks par phase (0 à 6 avec 3b) et complet réaligné, générés par fabriquer_carnet.py ; docstrings ; liens Notebook dans /visite
+- 2026-12-10 : commit `f9454c6`, Process Assistant : code RAG, module plan, corpus fictif, jeu d'or, outils, carnet Colab
+- 2026-12-13 : fiche complétée (fichiers, chaîne d'appel, preuve, changements), mandat `documentation-phases-task.md`.
+
 Mandat, rapport et verdict : `00-DIRECTION/phase-3-task.md`, `phase-3-report.md`, `phase-3-verdict.md`.
 
 [Retour à l'index](../index.md)

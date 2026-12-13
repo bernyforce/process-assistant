@@ -29,6 +29,25 @@ def p6():
 
 - [cmd-rejouer](../../preuves/captures/cmd-rejouer.png)
 
+## Fichiers ajoutés
+
+- `outils/rejouer.py` : contrôles rejouables par phase.
+- `notebooks/phase-6.ipynb` : carnet qui rejoue la phase 6.
+
+## Chaîne d'appel
+
+`./rejouer.sh tout` appelle `outils/rejouer.py`, qui lance chaque phase puis `p6` (export et gitleaks).
+
+## Preuve
+
+`preuves/phase-6/`, `preuves/rejeu-*.json`.
+
+## Changements
+
+- 2026-12-13 : commit `f34bbd6`, Notebooks par phase (0 à 6 avec 3b) et complet réaligné, générés par fabriquer_carnet.py ; docstrings ; liens Notebook dans /visite
+- 2026-12-10 : commit `f9454c6`, Process Assistant : code RAG, module plan, corpus fictif, jeu d'or, outils, carnet Colab
+- 2026-12-13 : fiche complétée (fichiers, chaîne d'appel, preuve, changements), mandat `documentation-phases-task.md`.
+
 Mandat, rapport et verdict : `00-DIRECTION/phase-6-task.md`, `phase-6-report.md`, `phase-6-verdict.md`.
 
 [Retour à l'index](../index.md)

@@ -43,6 +43,25 @@ def main():
 
 - [structure-fichiers](../../preuves/captures/structure-fichiers.png)
 
+## Fichiers ajoutés
+
+- `outils/gen_corpus.py` : fabrique le corpus SharePoint fictif.
+- `notebooks/phase-0.ipynb` : carnet qui rejoue la phase 0.
+
+## Chaîne d'appel
+
+`.venv/bin/python outils/gen_corpus.py` appelle `main` de `outils/gen_corpus.py`, qui écrit les fichiers de `corpus-fictif/SharePoint`.
+
+## Preuve
+
+`preuves/phase-0/` (dont `jeu-or.csv`) ; contrôle rejouable : `./rejouer.sh 0`.
+
+## Changements
+
+- 2026-12-13 : commit `f34bbd6`, Notebooks par phase (0 à 6 avec 3b) et complet réaligné, générés par fabriquer_carnet.py ; docstrings ; liens Notebook dans /visite
+- 2026-12-10 : commit `f9454c6`, Process Assistant : code RAG, module plan, corpus fictif, jeu d'or, outils, carnet Colab
+- 2026-12-13 : fiche complétée (fichiers, chaîne d'appel, preuve, changements), mandat `documentation-phases-task.md`.
+
 Mandat, rapport et verdict : `00-DIRECTION/phase-0-task.md`, `phase-0-report.md`, `phase-0-verdict.md`.
 
 [Retour à l'index](../index.md)

@@ -101,6 +101,27 @@ def construire(question, resultats, reglages, jour):
 
 - [cmd-tests](../../preuves/captures/cmd-tests.png)
 
+## Fichiers ajoutés
+
+- `rag/plan.py` : plan numéroté, version par date, clarification, refus.
+- `rag/contrats.py` : validation des contrats JSON.
+- `rag/__init__.py` : paquet rag.
+- `notebooks/phase-1.ipynb` : carnet qui rejoue la phase 1.
+
+## Chaîne d'appel
+
+`rag/cli.py` `cmd_ask` appelle `plan.planifier`, qui appelle `recherche`, `filtrer_version`, `clarification`, puis `construire` et `client`.
+
+## Preuve
+
+`.venv/bin/python -m unittest discover -s tests` ; contrôle rejouable : `./rejouer.sh 1`.
+
+## Changements
+
+- 2026-12-13 : commit `f34bbd6`, Notebooks par phase (0 à 6 avec 3b) et complet réaligné, générés par fabriquer_carnet.py ; docstrings ; liens Notebook dans /visite
+- 2026-12-10 : commit `f9454c6`, Process Assistant : code RAG, module plan, corpus fictif, jeu d'or, outils, carnet Colab
+- 2026-12-13 : fiche complétée (fichiers, chaîne d'appel, preuve, changements), mandat `documentation-phases-task.md`.
+
 Mandat, rapport et verdict : `00-DIRECTION/phase-1-task.md`, `phase-1-report.md`, `phase-1-verdict.md`.
 
 [Retour à l'index](../index.md)

@@ -79,6 +79,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `outils/rejouer.py` | Contrôles rejouables par phase, verdict attendu. |
 | `outils/test-ttyd-origine.py` | Fichier du projet. |
 | `outils/ttyd-shell.sh` | Fichier du projet. |
+| `outils/verifier_docs.py` | Contrôle que chaque fiche de docs/ est à jour et cite chaque fichier de code. |
 | `outils/verifier_notebooks.py` | Fichier du projet. |
 | `plan-jalons.html` | Version HTML du document du même nom. |
 | `plan-jalons.md` | Jalons J0 à J7 du produit complet : fait foi. |
@@ -118,6 +119,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `tests/test_bascule_modeles.py` | Test unitaire. |
 | `tests/test_cockpit.py` | Test unitaire. |
 | `tests/test_contrats.py` | Test unitaire. |
+| `tests/test_docs_a_jour.py` | Test : lance outils/verifier_docs.py et exige le code 0. |
 | `tests/test_export_import.py` | Test unitaire. |
 | `tests/test_phase3.py` | Test unitaire. |
 | `tests/test_plan.py` | Test unitaire. |

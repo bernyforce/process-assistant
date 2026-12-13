@@ -33,3 +33,26 @@ Phase 5 : le montage complet demande la voix clonée locale ; le notebook rejoue
 
 ## Commits
 - f34bbd6 : code, notebooks, docs, visite.
+
+## Checklist
+- [x] 8 notebooks de phase (0, 1, 2, 3, 3b, 4, 5, 6) avec but, schéma, getsource, exécution, contrôle, pistes.
+- [x] Notebook complet réaligné, Run all en code 0.
+- [x] Cellule Colab ou local et badge Colab dans chaque notebook.
+- [x] Génération par fabriquer_carnet.py, aucun JSON édité à la main.
+- [x] Docstrings ajoutées, 40 tests OK.
+- [x] /visite : 200, 9 cartes avec Notebook, carte Notebook complet.
+- [x] Sorties dans preuves/notebooks/ipynb, journaux dans preuves/notebooks/log.
+- [x] gitleaks propre, commits locaux sans trailer, aucun push.
+- [ ] Exécution sur Colab (non testée).
+
+## Journal de décisions
+| Option | Verdict | Raison |
+|---|---|---|
+| Un générateur unique (fabriquer_carnet.py étendu) | 🟢 Retenue | Une seule source pour les 9 notebooks, structure identique garantie. |
+| Un générateur par notebook | 🔴 Rejetée | Duplication, risque d'écart entre phase et complet. |
+| Appeler rag.sh en %%bash | 🔴 Rejetée | Dépend du .venv, absent sur Colab. |
+| Appeler cli.main dans le noyau, index jetable via RAG_DATA | 🟢 Retenue | Marche partout, ne touche ni data/ ni modeles.yaml. |
+| Rejouer le montage vidéo en phase 5 | 🔴 Rejetée | Demande la voix clonée locale ; je relis script.md et je mesure la vidéo livrée. |
+| Ajouter une 10e carte dans cartes.json | 🔴 Rejetée | Casse test_cartes_ordre ; carte Notebook complet placée en HTML. |
+
+Auto-critique : le contrôle de la phase 3 dépend d'un modèle local, donc sa sortie peut varier ; la partie Colab est écrite mais non prouvée. Pas de recherche web lancée : la tâche interdit les sous-agents et aucun point technique ne restait ouvert.

@@ -5,6 +5,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | Fichier | Rôle |
 |---|---|
 | `.gitignore` | Fichiers exclus de git (index, .venv, sauvegardes). |
+| `00-DIRECTION/cockpit-modeles-plan-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/final-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/notebooks-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-0-report.md` | Mandat, rapport ou verdict de phase. |
@@ -119,7 +120,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `tests/test_bascule_modeles.py` | Test unitaire. |
 | `tests/test_cockpit.py` | Test unitaire. |
 | `tests/test_contrats.py` | Test unitaire. |
-| `tests/test_docs_a_jour.py` | Test : lance outils/verifier_docs.py et exige le code 0. |
+| `tests/test_docs_a_jour.py` | Tests : verifier_docs.py sort en 0 sur le dépôt, et en non nul quand un code est commité après sa fiche. |
 | `tests/test_export_import.py` | Test unitaire. |
 | `tests/test_phase3.py` | Test unitaire. |
 | `tests/test_plan.py` | Test unitaire. |

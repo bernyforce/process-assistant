@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <li>Carnet : notebooks/process-assistant.ipynb (badge dans le README).</li>
 </ul>
 <h2>Code déterminant</h2>
-<h3><code>outils/docs_pa.py:91-98</code> (fonction)</h3>
+<h3><code>outils/docs_pa.py:105-112</code> (fonction)</h3>
 <p>Les extraits de cette documentation sont lus dans le code au moment de la génération : ils ne peuvent pas dériver.</p>
 <pre><code>def fonction(chemin, nom):
     &quot;&quot;&quot;(ligne début, ligne fin, texte) de la fonction `nom` dans chemin.&quot;&quot;&quot;
@@ -39,5 +39,68 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
             lignes = src.splitlines()[n.lineno - 1:n.end_lineno]
             return n.lineno, n.end_lineno, &quot;\n&quot;.join(lignes)
     raise KeyError(f&quot;{chemin}:{nom}&quot;)</code></pre>
+<h2>Fichiers ajoutés</h2>
+<ul>
+<li><code>outils/docs_pa.py</code> : génère docs/ et contrôle carte, extraits et liens.</li>
+</ul>
+<ul>
+<li><code>outils/docs_base.py</code> : Markdown vers HTML, liste déroulante des 5 thèmes (commit 0804c3e).</li>
+</ul>
+<ul>
+<li><code>outils/captures.py</code> : captures réelles.</li>
+</ul>
+<ul>
+<li><code>outils/gen-init-docs.py</code> : documents d'initialisation MD et HTML.</li>
+</ul>
+<ul>
+<li><code>outils/verifier_docs.py</code> : échoue si une fiche est plus ancienne que le code qu'elle cite, ou si un code n'est cité nulle part.</li>
+</ul>
+<ul>
+<li><code>notebooks/fabriquer_carnet.py</code> : génère les carnets par phase (commit f34bbd6).</li>
+</ul>
+<ul>
+<li><code>notebooks/process-assistant.ipynb</code> : carnet complet.</li>
+</ul>
+<ul>
+<li><code>outils/executer_notebooks.sh</code> : exécute les carnets avec le .venv.</li>
+</ul>
+<ul>
+<li><code>outils/verifier_notebooks.py</code> : lit les sorties des carnets et exige BILAN : PASS (commit 67301d7).</li>
+</ul>
+<ul>
+<li><code>notebooks/phase-4.ipynb</code> : carnet qui rejoue la phase 4.</li>
+</ul>
+<h2>Chaîne d'appel</h2>
+<p><code>outils/docs_pa.py</code> appelle <code>docs_base.ecrire</code> pour chaque page. <code>notebooks/fabriquer_carnet.py</code> écrit les <code>.ipynb</code>, <code>outils/executer_notebooks.sh</code> les exécute, <code>outils/verifier_notebooks.py</code> lit les sorties.</p>
+<h2>Preuve</h2>
+<p><code>python3 outils/docs_pa.py --verif</code>, <code>python3 outils/verifier_docs.py</code>, <code>preuves/notebooks/</code>.</p>
+<h2>Changements</h2>
+<ul>
+<li>2026-12-13 : commit <code>85d7a5f</code>, Cockpit : fiches des modèles (rôle, flux, service, emplacement sur disque), pages /plan et /apprendre, contrôle des liens</li>
+</ul>
+<ul>
+<li>2026-12-13 : commit <code>67301d7</code>, Carte des fichiers à jour ; verifier_notebooks lit les sorties seules et exige BILAN : PASS</li>
+</ul>
+<ul>
+<li>2026-12-13 : commit <code>f34bbd6</code>, Notebooks par phase (0 à 6 avec 3b) et complet réaligné, générés par fabriquer_carnet.py ; docstrings ; liens Notebook dans /visite</li>
+</ul>
+<ul>
+<li>2026-12-13 : commit <code>0804c3e</code>, Thèmes : liste déroulante unique à la place des 5 boutons</li>
+</ul>
+<ul>
+<li>2026-12-10 : commit <code>59e9236</code>, Phases 4 à 6 : vidéo vérifiée, migration rejouée, Colab réel, rapports</li>
+</ul>
+<ul>
+<li>2026-12-10 : commit <code>48895bb</code>, Phase 4 : captures, docs, README avec badge, correction du doublon pillow dans requirements.lock</li>
+</ul>
+<ul>
+<li>2026-12-10 : commit <code>f9454c6</code>, Process Assistant : code RAG, module plan, corpus fictif, jeu d'or, outils, carnet Colab</li>
+</ul>
+<ul>
+<li>2026-12-10 : commit <code>49c2c9c</code>, Documents d'initialisation : cadre, cahier des charges, jalons, conformité</li>
+</ul>
+<ul>
+<li>2026-12-13 : fiche complétée (fichiers, chaîne d'appel, preuve, changements), mandat <code>documentation-phases-task.md</code>.</li>
+</ul>
 <p>Mandat, rapport et verdict : <code>00-DIRECTION/phase-4-task.md</code>, <code>phase-4-report.md</code>, <code>phase-4-verdict.md</code>.</p>
 <p><a href="../index.html">Retour à l'index</a></p></article><p><a href="#top">Retour en haut</a></p></main></body></html>

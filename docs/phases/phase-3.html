@@ -66,5 +66,38 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <ul>
 <li><a href="../../preuves/captures/cmd-metriques.png">cmd-metriques</a></li>
 </ul>
+<h2>Fichiers ajoutés</h2>
+<ul>
+<li><code>rag/recherche.py</code> : recherche hybride cosinus et BM25, fusion RRF.</li>
+</ul>
+<ul>
+<li><code>rag/reclassement.py</code> : reclassement optionnel.</li>
+</ul>
+<ul>
+<li><code>rag/reponse.py</code> : réponse citée et texte de refus commun.</li>
+</ul>
+<ul>
+<li><code>rag/client.py</code> : seul module qui parle aux serveurs de modèles.</li>
+</ul>
+<ul>
+<li><code>outils/evaluer.py</code> : mesure sur le jeu d'or.</li>
+</ul>
+<ul>
+<li><code>notebooks/phase-3.ipynb</code> : carnet qui rejoue la phase 3.</li>
+</ul>
+<h2>Chaîne d'appel</h2>
+<p><code>outils/evaluer.py</code> lance <code>rag.sh</code> pour chaque question du jeu d'or, puis un juge local sur <code>127.0.0.1:8000</code>. <code>recherche</code> appelle <code>client</code>, <code>index</code> et <code>reclassement</code>.</p>
+<h2>Preuve</h2>
+<p><code>preuves/phase-3/metriques.json</code> ; contrôle rejouable : <code>./rejouer.sh 3</code>.</p>
+<h2>Changements</h2>
+<ul>
+<li>2026-12-13 : commit <code>f34bbd6</code>, Notebooks par phase (0 à 6 avec 3b) et complet réaligné, générés par fabriquer_carnet.py ; docstrings ; liens Notebook dans /visite</li>
+</ul>
+<ul>
+<li>2026-12-10 : commit <code>f9454c6</code>, Process Assistant : code RAG, module plan, corpus fictif, jeu d'or, outils, carnet Colab</li>
+</ul>
+<ul>
+<li>2026-12-13 : fiche complétée (fichiers, chaîne d'appel, preuve, changements), mandat <code>documentation-phases-task.md</code>.</li>
+</ul>
 <p>Mandat, rapport et verdict : <code>00-DIRECTION/phase-3-task.md</code>, <code>phase-3-report.md</code>, <code>phase-3-verdict.md</code>.</p>
 <p><a href="../index.html">Retour à l'index</a></p></article><p><a href="#top">Retour en haut</a></p></main></body></html>

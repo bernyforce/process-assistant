@@ -1,0 +1,94 @@
+<!doctype html><html lang="fr" data-theme="macos"><head><meta charset="utf-8"><title>Journal des changements</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root,[data-theme=macos]{--bg:#f5f5f7;--fg:#1d1d1f;--card:#fff;--ac:#0058b8;--bd:#d2d2d7;--f:-apple-system,sans-serif;--lk:#0058b8}
+[data-theme=win98]{--bg:#008080;--fg:#000;--card:#c0c0c0;--ac:#000080;--bd:#808080;--f:Tahoma,Arial,sans-serif;--lk:#ffffff}
+[data-theme=winxp]{--bg:#3a6ea5;--fg:#000;--card:#ece9d8;--ac:#0b58d0;--bd:#7a96df;--f:Tahoma,Verdana,sans-serif;--lk:#ffffff}
+[data-theme=linuxmint]{--bg:#e8e8e8;--fg:#2e3436;--card:#fafafa;--ac:#2f6b2f;--bd:#c4c4c4;--f:Ubuntu,sans-serif;--lk:#1d5c1d}
+[data-theme=void]{--bg:#0d1117;--fg:#e6edf3;--card:#161b22;--ac:#58a6ff;--bd:#30363d;--f:system-ui,sans-serif;--lk:#79b8ff}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);margin:0;padding:1rem;line-height:1.55}
+a{color:var(--lk)}main{max-width:62rem;margin:auto}
+article{background:var(--card);border:1px solid var(--bd);padding:1rem 1.4rem;margin:.8rem 0;color:var(--fg)}
+article a{color:var(--ac)}
+pre{background:rgba(127,127,127,.15);padding:.6rem;overflow:auto}code{font-family:ui-monospace,Menlo,monospace}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:.3rem .5rem;text-align:left;vertical-align:top}
+.theme-selector{font:inherit;font-size:1rem;padding:.3rem .5rem;margin-bottom:12px;max-width:100%;border:1px solid currentColor;border-radius:4px;cursor:pointer}
+
+</style><script>(function(){var t='macos';try{t=localStorage.getItem('odtheme')||'macos'}catch(e){}
+document.documentElement.setAttribute('data-theme',t);
+window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
+var s=document.querySelector('select.theme-selector');if(s)s.value=n};
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><article><h1>Journal des changements</h1>
+<p>Une entrée par jour, reconstituée depuis <code>git log</code>. Chaque ligne cite son commit.</p>
+<h2>2026-12-13</h2>
+<ul>
+<li><code>1439227</code> : Visite guidée /visite : cartes, vidéos en lecture seule, liste blanche des tests, carte des fichiers complétée</li>
+</ul>
+<ul>
+<li><code>0804c3e</code> : Thèmes : liste déroulante unique à la place des 5 boutons</li>
+</ul>
+<ul>
+<li><code>f34bbd6</code> : Notebooks par phase (0 à 6 avec 3b) et complet réaligné, générés par fabriquer_carnet.py ; docstrings ; liens Notebook dans /visite</li>
+</ul>
+<ul>
+<li><code>d96cc6a</code> : Preuves d'exécution des notebooks et rapport</li>
+</ul>
+<ul>
+<li><code>a581876</code> : Rapport notebooks : checklist et journal de décisions</li>
+</ul>
+<ul>
+<li><code>67301d7</code> : Carte des fichiers à jour ; verifier_notebooks lit les sorties seules et exige BILAN : PASS</li>
+</ul>
+<ul>
+<li><code>7b4796f</code> : Rejeu des 9 notebooks après correction de la carte : BILAN PASS</li>
+</ul>
+<ul>
+<li><code>82b03a5</code> : Visite : notebooks en bloc repliable, tableau Phase/Local/Colab ordonné</li>
+</ul>
+<ul>
+<li><code>61a71e7</code> : Visite : Essayer ouvre Terminal avec la commande de la vidéo, posée à l'invite sans exécution</li>
+</ul>
+<ul>
+<li><code>6c45d6b</code> : Cockpit : sources cliquables (GET /source restreint aux dossiers connectés, POST /source/ouvrir pour les Word)</li>
+</ul>
+<ul>
+<li><code>a240d1d</code> : Visite : terminal intégré ttyd (127.0.0.1:7681) sous chaque carte, commande relue dans COMMANDES ; Terminal.app en lien discret</li>
+</ul>
+<ul>
+<li><code>661190e</code> : Démarrage automatique : LaunchAgent com.bernard.process-assistant (RunAtLoad, KeepAlive) et doc MD/HTML</li>
+</ul>
+<ul>
+<li><code>10c3027</code> : Visite : vidéos des cartes P4 (brique 08), P6 (brique 09) et complète</li>
+</ul>
+<ul>
+<li><code>21dc09d</code> : Terminal intégré : ttyd sous un chemin secret (-b /jeton en mémoire), cartes.json refusé aux Host étrangers ; bloque le shell par rebinding DNS que -O laissait passer</li>
+</ul>
+<ul>
+<li><code>85d7a5f</code> : Cockpit : fiches des modèles (rôle, flux, service, emplacement sur disque), pages /plan et /apprendre, contrôle des liens</li>
+</ul>
+<ul>
+<li>Mandat <code>documentation-phases-task.md</code> : fiches de phase complétées, outils transverses, journal, <code>outils/verifier_docs.py</code>, questions des cartes 02, 03 et 05.</li>
+</ul>
+<h2>2026-12-12</h2>
+<ul>
+<li>Aucun commit ce jour-là (<code>git log --since</code> vide).</li>
+</ul>
+<h2>2026-12-11</h2>
+<ul>
+<li>Aucun commit ce jour-là (<code>git log --since</code> vide).</li>
+</ul>
+<h2>2026-12-10</h2>
+<ul>
+<li><code>49c2c9c</code> : Documents d'initialisation : cadre, cahier des charges, jalons, conformité</li>
+</ul>
+<ul>
+<li><code>ce56501</code> : Preuves : tdb, Sheet, BookStack</li>
+</ul>
+<ul>
+<li><code>f9454c6</code> : Process Assistant : code RAG, module plan, corpus fictif, jeu d'or, outils, carnet Colab</li>
+</ul>
+<ul>
+<li><code>48895bb</code> : Phase 4 : captures, docs, README avec badge, correction du doublon pillow dans requirements.lock</li>
+</ul>
+<ul>
+<li><code>59e9236</code> : Phases 4 à 6 : vidéo vérifiée, migration rejouée, Colab réel, rapports</li>
+</ul>
+<p><a href="index.html">Retour à l'index</a></p></article><p><a href="#top">Retour en haut</a></p></main></body></html>

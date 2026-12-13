@@ -66,6 +66,8 @@ ROLES = {
     "rag/apercu.py": "Cockpit : fiches des modèles (/api/modeles), plan du projet (/plan), sources pour apprendre (/apprendre).",
     "outils/controle_liens.py": "Contrôle les liens de /apprendre (200 ou 3xx), écrit preuves/apprendre/json/liens.json.",
     "notebooks/process-assistant.ipynb": "Carnet Colab (GPU T4) : installation et rejeu par phase.",
+    "outils/verifier_docs.py": "Contrôle que chaque fiche de docs/ est à jour et cite chaque fichier de code.",
+    "tests/test_docs_a_jour.py": "Tests : verifier_docs.py sort en 0 sur le dépôt, et en non nul quand un code est commité après sa fiche.",
 }
 DOSSIERS = {"tests/": "Test unitaire.", "corpus-fictif/": "Document SharePoint fictif.", "00-DIRECTION/": "Mandat, rapport ou verdict de phase.",
             "preuves/": "Preuve machine.", "docs/": "Documentation générée.", ".backups/": "Sauvegarde."}
@@ -84,8 +86,20 @@ def role(f):
 
 def suivis():
     out = subprocess.run(["git", "ls-files"], cwd=R, capture_output=True, text=True).stdout.split("\n")
-    autres = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], cwd=R, capture_output=True, text=True).stdout.split("\n")
-    return sorted({f for f in out + autres if f and not f.startswith(("preuves/", "docs/", ".backups/"))})
+    # Fichiers suivis par git seulement : un fichier non suivi (autre chantier) n'entre pas dans la carte.
+    return sorted({f for f in out if f and not f.startswith(("preuves/", "docs/", ".backups/"))})
+
+
+def conserver(chemin, debut, fin):
+    """Bloc écrit à la main dans une page générée, de la ligne `debut` jusqu'avant `fin`. Vide si absent.
+    La génération le remet à sa place : relancer docs_pa.py n'efface plus les ajouts."""
+    try:
+        txt = chemin.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    i = txt.find(debut)
+    j = txt.find(fin, i + 1) if i >= 0 else -1
+    return txt[i:j].rstrip() + "\n" if i >= 0 and j > i else ""
 
 
 def fonction(chemin, nom):
@@ -148,6 +162,9 @@ def page_phase(p):
             md += [f"### `{chemin}:{a}-{b}` ({nom})", "", expl, "", "```python", t, "```", ""]
     if caps:
         md += ["## Captures réelles", ""] + [f"- [{c}]({CAP}{c}.png)" for c in caps]
+    garde = conserver(D / "phases" / f"phase-{n}.md", "## Fichiers ajoutés", "Mandat, rapport et verdict")
+    if garde:
+        md += ["", garde.rstrip()]
     md += ["", f"Mandat, rapport et verdict : `00-DIRECTION/phase-{n}-task.md`, `phase-{n}-report.md`, `phase-{n}-verdict.md`.", "",
            "[Retour à l'index](../index.md)"]
     return "\n".join(md)
@@ -179,6 +196,7 @@ MODULES = sorted(str(p.relative_to(R)) for p in (R / "rag").glob("*.py")) + ["ou
 
 
 def main():
+    transverses = conserver(D / "index.md", "## Outils transverses", "## Phases")
     for p in PHASES:
         ecrire(D / "phases" / f"phase-{p[0]}.md", f"Phase {p[0]} : {p[1]}", page_phase(p))
     for m in MODULES:
@@ -192,10 +210,14 @@ def main():
            f"| Fidélité | {m.get('fidelite')} | ≥ 0,90 |", f"| Citations exactes | {m.get('citations_exactes')} | ≥ 0,95 |",
            f"| Refus hors corpus | {m.get('refus')} | ≥ 0,90 |", f"| Clarification | {m.get('clarification')} | ≥ 0,80 |",
            f"| Plan numéroté | {m.get('plan_numerote')} | ≥ 0,95 |", f"| Mauvaise version Odoo/NKS | {m.get('mauvaise_version')} | 0 |", "",
-           "## Pages", "", "- [Carte des fichiers](carte-des-fichiers.md)", "", "## Phases", ""]
+           "## Pages", "", "- [Carte des fichiers](carte-des-fichiers.md)", "- [Démarrage automatique](demarrage-auto.md)",
+           "- [Journal des changements](journal-des-changements.md)", ""] + ([transverses] if transverses else []) + ["## Phases", ""]
     idx += [f"- [Phase {p[0]} : {p[1]}](phases/phase-{p[0]}.md)" for p in PHASES]
     idx += ["", "## Modules", ""] + [f"- [{m_}](modules/{m_.replace('/', '-').replace('.py', '')}.md)" for m_ in MODULES]
     ecrire(D / "index.md", "Process Assistant : documentation", "\n".join(idx))
+    journal = D / "journal-des-changements.md"
+    if journal.exists():
+        ecrire(journal, "Journal des changements", journal.read_text(encoding="utf-8"), ecrire_md=False)
     print(f"PASS docs : {len(PHASES)} phases, {len(MODULES)} modules, carte de {len(suivis())} fichiers")
 
 

@@ -24,6 +24,38 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <ul>
 <li><a href="carte-des-fichiers.html">Carte des fichiers</a></li>
 </ul>
+<ul>
+<li><a href="demarrage-auto.html">Démarrage automatique</a></li>
+</ul>
+<ul>
+<li><a href="journal-des-changements.html">Journal des changements</a></li>
+</ul>
+<h2>Outils transverses</h2>
+<p>Ces ajouts du 2026-12-13 ne relèvent d'aucune phase. Chacun cite son commit.</p>
+<ul>
+<li>Visite guidée <code>/visite</code> : <code>rag/visite.py</code> sert les cartes, les vidéos en lecture seule et la liste blanche des tests (commits <code>1439227</code>, <code>61a71e7</code>, <code>82b03a5</code>, <code>10c3027</code>). Les questions des cartes 02 et 03 reprennent les commandes de leur vidéo (mandat <code>documentation-phases-task.md</code>).</li>
+</ul>
+<ul>
+<li>Terminal intégré ttyd : <code>rag/terminal.py</code> lance ttyd sur 127.0.0.1:7681 sous un chemin secret, <code>outils/ttyd-shell.sh</code> pose la commande de la carte à l'invite sans l'exécuter, <code>outils/test-ttyd-origine.py</code> prouve qu'une origine étrangère est refusée (commits <code>a240d1d</code>, <code>21dc09d</code>).</li>
+</ul>
+<ul>
+<li>Démarrage automatique : LaunchAgent <code>outils/launchd/com.bernard.process-assistant.plist</code> (RunAtLoad, KeepAlive), expliqué dans <a href="demarrage-auto.html">Démarrage automatique</a> (commit <code>661190e</code>).</li>
+</ul>
+<ul>
+<li>Notebooks : un carnet par phase, de <code>notebooks/phase-0.ipynb</code> à <code>notebooks/phase-6.ipynb</code>, et le carnet complet <code>notebooks/process-assistant.ipynb</code>, générés par <code>notebooks/fabriquer_carnet.py</code> (commits <code>f34bbd6</code>, <code>d96cc6a</code>, <code>7b4796f</code>). Voir la <a href="phases/phase-4.html">phase 4</a>.</li>
+</ul>
+<ul>
+<li>Sources cliquables : <code>rag/source.py</code> ouvre le fichier source cité par une étape (commit <code>6c45d6b</code>). Voir la <a href="phases/phase-3b.html">phase 3b</a>.</li>
+</ul>
+<ul>
+<li>Sélecteur de thème : une liste déroulante unique à la place des 5 boutons, dans <code>outils/docs_base.py</code> et <code>rag/static/js/theme.js</code> (commit <code>0804c3e</code>).</li>
+</ul>
+<ul>
+<li>Forgejo : forge git privée hébergée sur le VPS, joignable seulement par le réseau Tailscale, avec une sauvegarde quotidienne. Aucun identifiant n'est écrit dans ce dépôt.</li>
+</ul>
+<ul>
+<li>Contrôle de fraîcheur : <code>python3 outils/verifier_docs.py</code> échoue si une fiche est plus ancienne que le code qu'elle cite.</li>
+</ul>
 <h2>Phases</h2>
 <ul>
 <li><a href="phases/phase-0.html">Phase 0 : Corpus fictif et jeu d'or</a></li>

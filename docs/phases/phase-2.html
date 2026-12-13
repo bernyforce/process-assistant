@@ -52,5 +52,44 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <ul>
 <li><a href="../../preuves/captures/cmd-update.png">cmd-update</a></li>
 </ul>
+<h2>Fichiers ajoutés</h2>
+<ul>
+<li><code>rag/cli.py</code> : commandes connect, update, status, ask, search, serve, export, import.</li>
+</ul>
+<ul>
+<li><code>rag/config.py</code> : lecture des YAML et des variables RAG_*.</li>
+</ul>
+<ul>
+<li><code>rag/ingestion.py</code> : parcours du dossier branché.</li>
+</ul>
+<ul>
+<li><code>rag/extraction.py</code> : lecture PDF, Word, images en unités fichier et page.</li>
+</ul>
+<ul>
+<li><code>rag/vision.py</code> : OCR tesseract, puis modèle de vision si actif.</li>
+</ul>
+<ul>
+<li><code>rag/decoupage.py</code> : découpage en passages.</li>
+</ul>
+<ul>
+<li><code>rag/index.py</code> : index SQLite (vecteurs et FTS5).</li>
+</ul>
+<ul>
+<li><code>notebooks/phase-2.ipynb</code> : carnet qui rejoue la phase 2.</li>
+</ul>
+<h2>Chaîne d'appel</h2>
+<p><code>./rag.sh connect</code> appelle <code>cmd_connect</code> (écrit <code>dossiers.yaml</code>). <code>./rag.sh update</code> appelle <code>cmd_update</code>, puis <code>ingestion</code>, <code>extraction</code> (avec <code>vision</code>), <code>decoupage</code>, <code>client</code> pour les embeddings et <code>index</code>.</p>
+<h2>Preuve</h2>
+<p>Second <code>./rag.sh update</code> avec traites = 0 ; contrôle rejouable : <code>./rejouer.sh 2</code>.</p>
+<h2>Changements</h2>
+<ul>
+<li>2026-12-13 : commit <code>f34bbd6</code>, Notebooks par phase (0 à 6 avec 3b) et complet réaligné, générés par fabriquer_carnet.py ; docstrings ; liens Notebook dans /visite</li>
+</ul>
+<ul>
+<li>2026-12-10 : commit <code>f9454c6</code>, Process Assistant : code RAG, module plan, corpus fictif, jeu d'or, outils, carnet Colab</li>
+</ul>
+<ul>
+<li>2026-12-13 : fiche complétée (fichiers, chaîne d'appel, preuve, changements), mandat <code>documentation-phases-task.md</code>.</li>
+</ul>
 <p>Mandat, rapport et verdict : <code>00-DIRECTION/phase-2-task.md</code>, <code>phase-2-report.md</code>, <code>phase-2-verdict.md</code>.</p>
 <p><a href="../index.html">Retour à l'index</a></p></article><p><a href="#top">Retour en haut</a></p></main></body></html>

@@ -29,6 +29,7 @@ Ces ajouts du 2026-12-13 ne relèvent d'aucune phase. Chacun cite son commit.
 - Notebooks : un carnet par phase, de `notebooks/phase-0.ipynb` à `notebooks/phase-6.ipynb`, et le carnet complet `notebooks/process-assistant.ipynb`, générés par `notebooks/fabriquer_carnet.py` (commits `f34bbd6`, `d96cc6a`, `7b4796f`). Voir la [phase 4](phases/phase-4.md).
 - Sources cliquables : `rag/source.py` ouvre le fichier source cité par une étape (commit `6c45d6b`). Voir la [phase 3b](phases/phase-3b.md).
 - Sélecteur de thème : une liste déroulante unique à la place des 5 boutons, dans `outils/docs_base.py` et `rag/static/js/theme.js` (commit `0804c3e`).
+- Forgejo : forge git privée hébergée sur le VPS, joignable seulement par le réseau Tailscale, avec une sauvegarde quotidienne. Aucun identifiant n'est écrit dans ce dépôt.
 - Contrôle de fraîcheur : `python3 outils/verifier_docs.py` échoue si une fiche est plus ancienne que le code qu'elle cite.
 
 ## Phases

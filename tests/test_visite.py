@@ -40,7 +40,7 @@ class TestVisite(unittest.TestCase):
         t = b.decode()
         self.assertEqual(code, 200)
         for th in ("win98", "winxp", "macos", "linuxmint", "void"):
-            self.assertIn(f'data-t="{th}"', t)
+            self.assertIn(f'value="{th}"', t)
         self.assertIn('href="#top"', t)
         self.assertIn("odtheme", self.get("/visite/js/theme.js")[2].decode())
         self.assertEqual(self.get("/visite/css/visite.css")[0], 200)

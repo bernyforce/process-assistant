@@ -193,7 +193,7 @@ CSS = """:root{--bg:#f5f5f7;--fg:#1d1d1f;--card:#fff;--acc:#0066cc;--bd:#d2d2d7;
 [data-theme=void]{--bg:#0b0d12;--fg:#e8eaf0;--card:#151922;--acc:#7cc4ff;--bd:#2a3140;--f:system-ui,sans-serif}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f)}main{max-width:900px;margin:0 auto;padding:16px;background:var(--card)}
 a{color:var(--acc)}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:6px;text-align:left}
-.theme-selector{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.theme-selector button{padding:6px 10px}code{background:rgba(127,127,127,.15);padding:1px 4px}"""
+.theme-selector{font:inherit;font-size:1rem;padding:.3rem .5rem;margin-bottom:12px;max-width:100%;border:1px solid currentColor;border-radius:4px;cursor:pointer}code{background:rgba(127,127,127,.15);padding:1px 4px}"""
 THEMES = [("win98", "🪟 98"), ("winxp", "🐬 XP"), ("macos", "🍎 Mac"), ("linuxmint", "🍃 Mint"), ("void", "🌌 Void")]
 
 
@@ -234,10 +234,10 @@ def md2html(md):
 
 
 def page(title, body, nav):
-    btns = "".join(f'<button onclick="T(\'{k}\')">{v}</button>' for k, v in THEMES)
+    btns = "".join(f'<option value="{k}">{v}</option>' for k, v in THEMES)
     return f"""<!doctype html><html lang="fr" data-theme="macos"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><style>{CSS}</style>
 <script>function T(t){{document.documentElement.dataset.theme=t;try{{localStorage.setItem('odtheme',t)}}catch(e){{}}}}try{{var s=localStorage.getItem('odtheme');if(s)document.documentElement.dataset.theme=s}}catch(e){{}}</script></head>
-<body><main id="top"><div class="theme-selector">{btns}</div><p>{nav}</p><h1>{html.escape(title)}</h1>
+<body><main id="top"><select class="theme-selector" aria-label="Thème" onchange="T(this.value)">{btns}</select><script>try{{document.currentScript.previousElementSibling.value=document.documentElement.getAttribute("data-theme")||"macos"}}catch(e){{}}</script><p>{nav}</p><h1>{html.escape(title)}</h1>
 {body}
 <p><a href="#top">↑ Retour en haut</a></p></main></body></html>
 """

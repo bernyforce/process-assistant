@@ -10,13 +10,13 @@ article{background:var(--card);border:1px solid var(--bd);padding:1rem 1.4rem;ma
 article a{color:var(--ac)}
 pre{background:rgba(127,127,127,.15);padding:.6rem;overflow:auto}code{font-family:ui-monospace,Menlo,monospace}
 table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:.3rem .5rem;text-align:left;vertical-align:top}
-.theme-selector{display:flex;gap:.4rem;flex-wrap:wrap}.theme-selector button{font:inherit;padding:.3rem .7rem;cursor:pointer}
-.theme-selector button.on{outline:2px solid var(--ac)}
+.theme-selector{font:inherit;font-size:1rem;padding:.3rem .5rem;margin-bottom:12px;max-width:100%;border:1px solid currentColor;border-radius:4px;cursor:pointer}
+
 </style><script>(function(){var t='macos';try{t=localStorage.getItem('odtheme')||'macos'}catch(e){}
 document.documentElement.setAttribute('data-theme',t);
 window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
-document.querySelectorAll('.theme-selector button').forEach(function(b){b.classList.toggle('on',b.dataset.t===n)})};
-document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><div class="theme-selector"><button data-t="win98" onclick="setTheme('win98')">98</button><button data-t="winxp" onclick="setTheme('winxp')">XP</button><button data-t="macos" onclick="setTheme('macos')">Mac</button><button data-t="linuxmint" onclick="setTheme('linuxmint')">Mint</button><button data-t="void" onclick="setTheme('void')">Void</button></div><article><h1>Process Assistant : documentation</h1>
+var s=document.querySelector('select.theme-selector');if(s)s.value=n};
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><script>try{document.currentScript.previousElementSibling.value=document.documentElement.getAttribute("data-theme")||"macos"}catch(e){}</script><article><h1>Process Assistant : documentation</h1>
 <p>Assistant qui transforme un objectif en plan pas à pas, chaque étape citant le fichier et la page du document SharePoint (fictif).</p>
 <h2>Résultats mesurés (phase 3)</h2>
 <table><thead><tr><th>Mesure</th><th>Valeur</th><th>Seuil</th></tr></thead><tbody><tr><td>Fidélité</td><td>1.0</td><td>≥ 0,90</td></tr><tr><td>Citations exactes</td><td>1.0</td><td>≥ 0,95</td></tr><tr><td>Refus hors corpus</td><td>1.0</td><td>≥ 0,90</td></tr><tr><td>Clarification</td><td>1.0</td><td>≥ 0,80</td></tr><tr><td>Plan numéroté</td><td>1.0</td><td>≥ 0,95</td></tr><tr><td>Mauvaise version Odoo/NKS</td><td>0</td><td>0</td></tr></tbody></table>

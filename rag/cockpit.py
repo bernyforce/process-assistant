@@ -14,7 +14,7 @@ from pathlib import Path
 from . import client, config, recherche, reponse, plan, visite
 
 STATIC = Path(__file__).resolve().parent / "static"
-THEMES = [("win98", "98"), ("winxp", "XP"), ("macos", "Mac"), ("linuxmint", "Mint"), ("void", "Void")]
+THEMES = [("win98", "🪟 98"), ("winxp", "🐬 XP"), ("macos", "🍎 Mac"), ("linuxmint", "🍃 Mint"), ("void", "🌌 Void")]
 
 
 # ---------- journal en ajout seul ----------
@@ -215,7 +215,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--f);margin:0;padding:
 main{max-width:60rem;margin:auto}.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:1rem;margin:.8rem 0}
 button,input,select{font:inherit;padding:.35rem .7rem;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);color:var(--fg)}
 button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button.on{background:var(--ac);color:#fff}
-.theme-selector,nav{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}.ok{color:#2a9d3f}.ko{color:#d1342f}
+.theme-selector{font:inherit;font-size:1rem;padding:.3rem .5rem;margin-bottom:12px;max-width:100%;border:1px solid currentColor;border-radius:4px;cursor:pointer}nav{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}.ok{color:#2a9d3f}.ko{color:#d1342f}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--bd);padding:.3rem;text-align:left;vertical-align:top}small{opacity:.75}
 """
 
@@ -223,17 +223,17 @@ JS = """
 (function(){var t='macos';try{t=localStorage.getItem('odtheme')||'macos'}catch(e){}
 document.documentElement.setAttribute('data-theme',t);
 window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
-document.querySelectorAll('.theme-selector button').forEach(function(b){b.classList.toggle('on',b.dataset.t===n)})};
+var s=document.querySelector('select.theme-selector');if(s)s.value=n};
 document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();
 """
 
 
 def page(q=""):
-    th = "".join(f'<button data-t="{k}" onclick="setTheme(\'{k}\')">{v}</button>' for k, v in THEMES)
+    th = "".join(f'<option value="{k}">{v}</option>' for k, v in THEMES)
     return f"""<!doctype html><html lang="fr" data-theme="macos"><head><meta charset="utf-8"><title>Cockpit RAG</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>{CSS}</style><script>{JS}</script>
 <script src="/static/htmx.min.js"></script></head><body id="top"><main>
-<h1>Cockpit RAG</h1><div class="theme-selector">{th}</div>
+<h1>Cockpit RAG</h1><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)">{th}</select>
 <nav><button hx-get="/fragment/question" hx-target="#contenu">Question</button>
 <button hx-get="/fragment/modeles" hx-target="#contenu">Modèles</button> <a href="/visite">Visite guidée</a></nav>
 <div id="contenu" hx-get="/fragment/question{"?q=" + urllib.parse.quote(q) if q else ""}" hx-trigger="load"></div>

@@ -10,9 +10,7 @@
 <body id="top">
 <main>
 <h1>Visite guidée de Process Assistant</h1>
-<div class="theme-selector">
-<button data-t="win98">🪟 98</button><button data-t="winxp">🐬 XP</button><button data-t="macos">🍎 Mac</button><button data-t="linuxmint">🍃 Mint</button><button data-t="void">🌌 Void</button>
-</div>
+<select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><script>try{document.currentScript.previousElementSibling.value=document.documentElement.getAttribute("data-theme")||"macos"}catch(e){}</script>
 <p>Une carte par brique. Chaque carte montre la vidéo, ouvre le cockpit avec une question d'exemple, ou lance un test côté serveur. Documents fictifs seulement.</p>
 <p><a href="/">Ouvrir le cockpit</a></p>
 <div id="cartes"><p>Chargement…</p></div>

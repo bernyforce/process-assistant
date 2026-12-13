@@ -6,7 +6,7 @@ from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 D = R / "docs"
 
-THEMES = [("win98", "98"), ("winxp", "XP"), ("macos", "Mac"), ("linuxmint", "Mint"), ("void", "Void")]
+THEMES = [("win98", "🪟 98"), ("winxp", "🐬 XP"), ("macos", "🍎 Mac"), ("linuxmint", "🍃 Mint"), ("void", "🌌 Void")]
 CSS = """
 :root,[data-theme=macos]{--bg:#f5f5f7;--fg:#1d1d1f;--card:#fff;--ac:#0058b8;--bd:#d2d2d7;--f:-apple-system,sans-serif;--lk:#0058b8}
 [data-theme=win98]{--bg:#008080;--fg:#000;--card:#c0c0c0;--ac:#000080;--bd:#808080;--f:Tahoma,Arial,sans-serif;--lk:#ffffff}
@@ -19,13 +19,13 @@ article{background:var(--card);border:1px solid var(--bd);padding:1rem 1.4rem;ma
 article a{color:var(--ac)}
 pre{background:rgba(127,127,127,.15);padding:.6rem;overflow:auto}code{font-family:ui-monospace,Menlo,monospace}
 table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:.3rem .5rem;text-align:left;vertical-align:top}
-.theme-selector{display:flex;gap:.4rem;flex-wrap:wrap}.theme-selector button{font:inherit;padding:.3rem .7rem;cursor:pointer}
-.theme-selector button.on{outline:2px solid var(--ac)}
+.theme-selector{font:inherit;font-size:1rem;padding:.3rem .5rem;margin-bottom:12px;max-width:100%;border:1px solid currentColor;border-radius:4px;cursor:pointer}
+
 """
 JS = """(function(){var t='macos';try{t=localStorage.getItem('odtheme')||'macos'}catch(e){}
 document.documentElement.setAttribute('data-theme',t);
 window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
-document.querySelectorAll('.theme-selector button').forEach(function(b){b.classList.toggle('on',b.dataset.t===n)})};
+var s=document.querySelector('select.theme-selector');if(s)s.value=n};
 document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();"""
 
 
@@ -82,10 +82,10 @@ def ecrire(chemin, titre, md, ecrire_md=True):
     chemin.parent.mkdir(parents=True, exist_ok=True)
     if ecrire_md:
         chemin.write_text(md.strip() + "\n", encoding="utf-8")
-    th = "".join(f'<button data-t="{k}" onclick="setTheme(\'{k}\')">{v}</button>' for k, v in THEMES)
+    th = "".join(f'<option value="{k}">{v}</option>' for k, v in THEMES)
     page = (f'<!doctype html><html lang="fr" data-theme="macos"><head><meta charset="utf-8"><title>{html.escape(titre)}</title>'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><style>{CSS}</style><script>{JS}</script></head>'
-            f'<body id="top"><main><div class="theme-selector">{th}</div><article>{md2html(md)}</article>'
+            f'<body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)">{th}</select><article>{md2html(md)}</article>'
             f'<p><a href="#top">Retour en haut</a></p></main></body></html>')
     chemin.with_suffix(".html").write_text(page, encoding="utf-8")
 

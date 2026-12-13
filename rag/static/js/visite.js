@@ -10,12 +10,22 @@
     var b = el("p", "boutons");
     var a = el("a", "bouton", "Essayer"); a.href = c.essayer; a.target = "_blank"; a.rel = "noopener"; b.appendChild(a);
     var t = el("button", null, "Tester"); b.appendChild(t); d.appendChild(b);
-    var nb = el("p", "notebooks", "Phase" + (c.phases.length > 1 ? "s " : " ") + c.phases.join(", ") + " : ");
-    (c.notebooks || []).forEach(function (n) {
-      var l = el("a", "bouton", "Notebook " + n.nom.replace("phase-", "")); l.href = n.local; nb.appendChild(l); nb.appendChild(document.createTextNode(" "));
-      var k = el("a", null, "Colab"); k.href = n.colab; k.target = "_blank"; k.rel = "noopener"; nb.appendChild(k); nb.appendChild(document.createTextNode(" "));
+    var nbs = c.notebooks || [];
+    var nb = el("details", "notebooks");
+    nb.appendChild(el("summary", null, "Notebooks (" + nbs.length + ")"));
+    var tb = el("table", "nb"), hd = el("tr");
+    ["Phase", "Local", "Colab"].forEach(function (h) { hd.appendChild(el("th", null, h)); });
+    tb.appendChild(hd);
+    nbs.forEach(function (n) {
+      var tr = el("tr");
+      tr.appendChild(el("td", null, n.phase + (n.titre ? " · " + n.titre : "")));
+      var l = el("a", null, "Ouvrir"); l.href = n.local;
+      var k = el("a", null, "Colab"); k.href = n.colab; k.target = "_blank"; k.rel = "noopener";
+      var t1 = el("td"); t1.appendChild(l); tr.appendChild(t1);
+      var t2 = el("td"); t2.appendChild(k); tr.appendChild(t2);
+      tb.appendChild(tr);
     });
-    d.appendChild(nb);
+    nb.appendChild(tb); d.appendChild(nb);
     var res = el("div", "resultat"); d.appendChild(res);
     t.onclick = function () {
       t.disabled = true; res.textContent = "Test en cours…";

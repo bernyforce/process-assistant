@@ -61,6 +61,9 @@ class TestVisite(unittest.TestCase):
                 self.assertEqual(code, 200)
                 self.assertIn("cells", json.loads(b))
                 self.assertTrue(n["colab"].endswith(n["local"].rsplit("/", 1)[1]))
+                self.assertTrue(n["titre"], n["nom"])
+            ordre = [visite.ORDRE_PHASES.index(n["phase"]) for n in c["notebooks"]]
+            self.assertEqual(ordre, sorted(ordre))
         self.assertIn("/visite/notebook/process-assistant.ipynb", self.get("/visite")[2].decode())
         with self.assertRaises(urllib.error.HTTPError):
             self.get("/visite/notebook/..%2Fmodeles.ipynb")

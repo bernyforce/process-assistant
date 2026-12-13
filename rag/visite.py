@@ -65,9 +65,23 @@ NOTEBOOKS = R / "notebooks"
 COLAB = "https://colab.research.google.com/github/bernyforce/process-assistant/blob/main/notebooks/"
 
 
+ORDRE_PHASES = ["0", "1", "2", "3", "3b", "4", "5", "6"]
+
+
+def titre_phase(p):
+    """Nom court de la phase, lu dans le titre de docs/phases/phase-N.md. Chaîne vide si absent."""
+    try:
+        l = (R / "docs" / "phases" / f"phase-{p}.md").read_text(encoding="utf-8").splitlines()[0]
+        return l.split(":", 1)[1].strip() if ":" in l else ""
+    except (OSError, IndexError):
+        return ""
+
+
 def lien_notebook(nom):
     """Lien local (servi en lecture seule par /visite/notebook/) et lien Colab vers le même chemin sur main."""
-    return {"nom": nom, "local": f"/visite/notebook/{nom}.ipynb", "colab": f"{COLAB}{nom}.ipynb"}
+    p = nom.replace("phase-", "")
+    return {"nom": nom, "phase": p, "titre": titre_phase(p),
+            "local": f"/visite/notebook/{nom}.ipynb", "colab": f"{COLAB}{nom}.ipynb"}
 
 
 def video(num):
@@ -83,7 +97,7 @@ def cartes():
     return [{"num": n, "cle": c, "titre": t, "texte": x, "question": q,
              "essayer": "/?q=" + urllib.parse.quote(q),
              "video": f"/visite/video/{n}" if video(n) else None,
-             "phases": PHASES_CARTE[c], "notebooks": [lien_notebook(f"phase-{p}") for p in PHASES_CARTE[c]]}
+             "phases": PHASES_CARTE[c], "notebooks": [lien_notebook(f"phase-{p}") for p in sorted(PHASES_CARTE[c], key=ORDRE_PHASES.index)]}
             for n, c, t, x, q in CARTES]
 
 

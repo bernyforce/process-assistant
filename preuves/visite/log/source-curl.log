@@ -1,0 +1,6 @@
+RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf -> 200 application/pdf
+Caisse-POS/CAISSE-103 Remboursement client.jpg -> 200 image/jpeg
+../../../AGENTS.md -> 403 text/plain; charset=utf-8
+/etc/hosts -> 403 text/plain; charset=utf-8
+RH-HR/absent.pdf -> 404 text/plain; charset=utf-8
+POST Origin evil -> 403

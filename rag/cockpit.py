@@ -11,7 +11,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import client, config, recherche, reponse, plan, visite
+from . import client, config, recherche, reponse, plan, visite, source
 
 STATIC = Path(__file__).resolve().parent / "static"
 THEMES = [("win98", "🪟 98"), ("winxp", "🐬 XP"), ("macos", "🍎 Mac"), ("linuxmint", "🍃 Mint"), ("void", "🌌 Void")]
@@ -248,7 +248,7 @@ def fragment_question(q=""):
         try:
             reg = config.reglages()
             rep = plan.planifier(q, reg)
-            src = "".join(f"<li>[{s['n']}] {html.escape(s['fichier'])}, page {s['page']}</li>" for s in rep["sources"])
+            src = "".join(f"<li>[{s['n']}] {source.lien(s['fichier'], s['page'])}</li>" for s in rep["sources"])
             corps = f"<div class='card'><h2>Plan ({html.escape(rep['date'])})</h2><p style='white-space:pre-line'>{html.escape(rep['texte'])}</p><h3>Sources</h3><ul>{src or '<li>aucune</li>'}</ul></div>"
         except Exception as e:
             corps = f"<div class='card'><b>Erreur :</b> {html.escape(str(e))}</div>"
@@ -301,6 +301,8 @@ class Gestionnaire(BaseHTTPRequestHandler):
         try:
             if u.path == "/":
                 return self._rendre(page(p.get("q", "").strip()))
+            if source.get(self, u, p):
+                return
             if u.path.startswith("/visite") and visite.get(self, u.path):
                 return
             if u.path == "/static/htmx.min.js":
@@ -321,7 +323,7 @@ class Gestionnaire(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length", 0))
         p = {k: v[0] for k, v in urllib.parse.parse_qs(self.rfile.read(n).decode("utf-8")).items()}
         try:
-            if visite.post(self, self.path, p):
+            if visite.post(self, self.path, p) or source.post(self, self.path, p):
                 return
             if self.path == "/action":
                 ok, msg = agir(p["role"], p["action"])

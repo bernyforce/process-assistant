@@ -6,6 +6,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 |---|---|
 | `.gitignore` | Fichiers exclus de git (index, .venv, sauvegardes). |
 | `00-DIRECTION/final-report.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/notebooks-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-0-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-0-task.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-0-verdict.md` | Mandat, rapport ou verdict de phase. |

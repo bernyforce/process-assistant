@@ -63,6 +63,8 @@ ROLES = {
     "outils/gitleaks.toml": "Configuration gitleaks.",
     "outils/gen-init-docs.py": "Génère les documents d'initialisation MD et HTML.",
     "notebooks/fabriquer_carnet.py": "Écrit le carnet Colab.",
+    "rag/apercu.py": "Cockpit : fiches des modèles (/api/modeles), plan du projet (/plan), sources pour apprendre (/apprendre).",
+    "outils/controle_liens.py": "Contrôle les liens de /apprendre (200 ou 3xx), écrit preuves/apprendre/json/liens.json.",
     "notebooks/process-assistant.ipynb": "Carnet Colab (GPU T4) : installation et rejeu par phase.",
 }
 DOSSIERS = {"tests/": "Test unitaire.", "corpus-fictif/": "Document SharePoint fictif.", "00-DIRECTION/": "Mandat, rapport ou verdict de phase.",

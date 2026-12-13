@@ -10,7 +10,7 @@
 
 ## Code déterminant
 
-### `outils/docs_pa.py:89-96` (fonction)
+### `outils/docs_pa.py:91-98` (fonction)
 
 Les extraits de cette documentation sont lus dans le code au moment de la génération : ils ne peuvent pas dériver.
 

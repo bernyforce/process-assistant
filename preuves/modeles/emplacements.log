@@ -1,0 +1,33 @@
+$ curl -s 127.0.0.1:8000/v1/models
+LFM3-1.7B-Q4_K_M {"status": {"value": "unloaded", "args": ["/Users/bf/ai-stack/llama-qwen4/src/build/bin/llama-server", "--host", "127.0.0.1", "--jinja", "--log-colors", "off", "--port", "0", "--sleep-idle-seconds", "600", "--alias", "LFM3-1.7B-Q4_K_M", "--ctx-size", "32768", "--cache-type-k", "q8_0", "--cache-type-v", "q8_0", "--flash-attn", "on", "--model", "/Users/bf/ai-stack/models/lfm3/LFM3-1.7B-Q4_K_M.gguf",
+Qwen3.8-27B-UD-Q4_K_M {"status": {"value": "unloaded", "args": ["/Users/bf/ai-stack/llama-qwen4/src/build/bin/llama-server", "--host", "127.0.0.1", "--jinja", "--log-colors", "off", "--min-p", "0.0", "--port", "62738", "--presence-penalty", "0.0", "--repeat-penalty", "1.0", "--sleep-idle-seconds", "600", "--temperature", "1.0", "--top-k", "20", "--top-p", "0.95", "--alias", "Qwen3.8-27B-UD-Q4_K_M", "--ctx-size", "65536
+Qwen3.8-4B-Distill-Q4_K_M {"status": {"value": "unloaded", "args": ["/Users/bf/ai-stack/llama-qwen4/src/build/bin/llama-server", "--chat-template-kwargs", "{\"enable_thinking\":false}", "--host", "127.0.0.1", "--jinja", "--log-colors", "off", "--port", "55182", "--sleep-idle-seconds", "600", "--alias", "Qwen3.8-4B-Distill-Q4_K_M", "--ctx-size", "32768", "--cache-type-k", "q8_0", "--cache-type-v", "q8_0", "--flash-attn", "o
+Qwen4-35B-A3B-UD-Q4_K_M {"status": {"value": "sleeping", "args": ["/Users/bf/ai-stack/llama-qwen4/src/build/bin/llama-server", "--host", "127.0.0.1", "--jinja", "--log-colors", "off", "--min-p", "0.0", "--port", "63967", "--presence-penalty", "0.0", "--repeat-penalty", "1.0", "--sleep-idle-seconds", "600", "--temperature", "1.0", "--top-k", "20", "--top-p", "0.95", "--alias", "Qwen4-35B-A3B-UD-Q4_K_M", "--ctx-size", "655
+gemma-4-26B-A4B-heretic-Q4_K_M {"status": {"value": "sleeping", "args": ["/Users/bf/ai-stack/llama-qwen4/src/build/bin/llama-server", "--host", "127.0.0.1", "--jinja", "--log-colors", "off", "--port", "50860", "--sleep-idle-seconds", "600", "--temperature", "1.0", "--top-k", "64", "--top-p", "0.95", "--alias", "gemma-4-26B-A4B-heretic-Q4_K_M", "--ctx-size", "32768", "--cache-type-k", "q8_0", "--cache-type-v", "q8_0", "--flash-a
+handy-computer/SenseVoiceSmall-gguf:Q8_0 {"status": {"value": "unloaded", "args": ["/Users/bf/ai-stack/llama-qwen4/src/build/bin/llama-server", "--host", "127.0.0.1", "--log-colors", "off", "--port", "0", "--sleep-idle-seconds", "600", "--alias", "handy-computer/SenseVoiceSmall-gguf:Q8_0", "--hf-repo", "handy-computer/SenseVoiceSmall-gguf:Q8_0"], "preset": "[handy-computer/SenseVoiceSmall-gguf:Q8_0]\nlog-colors = off\nsleep-idle-seconds 
+handy-computer/canary-180m-flash-gguf:Q8_0 {"status": {"value": "unloaded", "args": ["/Users/bf/ai-stack/llama-qwen4/src/build/bin/llama-server", "--host", "127.0.0.1", "--log-colors", "off", "--port", "0", "--sleep-idle-seconds", "600", "--alias", "handy-computer/canary-180m-flash-gguf:Q8_0", "--hf-repo", "handy-computer/canary-180m-flash-gguf:Q8_0"], "preset": "[handy-computer/canary-180m-flash-gguf:Q8_0]\nlog-colors = off\nsleep-idle-se
+unsloth/Qwen4-35B-A3B-GGUF:Q4_K_M {"status": {"value": "unloaded", "args": ["/Users/bf/ai-stack/llama-qwen4/src/build/bin/llama-server", "--host", "127.0.0.1", "--log-colors", "off", "--port", "0", "--sleep-idle-seconds", "600", "--alias", "unsloth/Qwen4-35B-A3B-GGUF:Q4_K_M", "--hf-repo", "unsloth/Qwen4-35B-A3B-GGUF:Q4_K_M"], "preset": "[unsloth/Qwen4-35B-A3B-GGUF:Q4_K_M]\nlog-colors = off\nsleep-idle-seconds = 600\nhf-repo = unsl
+$ curl -s 127.0.0.1:11434/api/tags
+bge-m3:latest 1157672605
+qwen2.5:1.5b 986061892
+qwen2.5vl-3b-cpu:latest 3200626734
+granite3.2-vision:2b 2437852465
+qwen2.5vl:3b 3200627168
+$ curl -s 127.0.0.1:8092/v1/models
+{"models":[{"name":"/Users/bf/ai-stack/models/rerank/bge-reranker-v2-m3-Q8_0.gguf","model":"/Users/bf/ai-stack/models/rerank/bge-reranker-v2-m3-Q8_0.gguf","modified_at":"","size":"","digest":"","type":"model","description":"","tags":[""],"capabilities":["completion"],"parameters":"","details":{"pare
+$ ps llama-server
+llama-server -m /Users/bf/ai-stack/models/rerank/bge-reranker-v2-m3-Q8_0.gguf --reranking --port 8092 -c 8192 -ub 8192
+/opt/homebrew/bin/llama-server -m /Users/bf/ai-stack/models/chat-distill/Qwen3.8-4B-Q4_K_M.gguf --alias dictee-fr -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -c 4096 --chat-template-kwargs {"enable_thinking":false} --port 8087 --host 127.0.0.1 --jinja --temp 0
+/Users/bf/ai-stack/llama-qwen4/src/build/bin/llama-server --models-preset /Users/bf/ai-stack/config/models.ini --models-max 2 --sleep-idle-seconds 600 --host 127.0.0.1 --port 8000
+/Users/bf/ai-stack/llama-qwen4/src/build/bin/llama-server --host 127.0.0.1 --jinja --log-colors off --port 50860 --sleep-idle-seconds 600 --temperature 1.0 --top-k 64 --top-p 0.95 --alias gemma-4-26B-A4B-heretic-Q4_K_M --ctx-size 32768 --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on --model /Users/bf/ai-stack/models/gemma4-heretic/gemma-4-26B-A4B-it-uncensored-heretic-Q4_K_M.gguf --n-gpu-l
+/Users/bf/ai-stack/llama-qwen4/src/build/bin/llama-server --host 127.0.0.1 --jinja --log-colors off --min-p 0.0 --port 63967 --presence-penalty 0.0 --repeat-penalty 1.0 --sleep-idle-seconds 600 --temperature 1.0 --top-k 20 --top-p 0.95 --alias Qwen4-35B-A3B-UD-Q4_K_M --ctx-size 65536 --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on --model /Users/bf/.cache/huggingface/hub/models--unsloth--Q
+/opt/homebrew/bin/llama-server -m /Users/bf/ai-stack/models/lfm3/LFM3-1.7B-Q4_K_M.gguf --alias LFM3-Fast-Agent -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -c 16384 --chat-template-kwargs {"enable_thinking":false} --port 8086 --host 127.0.0.1 --jinja --temp 0.1 --top-k 50 --repeat-penalty 1.1
+$ ollama show --modelfile bge-m3 | grep ^FROM
+FROM /Users/bf/.ollama/models/blobs/sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c
+$ ollama show --modelfile qwen2.5vl-3b-cpu | grep ^FROM
+FROM /Users/bf/.ollama/models/blobs/sha256-e9758e589d443f653821b7be9bb9092c1bf7434522b70ec6e83591b1320fdb4d
+$ curl -s 127.0.0.1:11434/api/show (bge-m3) modelfile FROM
+['FROM /Users/bf/.ollama/models/blobs/sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c']
+$ ls -l GGUF
+-rw-r--r--@ 1 bf  staff  16796015104 Dec  9 22:47 /Users/bf/ai-stack/models/gemma4-heretic/gemma-4-26B-A4B-it-uncensored-heretic-Q4_K_M.gguf
+-rw-r--r--@ 1 bf  staff    635676416 Nov 18 02:49 /Users/bf/ai-stack/models/rerank/bge-reranker-v2-m3-Q8_0.gguf

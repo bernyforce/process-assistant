@@ -9,7 +9,7 @@
 
 ## Code déterminant
 
-### `rag/cockpit.py:175-203` (basculer)
+### `rag/cockpit.py:176-204` (basculer)
 
 Changer de modèle = réécrire la ligne `modele:` d'un bloc de modeles.yaml, après sauvegarde, avec trace dans le journal.
 
@@ -45,7 +45,7 @@ def basculer(role, modele, qui="cockpit"):
     return str(sauve)
 ```
 
-### `rag/cockpit.py:245-256` (fragment_question)
+### `rag/cockpit.py:248-259` (fragment_question)
 
 L'onglet Question appelle le module plan et affiche le plan avec ses sources.
 
@@ -56,7 +56,7 @@ def fragment_question(q=""):
         try:
             reg = config.reglages()
             rep = plan.planifier(q, reg)
-            src = "".join(f"<li>[{s['n']}] {html.escape(s['fichier'])}, page {s['page']}</li>" for s in rep["sources"])
+            src = "".join(f"<li>[{s['n']}] {source.lien(s['fichier'], s['page'])}</li>" for s in rep["sources"])
             corps = f"<div class='card'><h2>Plan ({html.escape(rep['date'])})</h2><p style='white-space:pre-line'>{html.escape(rep['texte'])}</p><h3>Sources</h3><ul>{src or '<li>aucune</li>'}</ul></div>"
         except Exception as e:
             corps = f"<div class='card'><b>Erreur :</b> {html.escape(str(e))}</div>"

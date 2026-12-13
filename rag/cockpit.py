@@ -12,7 +12,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import client, config, recherche, reponse, plan, visite, source, terminal
+from . import apercu, client, config, recherche, reponse, plan, visite, source, terminal
 
 STATIC = Path(__file__).resolve().parent / "static"
 THEMES = [("win98", "🪟 98"), ("winxp", "🐬 XP"), ("macos", "🍎 Mac"), ("linuxmint", "🍃 Mint"), ("void", "🌌 Void")]
@@ -217,7 +217,7 @@ main{max-width:60rem;margin:auto}.card{background:var(--card);border:1px solid v
 button,input,select{font:inherit;padding:.35rem .7rem;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);color:var(--fg)}
 button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button.on{background:var(--ac);color:#fff}
 .theme-selector{font:inherit;font-size:1rem;padding:.3rem .5rem;margin-bottom:12px;max-width:100%;border:1px solid currentColor;border-radius:4px;cursor:pointer}nav{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}.ok{color:#2a9d3f}.ko{color:#d1342f}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--bd);padding:.3rem;text-align:left;vertical-align:top}small{opacity:.75}
+table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{overflow-wrap:anywhere;border-bottom:1px solid var(--bd);padding:.3rem;text-align:left;vertical-align:top}small{opacity:.75}
 """
 
 JS = """
@@ -229,17 +229,19 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 """
 
 
-def page(q=""):
+def page(q="", onglet=""):
     """Page HTML du cockpit : sélecteur de thème, onglets Question et Modèles chargés par HTMX.
     `q` pré-remplit la question (lien « Essayer » de la visite)."""
     th = "".join(f'<option value="{k}">{v}</option>' for k, v in THEMES)
+    depart = "/fragment/modeles" if onglet == "modeles" else "/fragment/question" + ("?q=" + urllib.parse.quote(q) if q else "")
     return f"""<!doctype html><html lang="fr" data-theme="macos"><head><meta charset="utf-8"><title>Cockpit RAG</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>{CSS}</style><script>{JS}</script>
 <script src="/static/htmx.min.js"></script></head><body id="top"><main>
 <h1>Cockpit RAG</h1><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)">{th}</select>
 <nav><button hx-get="/fragment/question" hx-target="#contenu">Question</button>
-<button hx-get="/fragment/modeles" hx-target="#contenu">Modèles</button> <a href="/visite">Visite guidée</a></nav>
-<div id="contenu" hx-get="/fragment/question{"?q=" + urllib.parse.quote(q) if q else ""}" hx-trigger="load"></div>
+<button hx-get="/fragment/modeles" hx-target="#contenu">Modèles</button> <a href="/plan">Plan du projet</a>
+<a href="/apprendre">Pour aller plus loin</a> <a href="/visite">Visite guidée</a></nav>
+<div id="contenu" hx-get="{depart}" hx-trigger="load"></div>
 <p><a href="#top">Retour en haut</a></p></main></body></html>"""
 
 
@@ -301,7 +303,7 @@ class Gestionnaire(BaseHTTPRequestHandler):
         p = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
         try:
             if u.path == "/":
-                return self._rendre(page(p.get("q", "").strip()))
+                return self._rendre(page(p.get("q", "").strip(), p.get("onglet", "")))
             if source.get(self, u, p):
                 return
             if u.path.startswith("/visite") and visite.get(self, u.path):
@@ -310,8 +312,13 @@ class Gestionnaire(BaseHTTPRequestHandler):
                 return self._rendre((STATIC / "htmx.min.js").read_bytes(), type_="application/javascript")
             if u.path == "/fragment/question":
                 return self._rendre(fragment_question(p.get("q", "").strip()))
-            if u.path == "/fragment/modeles":
+            if u.path == "/fragment/modeles":  # fiches tout de suite, gestion (sondes lentes) ensuite
+                return self._rendre(apercu.fragment_fiches() + "<h2>Gestion</h2><div hx-get='/fragment/gestion' "
+                                    "hx-trigger='load'>Chargement de l'état…</div>")
+            if u.path == "/fragment/gestion":
                 return self._rendre(fragment_modeles())
+            if apercu.get(self, u, p):
+                return
             if u.path == "/fragment/actif":
                 return self._rendre(fragment_actif(p.get("date", "").strip()))
             if u.path == "/etat.json":

@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-13T12:57:15",
+ "source": "/Users/bf/projets/Process Assistant/00-DIRECTION/sources-apprentissage-rag.md",
+ "liens": [
+  {
+   "titre": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "url": "https://arxiv.org/abs/2005.11401",
+   "code": 200,
+   "ok": true
+  },
+  {
+   "titre": "What is RAG? Retrieval-Augmented Generation AI Explained",
+   "url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+   "code": 200,
+   "ok": true
+  },
+  {
+   "titre": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+   "url": "https://arxiv.org/abs/2312.10997",
+   "code": 200,
+   "ok": true
+  },
+  {
+   "titre": "M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
+   "url": "https://arxiv.org/abs/2402.03216",
+   "code": 200,
+   "ok": true
+  },
+  {
+   "titre": "BAAI/bge-m3 (fiche du modèle)",
+   "url": "https://huggingface.co/BAAI/bge-m3",
+   "code": 200,
+   "ok": true
+  },
+  {
+   "titre": "BAAI/bge-reranker-v2-m3 (fiche du modèle)",
+   "url": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+   "code": 200,
+   "ok": true
+  },
+  {
+   "titre": "Introducing Contextual Retrieval",
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "code": 308,
+   "ok": true
+  },
+  {
+   "titre": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+   "url": "https://arxiv.org/abs/2309.15217",
+   "code": 200,
+   "ok": true
+  },
+  {
+   "titre": "Ragas documentation",
+   "url": "https://docs.ragas.io/en/stable/",
+   "code": 200,
+   "ok": true
+  },
+  {
+   "titre": "llama.cpp, tools/server/README.md",
+   "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+   "code": 200,
+   "ok": true
+  },
+  {
+   "titre": "Ollama, docs/api.md",
+   "url": "https://github.com/ollama/ollama/blob/main/docs/api.md",
+   "code": 200,
+   "ok": true
+  },
+  {
+   "titre": "GGUF (documentation du Hub)",
+   "url": "https://huggingface.co/docs/hub/gguf",
+   "code": 200,
+   "ok": true
+  },
+  {
+   "titre": "A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions",
+   "url": "https://arxiv.org/abs/2311.05232",
+   "code": 200,
+   "ok": true
+  },
+  {
+   "titre": "Reduce hallucinations",
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "code": 200,
+   "ok": true
+  },
+  {
+   "titre": "Building and Evaluating Advanced RAG",
+   "url": "https://www.deeplearning.ai/short-courses/building-evaluating-advanced-rag/",
+   "code": 308,
+   "ok": true
+  }
+ ]
+}

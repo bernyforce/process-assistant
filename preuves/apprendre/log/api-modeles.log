@@ -1,0 +1,4 @@
+reponse True llama-server (port 8000) True /Users/bf/ai-stack/models/gemma4-heretic/gemma-4-26B-A4B-it-uncensored-heretic-Q4_K_M.gguf 16796015104
+embeddings True Ollama (port 11434) True /Users/bf/.ollama/models/blobs/sha256-daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c 1157671200
+vision False Ollama (port 11434) True /Users/bf/.ollama/models/blobs/sha256-e9758e589d443f653821b7be9bb9092c1bf7434522b70ec6e83591b1320fdb4d 3200614720
+reranker False llama-server (port 8092) True /Users/bf/ai-stack/models/rerank/bge-reranker-v2-m3-Q8_0.gguf 635676416

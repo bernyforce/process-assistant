@@ -66,6 +66,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `notebooks/phase-6.ipynb` | Fichier du projet. |
 | `notebooks/process-assistant.ipynb` | Carnet Colab (GPU T4) : installation et rejeu par phase. |
 | `outils/captures.py` | Captures réelles (cockpit, commandes). |
+| `outils/controle_liens.py` | Contrôle les liens de /apprendre (200 ou 3xx), écrit preuves/apprendre/json/liens.json. |
 | `outils/docs_base.py` | Markdown vers HTML 5 thèmes. |
 | `outils/docs_pa.py` | Génère docs/ et contrôle la carte, les extraits et les liens. |
 | `outils/evaluer.py` | DÉTERMINANT : mesure fidélité, citations, refus, clarification, version. |
@@ -73,14 +74,18 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `outils/gen-init-docs.py` | Génère les documents d'initialisation MD et HTML. |
 | `outils/gen_corpus.py` | DÉTERMINANT : fabrique le corpus SharePoint 100 % fictif. |
 | `outils/gitleaks.toml` | Configuration gitleaks. |
+| `outils/launchd/com.bernard.process-assistant.plist` | Fichier du projet. |
 | `outils/planches.py` | Fichier du projet. |
 | `outils/rejouer.py` | Contrôles rejouables par phase, verdict attendu. |
+| `outils/test-ttyd-origine.py` | Fichier du projet. |
+| `outils/ttyd-shell.sh` | Fichier du projet. |
 | `outils/verifier_notebooks.py` | Fichier du projet. |
 | `plan-jalons.html` | Version HTML du document du même nom. |
 | `plan-jalons.md` | Jalons J0 à J7 du produit complet : fait foi. |
 | `rag.sh` | Lanceur de la CLI (connect, update, ask, serve, export). |
 | `rag/README.md` | Commandes de démarrage des serveurs de modèles. |
 | `rag/__init__.py` | Paquet rag. |
+| `rag/apercu.py` | Cockpit : fiches des modèles (/api/modeles), plan du projet (/plan), sources pour apprendre (/apprendre). |
 | `rag/cli.py` | Commandes de la CLI ; `ask --date` appelle le module plan. |
 | `rag/client.py` | Seul module qui parle aux serveurs de modèles (API compatible OpenAI). |
 | `rag/cockpit.py` | Cockpit web HTMX : onglet Question (plan) et onglet Modèles (état, bascule). |
@@ -95,11 +100,13 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `rag/recherche.py` | Recherche hybride cosinus + BM25, fusion RRF. |
 | `rag/reclassement.py` | Reclassement optionnel (reranker). |
 | `rag/reponse.py` | Réponse citée du RAG de référence (gardée, texte de refus commun). |
+| `rag/source.py` | Fichier du projet. |
 | `rag/static/css/visite.css` | Fichier du projet. |
 | `rag/static/html/visite.html` | Version HTML du document du même nom. |
 | `rag/static/htmx.min.js` | HTMX servi en local par le cockpit. |
 | `rag/static/js/theme.js` | Fichier du projet. |
 | `rag/static/js/visite.js` | Fichier du projet. |
+| `rag/terminal.py` | Fichier du projet. |
 | `rag/vision.py` | OCR tesseract, puis modèle de vision si actif. |
 | `rag/visite.py` | Fichier du projet. |
 | `rejouer.sh` | Rejeu des contrôles par phase ; branche le corpus fictif sur un clone neuf. |
@@ -107,6 +114,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `requirements.txt` | Dépendances Python directes. |
 | `tests/faux_serveur.py` | Test unitaire. |
 | `tests/outils_tests.py` | Test unitaire. |
+| `tests/test_apercu.py` | Test unitaire. |
 | `tests/test_bascule_modeles.py` | Test unitaire. |
 | `tests/test_cockpit.py` | Test unitaire. |
 | `tests/test_contrats.py` | Test unitaire. |
@@ -115,6 +123,8 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `tests/test_plan.py` | Test unitaire. |
 | `tests/test_plug_and_play.py` | Test unitaire. |
 | `tests/test_reclassement.py` | Test unitaire. |
+| `tests/test_source.py` | Test unitaire. |
+| `tests/test_terminal.py` | Test unitaire. |
 | `tests/test_vision_toujours.py` | Test unitaire. |
 | `tests/test_visite.py` | Test unitaire. |
 

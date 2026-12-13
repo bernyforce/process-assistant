@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <li><code>./rejouer.sh 3b</code>.</li>
 </ul>
 <h2>Code déterminant</h2>
-<h3><code>rag/cockpit.py:175-203</code> (basculer)</h3>
+<h3><code>rag/cockpit.py:176-204</code> (basculer)</h3>
 <p>Changer de modèle = réécrire la ligne <code>modele:</code> d'un bloc de modeles.yaml, après sauvegarde, avec trace dans le journal.</p>
 <pre><code>def basculer(role, modele, qui=&quot;cockpit&quot;):
     &quot;&quot;&quot;Change `modele:` du bloc du rôle dans modeles.yaml (commentaires conservés), sauvegarde horodatée avant.&quot;&quot;&quot;
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
         raise RuntimeError(&quot;écriture non conforme, original restauré&quot;)
     journaliser_modele(role, modele, &quot;bascule&quot;, qui)
     return str(sauve)</code></pre>
-<h3><code>rag/cockpit.py:245-256</code> (fragment_question)</h3>
+<h3><code>rag/cockpit.py:248-259</code> (fragment_question)</h3>
 <p>L'onglet Question appelle le module plan et affiche le plan avec ses sources.</p>
 <pre><code>def fragment_question(q=&quot;&quot;):
     corps = &quot;&quot;
@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
         try:
             reg = config.reglages()
             rep = plan.planifier(q, reg)
-            src = &quot;&quot;.join(f&quot;&lt;li&gt;[{s[&#x27;n&#x27;]}] {html.escape(s[&#x27;fichier&#x27;])}, page {s[&#x27;page&#x27;]}&lt;/li&gt;&quot; for s in rep[&quot;sources&quot;])
+            src = &quot;&quot;.join(f&quot;&lt;li&gt;[{s[&#x27;n&#x27;]}] {source.lien(s[&#x27;fichier&#x27;], s[&#x27;page&#x27;])}&lt;/li&gt;&quot; for s in rep[&quot;sources&quot;])
             corps = f&quot;&lt;div class=&#x27;card&#x27;&gt;&lt;h2&gt;Plan ({html.escape(rep[&#x27;date&#x27;])})&lt;/h2&gt;&lt;p style=&#x27;white-space:pre-line&#x27;&gt;{html.escape(rep[&#x27;texte&#x27;])}&lt;/p&gt;&lt;h3&gt;Sources&lt;/h3&gt;&lt;ul&gt;{src or &#x27;&lt;li&gt;aucune&lt;/li&gt;&#x27;}&lt;/ul&gt;&lt;/div&gt;&quot;
         except Exception as e:
             corps = f&quot;&lt;div class=&#x27;card&#x27;&gt;&lt;b&gt;Erreur :&lt;/b&gt; {html.escape(str(e))}&lt;/div&gt;&quot;

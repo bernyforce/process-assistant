@@ -16,7 +16,6 @@ Assistant qui transforme un objectif en plan pas à pas, chaque étape citant le
 ## Pages
 
 - [Carte des fichiers](carte-des-fichiers.md)
-- [Démarrage automatique](demarrage-auto.md)
 
 ## Phases
 
@@ -32,6 +31,7 @@ Assistant qui transforme un objectif en plan pas à pas, chaque étape citant le
 ## Modules
 
 - [rag/__init__.py](modules/rag-__init__.md)
+- [rag/apercu.py](modules/rag-apercu.md)
 - [rag/cli.py](modules/rag-cli.md)
 - [rag/client.py](modules/rag-client.md)
 - [rag/cockpit.py](modules/rag-cockpit.md)
@@ -46,6 +46,8 @@ Assistant qui transforme un objectif en plan pas à pas, chaque étape citant le
 - [rag/recherche.py](modules/rag-recherche.md)
 - [rag/reclassement.py](modules/rag-reclassement.md)
 - [rag/reponse.py](modules/rag-reponse.md)
+- [rag/source.py](modules/rag-source.md)
+- [rag/terminal.py](modules/rag-terminal.md)
 - [rag/vision.py](modules/rag-vision.md)
 - [rag/visite.py](modules/rag-visite.md)
 - [outils/gen_corpus.py](modules/outils-gen_corpus.md)

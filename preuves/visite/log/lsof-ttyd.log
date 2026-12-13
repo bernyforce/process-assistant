@@ -1,0 +1,2 @@
+python3.1 85542   bf    3u  IPv4 0xeae39b8f7e155179      0t0  TCP 127.0.0.1:8765 (LISTEN)
+ttyd      85547   bf   10u  IPv4 0x50b4f7766820304f      0t0  TCP 127.0.0.1:7681 (LISTEN)

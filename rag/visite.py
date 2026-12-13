@@ -76,6 +76,7 @@ COMMANDES = {
     "complet": ["./rejouer.sh tout"],
 }
 ORIGINES = {"127.0.0.1:8765", "localhost:8765"}
+TTYD_PORT = int(os.environ.get("RAG_TTYD_PORT", "7681"))  # ttyd sur 127.0.0.1 (rag/terminal.py)
 
 
 def script_terminal(commande, depot=R):
@@ -142,13 +143,13 @@ def video(num):
 
 def cartes():
     return [{"num": n, "cle": c, "titre": t, "texte": x, "question": q,
-             "essayer": "/?q=" + urllib.parse.quote(q), "commandes": COMMANDES[c],
+             "essayer": "/?q=" + urllib.parse.quote(q), "commandes": COMMANDES[c], "ttyd": TTYD_PORT,
              "video": f"/visite/video/{n}" if video(n) else None,
              "phases": PHASES_CARTE[c], "notebooks": [lien_notebook(f"phase-{p}") for p in sorted(PHASES_CARTE[c], key=ORDRE_PHASES.index)]}
             for n, c, t, x, q in CARTES] + [
         {"num": "C", "cle": "complet", "titre": "Essayer le projet complet",
          "texte": "Une seule commande rejoue toutes les phases dans l'ordre, comme la vidéo complète.",
-         "question": "", "essayer": "/", "commandes": COMMANDES["complet"], "video": None, "phases": [],
+         "question": "", "essayer": "/", "commandes": COMMANDES["complet"], "ttyd": TTYD_PORT, "video": None, "phases": [],
          "notebooks": [{"nom": "process-assistant", "phase": "0 à 6", "titre": "Toutes les phases",
                         "local": "/visite/notebook/process-assistant.ipynb", "colab": f"{COLAB}process-assistant.ipynb"}]}]
 

@@ -2,6 +2,7 @@
 import datetime
 import html
 import json
+import signal
 import re
 import shutil
 import subprocess
@@ -11,7 +12,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import client, config, recherche, reponse, plan, visite, source
+from . import client, config, recherche, reponse, plan, visite, source, terminal
 
 STATIC = Path(__file__).resolve().parent / "static"
 THEMES = [("win98", "🪟 98"), ("winxp", "🐬 XP"), ("macos", "🍎 Mac"), ("linuxmint", "🍃 Mint"), ("void", "🌌 Void")]
@@ -341,8 +342,12 @@ class Gestionnaire(BaseHTTPRequestHandler):
 
 def servir(port=8765):
     srv = ThreadingHTTPServer(("127.0.0.1", port), Gestionnaire)
+    tty = terminal.demarrer()
+    signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))  # launchd arrête par SIGTERM
     print(f"Cockpit RAG sur http://127.0.0.1:{port}", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
         pass
+    finally:
+        terminal.arreter(tty)

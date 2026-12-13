@@ -1,21 +1,29 @@
 (function () {
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
-  // « Essayer » : ouvre Terminal dans le dépôt, commande tapée mais pas lancée. Une commande par bouton, dans l'ordre de la vidéo.
+  // « Essayer » : terminal intégré (ttyd, 127.0.0.1) sous la carte, dans le dépôt, commande tapée mais pas lancée.
+  // Le navigateur ne passe que la clé et l'index ; le script relit la commande dans la table COMMANDES.
+  // « Ouvrir dans Terminal » garde l'ancienne voie (Terminal.app par osascript).
   function essayer(c, b, d) {
-    var etat = el("span", "etat-terminal");
+    var etat = el("span", "etat-terminal"), cadre = null;
     c.commandes.forEach(function (cmd, i) {
       var n = c.commandes.length > 1 ? "Essayer " + (i + 1) + "/" + c.commandes.length : "Essayer";
       var x = el("button", "bouton", n); x.title = cmd;
       x.onclick = function () {
-        etat.textContent = "Ouverture du Terminal…";
-        fetch("/visite/terminal", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "cle=" + encodeURIComponent(c.cle) + "&i=" + i })
-          .then(function (r) { return r.json(); })
-          .then(function (j) { etat.textContent = j.erreur ? "Refus : " + j.erreur : (j.code === 0 ? "Terminal ouvert : appuie sur Entrée." : "Échec osascript (code " + j.code + ")"); })
-          .catch(function (e) { etat.textContent = "Échec : " + e; });
+        if (!cadre) { cadre = el("iframe", "terminal"); cadre.title = "Terminal intégré"; d.appendChild(cadre); }
+        cadre.src = "http://127.0.0.1:" + (c.ttyd || 7681) + "/?arg=" + encodeURIComponent(c.cle) + "&arg=" + i;
+        etat.textContent = "Terminal intégré ouvert sous la carte : appuie sur Entrée pour lancer.";
       };
       b.appendChild(x);
     });
-    b.appendChild(etat);
+    var o = el("a", "discret", "Ouvrir dans Terminal"); o.href = "#";
+    o.onclick = function (e) {
+      e.preventDefault(); etat.textContent = "Ouverture du Terminal…";
+      fetch("/visite/terminal", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "cle=" + encodeURIComponent(c.cle) + "&i=0" })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { etat.textContent = j.erreur ? "Refus : " + j.erreur : (j.code === 0 ? "Terminal ouvert : appuie sur Entrée." : "Échec osascript (code " + j.code + ")"); })
+        .catch(function (e) { etat.textContent = "Échec : " + e; });
+    };
+    b.appendChild(o); b.appendChild(etat);
   }
   function commandes(c, d) {
     c.commandes.forEach(function (cmd) { var p = el("pre", "commande"); p.appendChild(el("code", null, cmd)); d.appendChild(p); });

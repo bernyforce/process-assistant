@@ -88,6 +88,19 @@ class TestVisite(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertEqual(j["verdict"], "PASS", j["sortie"])
 
+    def test_videos_p4_p6_complete(self):
+        cs = {c["num"]: c for c in visite.cartes()}
+        attendu = {"P4": ("/visite/video/08", "brique-08-"), "P6": ("/visite/video/09", "brique-09-"),
+                   "C": ("/visite/video/complet", visite.VIDEO_COMPLETE)}
+        for num, (url, nom) in attendu.items():
+            if not (visite.video_complete() if num == "C" else visite.video(num)):
+                self.skipTest("vidéos absentes sur cette machine")
+            self.assertEqual(cs[num]["video"], url)
+            code, h, b = self.get(url, {"Range": "bytes=0-99"})
+            self.assertEqual((code, len(b)), (206, 100))
+        self.assertTrue(visite.video("P4").name.startswith("brique-08-"))
+        self.assertEqual(cs["03"]["video"], "/visite/video/03")
+
     def test_video_range(self):
         if not visite.video("01"):
             self.skipTest("dossier vidéos absent")

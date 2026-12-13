@@ -78,6 +78,7 @@
     cs.filter(function (c) { return c.cle === "complet"; }).forEach(function (c) {
       var d = el("section", "card"); d.id = "essayer-complet";
       d.appendChild(el("h2", null, c.titre)); d.appendChild(el("p", null, c.texte));
+      if (c.video) { var v = el("video"); v.controls = true; v.preload = "metadata"; v.src = c.video; d.appendChild(v); }
       var b = el("p", "boutons"); essayer(c, b, d); d.appendChild(b); commandes(c, d);
       z.insertBefore(d, z.firstChild);
     });

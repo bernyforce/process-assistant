@@ -132,8 +132,19 @@ def lien_notebook(nom):
             "local": f"/visite/notebook/{nom}.ipynb", "colab": f"{COLAB}{nom}.ipynb"}
 
 
+# Cartes sans numéro à deux chiffres : P4 et P6 lisent les briques 08 et 09.
+VIDEO_CARTE = {"P4": "08", "P6": "09"}
+VIDEO_COMPLETE = "process-assistant-complet.mp4"
+
+
+def video_complete():
+    f = VIDEOS / VIDEO_COMPLETE
+    return f if f.is_file() else None
+
+
 def video(num):
     """Chemin de la vidéo d'une brique : -anime.mp4 d'abord, sinon .mp4. None si absente."""
+    num = VIDEO_CARTE.get(num, num)
     if not re.fullmatch(r"\d\d", num) or not VIDEOS.is_dir():
         return None
     tous = sorted(VIDEOS.glob(f"brique-{num}-*.mp4"))
@@ -144,12 +155,13 @@ def video(num):
 def cartes():
     return [{"num": n, "cle": c, "titre": t, "texte": x, "question": q,
              "essayer": "/?q=" + urllib.parse.quote(q), "commandes": COMMANDES[c], "ttyd": TTYD_PORT,
-             "video": f"/visite/video/{n}" if video(n) else None,
+             "video": f"/visite/video/{VIDEO_CARTE.get(n, n)}" if video(n) else None,
              "phases": PHASES_CARTE[c], "notebooks": [lien_notebook(f"phase-{p}") for p in sorted(PHASES_CARTE[c], key=ORDRE_PHASES.index)]}
             for n, c, t, x, q in CARTES] + [
         {"num": "C", "cle": "complet", "titre": "Essayer le projet complet",
          "texte": "Une seule commande rejoue toutes les phases dans l'ordre, comme la vidéo complète.",
-         "question": "", "essayer": "/", "commandes": COMMANDES["complet"], "ttyd": TTYD_PORT, "video": None, "phases": [],
+         "question": "", "essayer": "/", "commandes": COMMANDES["complet"], "ttyd": TTYD_PORT,
+         "video": "/visite/video/complet" if video_complete() else None, "phases": [],
          "notebooks": [{"nom": "process-assistant", "phase": "0 à 6", "titre": "Toutes les phases",
                         "local": "/visite/notebook/process-assistant.ipynb", "colab": f"{COLAB}process-assistant.ipynb"}]}]
 
@@ -190,9 +202,9 @@ def get(h, chemin):
         else:
             h._rendre("notebook absent", 404, "text/plain; charset=utf-8")
         return True
-    m = re.fullmatch(r"/visite/video/(\d\d)", chemin)
+    m = re.fullmatch(r"/visite/video/(\d\d|complet)", chemin)
     if m:
-        f = video(m.group(1))
+        f = video_complete() if m.group(1) == "complet" else video(m.group(1))
         if not f:
             h._rendre("vidéo absente", 404, "text/plain; charset=utf-8")
         else:

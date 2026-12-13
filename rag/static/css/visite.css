@@ -25,3 +25,6 @@ table.nb{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.95em;
 table.nb th,table.nb td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--bord);overflow-wrap:anywhere;vertical-align:top}
 table.nb th:nth-child(n+2),table.nb td:nth-child(n+2){width:4.5em}
 table.nb a{color:var(--acc);text-decoration:underline;font:inherit}
+pre.commande { margin: .3em 0; padding: .3em .6em; overflow-x: auto; }
+a.discret { font-size: .85em; opacity: .75; }
+.etat-terminal { margin-left: .5em; font-size: .9em; }

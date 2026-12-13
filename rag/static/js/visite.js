@@ -1,5 +1,25 @@
 (function () {
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+  // « Essayer » : ouvre Terminal dans le dépôt, commande tapée mais pas lancée. Une commande par bouton, dans l'ordre de la vidéo.
+  function essayer(c, b, d) {
+    var etat = el("span", "etat-terminal");
+    c.commandes.forEach(function (cmd, i) {
+      var n = c.commandes.length > 1 ? "Essayer " + (i + 1) + "/" + c.commandes.length : "Essayer";
+      var x = el("button", "bouton", n); x.title = cmd;
+      x.onclick = function () {
+        etat.textContent = "Ouverture du Terminal…";
+        fetch("/visite/terminal", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "cle=" + encodeURIComponent(c.cle) + "&i=" + i })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { etat.textContent = j.erreur ? "Refus : " + j.erreur : (j.code === 0 ? "Terminal ouvert : appuie sur Entrée." : "Échec osascript (code " + j.code + ")"); })
+          .catch(function (e) { etat.textContent = "Échec : " + e; });
+      };
+      b.appendChild(x);
+    });
+    b.appendChild(etat);
+  }
+  function commandes(c, d) {
+    c.commandes.forEach(function (cmd) { var p = el("pre", "commande"); p.appendChild(el("code", null, cmd)); d.appendChild(p); });
+  }
   function carte(c) {
     var d = el("section", "card"); d.id = "brique-" + c.num;
     d.appendChild(el("h2", null, c.num + " · " + c.titre));
@@ -8,8 +28,11 @@
     else d.appendChild(el("p", "ko", "Vidéo absente pour cette brique."));
     var q = el("p", "question", "Question d'exemple : " + c.question); d.appendChild(q);
     var b = el("p", "boutons");
-    var a = el("a", "bouton", "Essayer"); a.href = c.essayer; a.target = "_blank"; a.rel = "noopener"; b.appendChild(a);
+    essayer(c, b, d);
     var t = el("button", null, "Tester"); b.appendChild(t); d.appendChild(b);
+    commandes(c, d);
+    var a = el("a", "discret", "Poser la question dans le cockpit"); a.href = c.essayer; a.target = "_blank"; a.rel = "noopener";
+    var pa = el("p"); pa.appendChild(a); d.appendChild(pa);
     var nbs = c.notebooks || [];
     var nb = el("details", "notebooks");
     nb.appendChild(el("summary", null, "Notebooks (" + nbs.length + ")"));
@@ -43,6 +66,12 @@
   }
   fetch("/visite/cartes.json").then(function (r) { return r.json(); }).then(function (cs) {
     var z = document.getElementById("cartes"); z.textContent = "";
-    cs.forEach(function (c) { z.appendChild(carte(c)); });
+    cs.forEach(function (c) { if (c.cle !== "complet") z.appendChild(carte(c)); });
+    cs.filter(function (c) { return c.cle === "complet"; }).forEach(function (c) {
+      var d = el("section", "card"); d.id = "essayer-complet";
+      d.appendChild(el("h2", null, c.titre)); d.appendChild(el("p", null, c.texte));
+      var b = el("p", "boutons"); essayer(c, b, d); d.appendChild(b); commandes(c, d);
+      z.insertBefore(d, z.firstChild);
+    });
   });
 })();

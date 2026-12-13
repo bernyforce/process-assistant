@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import shlex
 import subprocess
 import urllib.parse
 from pathlib import Path
@@ -56,6 +57,52 @@ CARTES = [
 ]
 
 
+# Commandes « Essayer » : celles tapées dans la vidéo de chaque carte (journaux/brique-NN-*.journal.log).
+# Le navigateur n'envoie qu'une clé et un index ; la commande vient toujours de cette table.
+JOURNAUX = Path(os.environ.get("RAG_JOURNAUX", "/Users/bf/projets/Process Assistant/05-Livrables/videos/journaux"))
+COMMANDES = {
+    "brancher": ["ls corpus-fictif/SharePoint/*", "./rag.sh connect corpus-fictif/SharePoint", "./rag.sh update"],
+    "decouper": ["./rag.sh update", './rag.sh search "remboursement client" | head -4'],
+    "repondre": ['./rag.sh ask "Comment accueillir un employé saisonnier ?"'],
+    "garde-fous": ['./rag.sh ask "What is the vacation policy for managers?"',
+                   './rag.sh ask "Which tax forms does a new hire fill?"'],
+    "version": ['./rag.sh ask "How do I close the cash register?" --date 2026-11-01',
+                './rag.sh ask "How do I close the cash register?" --date 2027-04-15'],
+    # La vidéo 06 montre le cockpit dans le navigateur, sans ligne « $ » : commande de REJOUER.md.
+    "cockpit": ["./rag.sh serve"],
+    "rejouer": ["./rejouer.sh tout 2>&1 | tail -12"],
+    "explicabilite": [".venv/bin/python outils/docs_pa.py --verif"],
+    "migration": [".venv/bin/python -m unittest tests.test_export_import"],
+    "complet": ["./rejouer.sh tout"],
+}
+ORIGINES = {"127.0.0.1:8765", "localhost:8765"}
+
+
+def script_terminal(commande, depot=R):
+    """Script AppleScript : nouvelle fenêtre Terminal dans le dépôt, commande posée à l'invite (print -z), non exécutée."""
+    sh = f"cd {shlex.quote(str(depot))} && print -z -- {shlex.quote(commande)}"
+    sh = sh.replace("\\", "\\\\").replace('"', '\\"')
+    return f'tell application "Terminal"\n  do script "{sh}"\n  activate\nend tell'
+
+
+def osascript(script):
+    """Lance osascript. Remplaçable dans les tests (visite.osascript = ...)."""
+    return subprocess.run(["osascript", "-e", script], capture_output=True, text=True, timeout=20).returncode
+
+
+def ouvrir_terminal(cle, index=0):
+    """Ouvre Terminal avec la commande n° index de la carte. KeyError/IndexError si hors table."""
+    commande = COMMANDES[cle][index]
+    return {"cle": cle, "index": index, "commande": commande, "code": osascript(script_terminal(commande))}
+
+
+def origine_ok(h):
+    """Host et Origin (si présente) doivent être 127.0.0.1:8765 ou localhost:8765."""
+    hote = h.headers.get("Host", "")
+    orig = h.headers.get("Origin")
+    return hote in ORIGINES and (orig is None or urllib.parse.urlsplit(orig).netloc in ORIGINES)
+
+
 # Carte -> phase(s) : une carte peut couvrir plusieurs phases ; chaque phase a son notebook.
 PHASES_CARTE = {
     "brancher": ["2"], "decouper": ["2"], "repondre": ["3"], "garde-fous": ["1", "3"], "version": ["1", "3"],
@@ -95,10 +142,15 @@ def video(num):
 
 def cartes():
     return [{"num": n, "cle": c, "titre": t, "texte": x, "question": q,
-             "essayer": "/?q=" + urllib.parse.quote(q),
+             "essayer": "/?q=" + urllib.parse.quote(q), "commandes": COMMANDES[c],
              "video": f"/visite/video/{n}" if video(n) else None,
              "phases": PHASES_CARTE[c], "notebooks": [lien_notebook(f"phase-{p}") for p in sorted(PHASES_CARTE[c], key=ORDRE_PHASES.index)]}
-            for n, c, t, x, q in CARTES]
+            for n, c, t, x, q in CARTES] + [
+        {"num": "C", "cle": "complet", "titre": "Essayer le projet complet",
+         "texte": "Une seule commande rejoue toutes les phases dans l'ordre, comme la vidéo complète.",
+         "question": "", "essayer": "/", "commandes": COMMANDES["complet"], "video": None, "phases": [],
+         "notebooks": [{"nom": "process-assistant", "phase": "0 à 6", "titre": "Toutes les phases",
+                        "local": "/visite/notebook/process-assistant.ipynb", "colab": f"{COLAB}process-assistant.ipynb"}]}]
 
 
 def tester(cle, timeout=600):
@@ -182,7 +234,18 @@ def envoyer_video(h, f):
 
 
 def post(h, chemin, params):
-    """POST /visite/tester avec cle=<clé>. Clé hors liste blanche : 400."""
+    """POST /visite/tester avec cle=<clé>. Clé hors liste blanche : 400.
+    POST /visite/terminal avec cle et i : Origin/Host étrangers 403, clé ou index inconnus 400."""
+    if chemin == "/visite/terminal":
+        if not origine_ok(h):
+            h._rendre(json.dumps({"erreur": "origine refusée"}, ensure_ascii=False), 403, "application/json")
+            return True
+        cle, i = params.get("cle", ""), params.get("i", "0")
+        if cle not in COMMANDES or not i.isdigit() or int(i) >= len(COMMANDES[cle]):
+            h._rendre(json.dumps({"erreur": "clé ou index inconnu"}, ensure_ascii=False), 400, "application/json")
+        else:
+            h._rendre(json.dumps(ouvrir_terminal(cle, int(i)), ensure_ascii=False), type_="application/json")
+        return True
     if chemin != "/visite/tester":
         return False
     cle = params.get("cle", "")

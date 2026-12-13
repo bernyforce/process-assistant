@@ -1,5 +1,6 @@
 """Route /visite, vidéos en lecture seule et liste blanche des tests."""
 import json
+import re
 import sys
 import threading
 import unittest
@@ -47,13 +48,13 @@ class TestVisite(unittest.TestCase):
 
     def test_cartes_ordre(self):
         cs = json.loads(self.get("/visite/cartes.json")[2])
-        self.assertEqual([c["num"] for c in cs], ["01", "02", "03", "04", "05", "06", "07", "P4", "P6"])
-        for c in cs:
+        self.assertEqual([c["num"] for c in cs], ["01", "02", "03", "04", "05", "06", "07", "P4", "P6", "C"])
+        for c in cs[:-1]:
             self.assertIn(c["cle"], visite.LISTE_BLANCHE)
             self.assertTrue(c["essayer"].startswith("/?q="))
 
     def test_notebooks(self):
-        cs = json.loads(self.get("/visite/cartes.json")[2])
+        cs = json.loads(self.get("/visite/cartes.json")[2])[:-1]
         for c in cs:
             self.assertTrue(c["notebooks"], c["cle"])
             for n in c["notebooks"]:
@@ -96,6 +97,71 @@ class TestVisite(unittest.TestCase):
         self.assertEqual(h["Content-Type"], "video/mp4")
         with self.assertRaises(urllib.error.HTTPError):
             self.get("/visite/video/..")
+
+
+    # --- Essayer : Terminal avec la commande de la vidéo, posée à l'invite sans exécution ---
+    def terminal(self, corps, entetes=None):
+        h = {"Host": "127.0.0.1:8765", "Origin": "http://127.0.0.1:8765"}
+        h.update(entetes or {})
+        req = urllib.request.Request(self.url + "/visite/terminal", data=corps.encode(), method="POST", headers=h)
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read())
+
+    def setUp(self):
+        self.scripts = []
+        self._osa = visite.osascript
+        visite.osascript = lambda s: self.scripts.append(s) or 0
+
+    def tearDown(self):
+        visite.osascript = self._osa
+
+    def test_commandes_table(self):
+        cles = {c[1] for c in visite.CARTES} | {"complet"}
+        self.assertEqual(set(visite.COMMANDES), cles)
+        for cle, cmds in visite.COMMANDES.items():
+            self.assertTrue(cmds and all(isinstance(c, str) and c for c in cmds), cle)
+        self.assertEqual(visite.COMMANDES["complet"], ["./rejouer.sh tout"])
+        self.assertEqual(visite.COMMANDES["explicabilite"], [".venv/bin/python outils/docs_pa.py --verif"])
+        self.assertIn("test_export_import", visite.COMMANDES["migration"][0])
+
+    def test_commandes_identiques_journal(self):
+        """Chaque commande des cartes 01 à 07 est une ligne « $ » du journal de sa vidéo, dans le même ordre."""
+        if not visite.JOURNAUX.is_dir():
+            self.skipTest("journaux vidéo absents")
+        montage = ("clear", "rm ", "disconnect", "npx", "ffmpeg")
+        for num, cle, *_ in visite.CARTES:
+            if not num.isdigit() or cle == "cockpit":
+                continue
+            (j,) = visite.JOURNAUX.glob(f"brique-{num}-*.journal.log")
+            lignes = []
+            for l in j.read_text(encoding="utf-8", errors="replace").splitlines():
+                l = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", l)
+                if l.startswith("$ ") and l[2:].strip() and not any(m in l for m in montage):
+                    lignes.append(l[2:].strip())
+            self.assertEqual(visite.COMMANDES[cle], lignes, cle)
+
+    def test_terminal_ok_sans_execution(self):
+        code, j = self.terminal("cle=version&i=1")
+        self.assertEqual(code, 200)
+        self.assertEqual(j["commande"], visite.COMMANDES["version"][1])
+        self.assertIn("print -z", self.scripts[0])
+        self.assertIn('tell application "Terminal"', self.scripts[0])
+        self.assertIn("activate", self.scripts[0])
+
+    def test_terminal_cle_inconnue_400(self):
+        for corps in ("cle=inconnue", "cle=", "cle=version&i=9", "cle=version&i=-1", "commande=ls"):
+            code, j = self.terminal(corps)
+            self.assertEqual(code, 400, corps)
+        self.assertEqual(self.scripts, [])
+
+    def test_terminal_origine_403(self):
+        for e in ({"Origin": "http://evil.example"}, {"Host": "evil.example:8765"}, {"Origin": "http://127.0.0.1:9999"}):
+            code, j = self.terminal("cle=repondre", e)
+            self.assertEqual(code, 403, e)
+        self.assertEqual(self.scripts, [])
 
 
 if __name__ == "__main__":

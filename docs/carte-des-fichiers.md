@@ -4,6 +4,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 
 | Fichier | Rôle |
 |---|---|
+| `.forgejo/workflows/ci.yml` | Fichier du projet. |
 | `.gitignore` | Fichiers exclus de git (index, .venv, sauvegardes). |
 | `00-DIRECTION/cockpit-modeles-plan-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/final-report.md` | Mandat, rapport ou verdict de phase. |

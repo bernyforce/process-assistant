@@ -19,15 +19,17 @@ jobs:
       - uses: https://data.forgejo.org/actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: https://data.forgejo.org/actions/setup-python@v5
-        with:
-          python-version: "3.11"
+      - name: Python 3.11 récent par uv 0.12.18 (le 3.11.2 de Debian n'a pas tarfile filter)
+        run: |
+          curl -sSfL -o /tmp/uv.tgz https://github.com/astral-sh/uv/releases/download/0.12.18/uv-x86_64-unknown-linux-gnu.tar.gz
+          tar -xzf /tmp/uv.tgz -C /tmp
+          /tmp/uv-x86_64-unknown-linux-gnu/uv python install 3.11
       - name: Paquets système (zsh pour outils/ttyd-shell.sh)
         run: apt-get update -qq && apt-get install -y -qq zsh >/dev/null
       - name: Dépendances
         run: |
-          python -m venv .venv
-          .venv/bin/pip install -q -r requirements.lock
+          /tmp/uv-x86_64-unknown-linux-gnu/uv venv --python 3.11 .venv
+          /tmp/uv-x86_64-unknown-linux-gnu/uv pip install -q --python .venv/bin/python -r requirements.lock
       - name: Tests unitaires
         run: .venv/bin/python -m unittest discover -s tests
       - name: Vérifier les docs

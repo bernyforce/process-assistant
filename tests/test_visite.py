@@ -95,11 +95,40 @@ class TestVisite(unittest.TestCase):
         for num, (url, nom) in attendu.items():
             if not (visite.video_complete() if num == "C" else visite.video(num)):
                 self.skipTest("vidéos absentes sur cette machine")
-            self.assertEqual(cs[num]["video"], url)
+            self.assertIn(url, (cs[num]["video"], cs[num]["ancienne"]))
             code, h, b = self.get(url, {"Range": "bytes=0-99"})
             self.assertEqual((code, len(b)), (206, 100))
         self.assertTrue(visite.video("P4").name.startswith("brique-08-"))
-        self.assertEqual(cs["03"]["video"], "/visite/video/03")
+        if not visite.video_phase("3"):
+            self.assertEqual(cs["03"]["video"], "/visite/video/03")
+
+    def test_section_videos_phases(self):
+        ps = json.loads(self.get("/visite/phases.json")[2])
+        self.assertEqual([p["phase"] for p in ps], visite.ORDRE_PHASES + ["complet"])
+        for p in ps[:-1]:
+            self.assertEqual(p["titre"], visite.titre_phase(p["phase"]))
+        self.assertIn('id="phases-videos"', self.get("/visite")[2].decode())
+        if not all(p["video"] for p in ps):
+            self.skipTest("vidéos des phases absentes sur cette machine")
+        for p in ps:
+            code, h, b = self.get(p["video"], {"Range": "bytes=0-9"})
+            self.assertEqual((code, h["Content-Type"]), (206, "video/mp4"))
+        cs = {c["num"]: c for c in visite.cartes()}
+        for num, url in {"03": "phase-3", "06": "phase-3b", "P4": "phase-4", "P6": "phase-6", "C": "phases-complet"}.items():
+            self.assertEqual(cs[num]["video"], "/visite/video/" + url)
+            self.assertTrue(cs[num]["ancienne"], num)
+        self.assertIsNone(cs["01"]["ancienne"])
+        self.assertTrue(visite.video_phase("3b").name.startswith("phase-03b-"))
+
+    def test_video_phase_absente(self):
+        ancien = visite.VIDEOS
+        visite.VIDEOS = Path("/nexiste/pas")
+        try:
+            self.assertIsNone(visite.video_phase("3"))
+            self.assertTrue(all(p["video"] is None for p in visite.phases_videos()))
+            self.assertIsNone(visite.video_phase("9"))
+        finally:
+            visite.VIDEOS = ancien
 
     def test_video_range(self):
         if not visite.video("01"):

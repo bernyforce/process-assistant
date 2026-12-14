@@ -26,6 +26,12 @@
     };
     b.appendChild(o); b.appendChild(etat);
   }
+  // Vidéo de la carte ; si une démo de phase l'a remplacée, l'ancienne reste en petit lien.
+  function lecteur(c, d) {
+    if (c.video) { var v = el("video"); v.controls = true; v.preload = "metadata"; v.src = c.video; d.appendChild(v); }
+    else d.appendChild(el("p", "ko", "Vidéo absente pour cette brique."));
+    if (c.ancienne) { var a = el("a", "discret", "ancienne version"); a.href = c.ancienne; a.target = "_blank"; a.rel = "noopener"; var p = el("p"); p.appendChild(a); d.appendChild(p); }
+  }
   function commandes(c, d) {
     c.commandes.forEach(function (cmd) { var p = el("pre", "commande"); p.appendChild(el("code", null, cmd)); d.appendChild(p); });
   }
@@ -33,8 +39,7 @@
     var d = el("section", "card"); d.id = "brique-" + c.num;
     d.appendChild(el("h2", null, c.num + " · " + c.titre));
     d.appendChild(el("p", null, c.texte));
-    if (c.video) { var v = el("video"); v.controls = true; v.preload = "metadata"; v.src = c.video; d.appendChild(v); }
-    else d.appendChild(el("p", "ko", "Vidéo absente pour cette brique."));
+    lecteur(c, d);
     var q = el("p", "question", "Question d'exemple : " + c.question); d.appendChild(q);
     var b = el("p", "boutons");
     essayer(c, b, d);
@@ -73,13 +78,23 @@
     };
     return d;
   }
+  fetch("/visite/phases.json").then(function (r) { return r.json(); }).then(function (ps) {
+    var z = document.getElementById("phases-videos"); z.textContent = "";
+    ps.forEach(function (p) {
+      var d = el("section", "card"); d.id = "video-phase-" + p.phase;
+      d.appendChild(el("h3", null, (p.phase === "complet" ? "Complète" : "Phase " + p.phase) + (p.titre ? " · " + p.titre : "")));
+      if (p.video) { var v = el("video"); v.controls = true; v.preload = "metadata"; v.src = p.video; d.appendChild(v); }
+      else d.appendChild(el("p", "ko", "Vidéo absente pour cette phase."));
+      z.appendChild(d);
+    });
+  }).catch(function () { var z = document.getElementById("phases-videos"); if (z) z.textContent = "Vidéos des phases indisponibles."; });
   fetch("/visite/cartes.json").then(function (r) { return r.json(); }).then(function (cs) {
     var z = document.getElementById("cartes"); z.textContent = "";
     cs.forEach(function (c) { if (c.cle !== "complet") z.appendChild(carte(c)); });
     cs.filter(function (c) { return c.cle === "complet"; }).forEach(function (c) {
       var d = el("section", "card"); d.id = "essayer-complet";
       d.appendChild(el("h2", null, c.titre)); d.appendChild(el("p", null, c.texte));
-      if (c.video) { var v = el("video"); v.controls = true; v.preload = "metadata"; v.src = c.video; d.appendChild(v); }
+      lecteur(c, d);
       var b = el("p", "boutons"); essayer(c, b, d); d.appendChild(b); commandes(c, d);
       z.insertBefore(d, z.firstChild);
     });

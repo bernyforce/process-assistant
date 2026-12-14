@@ -4,6 +4,8 @@ Une entrée par jour, reconstituée depuis `git log`. Chaque ligne cite son comm
 
 ## 2026-12-13
 
+- (ce commit) : Visite : section Vidéos des phases et démos de phase dans les cartes 03, 06, P4, P6 et complète, lien ancienne version
+
 - `1439227` : Visite guidée /visite : cartes, vidéos en lecture seule, liste blanche des tests, carte des fichiers complétée
 - `0804c3e` : Thèmes : liste déroulante unique à la place des 5 boutons
 - `f34bbd6` : Notebooks par phase (0 à 6 avec 3b) et complet réaligné, générés par fabriquer_carnet.py ; docstrings ; liens Notebook dans /visite

@@ -154,16 +154,54 @@ def video(num):
     return (anime or tous or [None])[0]
 
 
+# Vidéos concrètes des phases : recherche par motif phase-<NN>-*-demo.mp4, jamais de nom en dur.
+PHASE_CARTE = {"03": "3", "06": "3b", "P4": "4", "P6": "6"}
+
+
+def video_phase(p):
+    """Vidéo de démo d'une phase (p dans ORDRE_PHASES). None si absente ou phase inconnue."""
+    if p not in ORDRE_PHASES or not VIDEOS.is_dir():
+        return None
+    nn = p[:-1].zfill(2) + "b" if p.endswith("b") else p.zfill(2)
+    return (sorted(VIDEOS.glob(f"phase-{nn}-*-demo.mp4")) or [None])[0]
+
+
+def video_phases_complet():
+    if not VIDEOS.is_dir():
+        return None
+    return (sorted(VIDEOS.glob("phases-complet*-demo.mp4")) or [None])[0]
+
+
+def phases_videos():
+    """Section « Vidéos des phases » : 0, 1, 2, 3, 3b, 4, 5, 6 puis la complète. video None si absente."""
+    l = [{"phase": p, "titre": titre_phase(p), "video": f"/visite/video/phase-{p}" if video_phase(p) else None}
+         for p in ORDRE_PHASES]
+    return l + [{"phase": "complet", "titre": "Toutes les phases",
+                 "video": "/visite/video/phases-complet" if video_phases_complet() else None}]
+
+
+def _videos(n):
+    """(vidéo affichée, ancienne vidéo) d'une carte : la démo de phase remplace l'animée si elle existe."""
+    if n == "C":
+        ancienne = "/visite/video/complet" if video_complete() else None
+        neuve = "/visite/video/phases-complet" if video_phases_complet() else None
+    else:
+        ancienne = f"/visite/video/{VIDEO_CARTE.get(n, n)}" if video(n) else None
+        p = PHASE_CARTE.get(n)
+        neuve = f"/visite/video/phase-{p}" if p and video_phase(p) else None
+    return (neuve, ancienne) if neuve else (ancienne, None)
+
+
 def cartes():
     return [{"num": n, "cle": c, "titre": t, "texte": x, "question": q,
              "essayer": "/?q=" + urllib.parse.quote(q), "commandes": COMMANDES[c], "ttyd": TTYD_PORT, "terminal": terminal.base(),
-             "video": f"/visite/video/{VIDEO_CARTE.get(n, n)}" if video(n) else None,
+             "video": _videos(n)[0], "ancienne": _videos(n)[1],
              "phases": PHASES_CARTE[c], "notebooks": [lien_notebook(f"phase-{p}") for p in sorted(PHASES_CARTE[c], key=ORDRE_PHASES.index)]}
             for n, c, t, x, q in CARTES] + [
         {"num": "C", "cle": "complet", "titre": "Essayer le projet complet",
          "texte": "Une seule commande rejoue toutes les phases dans l'ordre, comme la vidéo complète.",
          "question": "", "essayer": "/", "commandes": COMMANDES["complet"], "ttyd": TTYD_PORT, "terminal": terminal.base(),
-         "video": "/visite/video/complet" if video_complete() else None, "phases": [],
+         "video": _videos("C")[0], "ancienne": _videos("C")[1], "phases": [],
          "notebooks": [{"nom": "process-assistant", "phase": "0 à 6", "titre": "Toutes les phases",
                         "local": "/visite/notebook/process-assistant.ipynb", "colab": f"{COLAB}process-assistant.ipynb"}]}]
 
@@ -199,6 +237,9 @@ def get(h, chemin):
             return True
         h._rendre(json.dumps(cartes(), ensure_ascii=False), type_="application/json")
         return True
+    if chemin == "/visite/phases.json":
+        h._rendre(json.dumps(phases_videos(), ensure_ascii=False), type_="application/json")
+        return True
     m = re.fullmatch(r"/visite/notebook/((?:phase-(?:0|1|2|3|3b|4|5|6))|process-assistant)\.ipynb", chemin)
     if m:  # nom validé par l'expression : aucun autre fichier ne peut être lu
         f = NOTEBOOKS / f"{m.group(1)}.ipynb"
@@ -207,9 +248,11 @@ def get(h, chemin):
         else:
             h._rendre("notebook absent", 404, "text/plain; charset=utf-8")
         return True
-    m = re.fullmatch(r"/visite/video/(\d\d|complet)", chemin)
+    m = re.fullmatch(r"/visite/video/(\d\d|complet|phases-complet|phase-(?:0|1|2|3|3b|4|5|6))", chemin)
     if m:
-        f = video_complete() if m.group(1) == "complet" else video(m.group(1))
+        g = m.group(1)
+        f = (video_complete() if g == "complet" else video_phases_complet() if g == "phases-complet"
+             else video_phase(g[6:]) if g.startswith("phase-") else video(g))
         if not f:
             h._rendre("vidéo absente", 404, "text/plain; charset=utf-8")
         else:

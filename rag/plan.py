@@ -11,7 +11,14 @@ from .contrats import valider
 from .reponse import REFUS
 
 REFUS_PLAN = "Not covered by our documents. / Non couvert par nos documents."
-PROVINCES = ("quebec", "québec", "ontario", " qc", " on ")
+PROVINCES = ("quebec", "québec", "ontario", " qc", " on ")  # gardé pour compatibilité
+
+
+def cite_province(question):
+    """Vrai si la question nomme une province : Québec/Quebec/québec, Ontario, QC (mot entier, toute casse),
+    ON (mot entier, en majuscules seulement, pour ne pas confondre avec la préposition anglaise « on »)."""
+    plat = "".join(c for c in unicodedata.normalize("NFKD", question) if not unicodedata.combining(c)).lower()
+    return bool(re.search(r"\b(quebec|ontario|qc)\b", plat) or re.search(r"\bON\b", question))
 MARQUE_PROVINCE = ("varies by province", "varie selon la province")
 _ENTETE = re.compile(r"(?:System|Système)\s*:\s*([\wÀ-ÿ ]+?)\s*\|\s*(?:Effective|En vigueur)\s*:\s*(\d{4}-\d{2}-\d{2})"
                      r"(?:\s*(?:to|au)\s*(\d{4}-\d{2}-\d{2}))?", re.I)
@@ -80,8 +87,7 @@ def clarification(question, resultats, n=3):
     Étapes : 1) la question cite déjà une province : rien à demander ; 2) on cherche les lignes marquées
     « varies by province » dans les meilleurs passages ; 3) on ne demande que si une de ces lignes est
     parmi les plus proches de la question (mots en commun), pour ne pas déranger l'utilisateur à tort."""
-    q = " " + question.lower() + " "
-    if any(p in q for p in PROVINCES):
+    if cite_province(question):
         return None
     if not resultats:
         return None

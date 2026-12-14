@@ -118,6 +118,7 @@ def construire(question, resultats, reglages, jour):
 
 ## Changements
 
+- 2026-12-14 : `plan.cite_province` détecte la province par mot entier, sans accent ni casse (Québec, quebec, QC, Ontario) et `ON` en majuscules seulement ; avant, « on » dans « depends on the role » passait pour l'Ontario et « in ON? » n'était pas reconnu.
 - 2026-12-13 : commit `f34bbd6`, Notebooks par phase (0 à 6 avec 3b) et complet réaligné, générés par fabriquer_carnet.py ; docstrings ; liens Notebook dans /visite
 - 2026-12-10 : commit `f9454c6`, Process Assistant : code RAG, module plan, corpus fictif, jeu d'or, outils, carnet Colab
 - 2026-12-13 : fiche complétée (fichiers, chaîne d'appel, preuve, changements), mandat `documentation-phases-task.md`.

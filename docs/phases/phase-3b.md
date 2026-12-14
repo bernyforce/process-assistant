@@ -90,6 +90,7 @@ def fragment_question(q=""):
 
 ## Changements
 
+- 2026-12-14 : la clarification de province affiche deux boutons « Québec » et « Ontario » qui reposent la même question avec la province (htmx, même route /fragment/question).
 - 2026-12-13 : /visite montre une section « Vidéos des phases » (0 à 6 avec 3b, puis la complète) ; les cartes 03, 06, P4, P6 et la carte complète lisent la démo de leur phase, avec un lien « ancienne version » (mandat `visite-videos-phases-task.md`).
 - 2026-12-13 : commit `85d7a5f`, Cockpit : fiches des modèles (rôle, flux, service, emplacement sur disque), pages /plan et /apprendre, contrôle des liens
 - 2026-12-13 : commit `a240d1d`, Visite : terminal intégré ttyd (127.0.0.1:7681) sous chaque carte, commande relue dans COMMANDES ; Terminal.app en lien discret

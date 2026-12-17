@@ -1,0 +1,532 @@
+{
+ "date": "2026-12-17T01:53:58",
+ "verdict": "PASS",
+ "seuils": {
+  "citations_exactes_min": 0.95,
+  "mauvaise_version_max": 0,
+  "erreurs_max": 0,
+  "note": "Seuils du verdict de outils/eval_citations.py. citations_exactes reprend le seuil de la phase 3 (outils/rejouer.py, SEUILS). Aucun test hors droits n'existe dans le jeu d'or : critère déclaré non applicable."
+ },
+ "metriques": {
+  "n_questions": 34,
+  "citations_exactes": 1.0,
+  "mauvaise_version": 0,
+  "erreurs": 0,
+  "hors_droits": "non_applicable (aucun test hors droits dans le jeu d'or)",
+  "duree_s": 214.4
+ },
+ "detail": [
+  {
+   "id": "Q01",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q02",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q03",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q04",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf",
+     "page": 2,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q05",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf",
+     "page": 2,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q06",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf",
+     "page": 3,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q07",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf",
+     "page": 3,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q08",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "RH-HR/RH-ACC-101 Accueil employe saisonnier.docx",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Les deux"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q09",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "RH-HR/RH-ACC-101 Accueil employe saisonnier.docx",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Les deux"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q10",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "RH-HR/RH-ACC-101 Accueil employe saisonnier.docx",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Les deux"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q11",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Securite-Yard/YRD-SAF-002 Yard Safety Procedure.docx",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q12",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Securite-Yard/YRD-SAF-002 Yard Safety Procedure.docx",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q13",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Securite-Yard/YRD-SAF-002 Yard Safety Procedure.docx",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q14",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Securite-Yard/YRD-SAF-002 Yard Safety Procedure.docx",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q15",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Securite-Yard/COUR-SEC-102 Vidange des fluides.pdf",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Les deux"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q16",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Securite-Yard/COUR-SEC-102 Vidange des fluides.pdf",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Les deux"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q17",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Securite-Yard/COUR-SEC-102 Vidange des fluides.pdf",
+     "page": 2,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Les deux"
+    },
+    {
+     "n": 2,
+     "fichier": "Securite-Yard/COUR-SEC-102 Vidange des fluides.pdf",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Les deux"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q18",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Securite-Yard/COUR-SEC-102 Vidange des fluides.pdf",
+     "page": 2,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Les deux"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q19",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Securite-Yard/YRD-SAF-005 Battery Handling.pdf",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q20",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Securite-Yard/YRD-SAF-005 Battery Handling.pdf",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q21",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Caisse-POS/CAISSE-103 Remboursement client.jpg",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Les deux"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q22",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Caisse-POS/CAISSE-103 Remboursement client.jpg",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Les deux"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q23",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Caisse-POS/CAISSE-103 Remboursement client.jpg",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Les deux"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q24",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Achats-Buying/ACH-104 Buying a Vehicle from a Customer.docx",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q25",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Achats-Buying/ACH-104 Buying a Vehicle from a Customer.docx",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q26",
+   "categorie": "texte",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "RH-HR/HR-ONB-001 Employee Onboarding Procedure.pdf",
+     "page": 2,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Both"
+    }
+   ],
+   "citation_exacte": true
+  },
+  {
+   "id": "Q27",
+   "categorie": "version",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Caisse-POS/POS-CSH-003 Cash Closing Odoo.pdf",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Odoo"
+    },
+    {
+     "n": 2,
+     "fichier": "Caisse-POS/POS-CSH-003 Cash Closing Odoo.pdf",
+     "page": 2,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Odoo"
+    }
+   ],
+   "citation_exacte": true,
+   "mauvaise_version": false
+  },
+  {
+   "id": "Q28",
+   "categorie": "version",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Caisse-POS/POS-CSH-003 Cash Closing Odoo.pdf",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Odoo"
+    }
+   ],
+   "citation_exacte": true,
+   "mauvaise_version": false
+  },
+  {
+   "id": "Q29",
+   "categorie": "version",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Caisse-POS/POS-CSH-004 Cash Closing NKS.pdf",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "NKS"
+    },
+    {
+     "n": 3,
+     "fichier": "Caisse-POS/POS-CSH-004 Cash Closing NKS.pdf",
+     "page": 2,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "NKS"
+    }
+   ],
+   "citation_exacte": true,
+   "mauvaise_version": false
+  },
+  {
+   "id": "Q30",
+   "categorie": "version",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Caisse-POS/POS-CSH-004 Cash Closing NKS.pdf",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "NKS"
+    }
+   ],
+   "citation_exacte": true,
+   "mauvaise_version": false
+  },
+  {
+   "id": "Q31",
+   "categorie": "version",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Caisse-POS/POS-CSH-004 Cash Closing NKS.pdf",
+     "page": 2,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "NKS"
+    }
+   ],
+   "citation_exacte": true,
+   "mauvaise_version": false
+  },
+  {
+   "id": "Q32",
+   "categorie": "version",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Caisse-POS/POS-CSH-003 Cash Closing Odoo.pdf",
+     "page": 2,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Odoo"
+    },
+    {
+     "n": 3,
+     "fichier": "Caisse-POS/POS-CSH-003 Cash Closing Odoo.pdf",
+     "page": 1,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Odoo"
+    }
+   ],
+   "citation_exacte": true,
+   "mauvaise_version": false
+  },
+  {
+   "id": "Q33",
+   "categorie": "version",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Caisse-POS/POS-CSH-004 Cash Closing NKS.pdf",
+     "page": 2,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "NKS"
+    }
+   ],
+   "citation_exacte": true,
+   "mauvaise_version": false
+  },
+  {
+   "id": "Q34",
+   "categorie": "version",
+   "sources": [
+    {
+     "n": 1,
+     "fichier": "Caisse-POS/POS-CSH-003 Cash Closing Odoo.pdf",
+     "page": 2,
+     "collection": "SharePoint-17c4653b",
+     "systeme": "Odoo"
+    }
+   ],
+   "citation_exacte": true,
+   "mauvaise_version": false
+  }
+ ]
+}

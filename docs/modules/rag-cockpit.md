@@ -23,10 +23,10 @@ Cockpit : question + gestion des modèles par rôle. Bibliothèque standard, HTM
 | `basculer` | 176 | Change `modele:` du bloc du rôle dans modeles.yaml (commentaires conservés), sauvegarde horodatée avant. |
 | `page` | 232 | Page HTML du cockpit : sélecteur de thème, onglets Question et Modèles chargés par HTMX. |
 | `fragment_question` | 248 | - |
-| `fragment_modeles` | 262 | - |
-| `fragment_actif` | 287 | - |
-| `Gestionnaire` | 292 | - |
-| `servir` | 350 | - |
+| `fragment_modeles` | 266 | - |
+| `fragment_actif` | 291 | - |
+| `Gestionnaire` | 296 | - |
+| `servir` | 354 | - |
 
 ## Changer de modèle
 

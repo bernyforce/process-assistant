@@ -1,0 +1,24 @@
+# Modèles de l'évaluation sur mx (copié dans ~/deploy-pa/modeles-mx.yaml). Même format que modeles.yaml, aucun secret.
+# reponse : gemma du Mac par le tunnel ssh 127.0.0.1:18000 ouvert par livrer.sh. embeddings : bge-m3 sur mx.
+reponse:
+  fournisseur: local
+  base_url: http://127.0.0.1:18000/v1
+  modele: gemma-4-26B-A4B-heretic-Q4_K_M
+  cle_env: ""
+embeddings:
+  fournisseur: local
+  base_url: http://127.0.0.1:11434/v1
+  modele: bge-m3
+  cle_env: ""
+vision:
+  fournisseur: local
+  base_url: http://127.0.0.1:11434/v1
+  modele: qwen2.5vl-3b-cpu
+  cle_env: ""
+  actif: false
+reranker:
+  fournisseur: local
+  base_url: http://127.0.0.1:8092/v1
+  modele: bge-reranker-v2-m3
+  cle_env: ""
+  actif: false

@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <li><code>./rejouer.sh 1</code>.</li>
 </ul>
 <h2>Code déterminant</h2>
-<h3><code>rag/plan.py:59-69</code> (filtrer_version)</h3>
+<h3><code>rag/plan.py:66-76</code> (filtrer_version)</h3>
 <p>Un document n'est gardé que s'il est en vigueur au jour demandé. C'est ce qui fait passer de Odoo à NKS sans bascule manuelle.</p>
 <pre><code>def filtrer_version(resultats, jour, lire=entete_fichier):
     &quot;&quot;&quot;Retire les passages des documents qui ne sont pas en vigueur au jour demandé ; ajoute r[&#x27;systeme&#x27;].
@@ -39,15 +39,14 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
             r = dict(r, systeme=(e or {}).get(&quot;systeme&quot;, &quot;&quot;))
             garde.append(r)
     return garde</code></pre>
-<h3><code>rag/plan.py:78-99</code> (clarification)</h3>
+<h3><code>rag/plan.py:85-105</code> (clarification)</h3>
 <p>Si la ligne la plus proche de la question dit « Varies by province » et que la province n'est pas donnée, l'assistant pose une question au lieu de deviner.</p>
 <pre><code>def clarification(question, resultats, n=3):
     &quot;&quot;&quot;Rend une question de précision si la réponse dépend de la province et que la question ne la donne pas.
     Étapes : 1) la question cite déjà une province : rien à demander ; 2) on cherche les lignes marquées
     « varies by province » dans les meilleurs passages ; 3) on ne demande que si une de ces lignes est
     parmi les plus proches de la question (mots en commun), pour ne pas déranger l&#x27;utilisateur à tort.&quot;&quot;&quot;
-    q = &quot; &quot; + question.lower() + &quot; &quot;
-    if any(p in q for p in PROVINCES):
+    if cite_province(question):
         return None
     if not resultats:
         return None
@@ -63,7 +62,7 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
             return &quot;Dans quelle province se trouve votre site : Québec ou Ontario ? La procédure change selon la province.&quot;
         return &quot;Which province is your site in: Quebec or Ontario? The procedure depends on the province.&quot;
     return None</code></pre>
-<h3><code>rag/plan.py:106-139</code> (construire)</h3>
+<h3><code>rag/plan.py:112-145</code> (construire)</h3>
 <p>Le modèle reçoit des passages numérotés et doit finir chaque étape par [n]. Le code relie [n] au fichier et à la page.</p>
 <pre><code>def construire(question, resultats, reglages, jour):
     &quot;&quot;&quot;Plan numéroté à partir des passages déjà filtrés. Chaque étape finit par [n].
@@ -121,6 +120,9 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <h2>Preuve</h2>
 <p><code>.venv/bin/python -m unittest discover -s tests</code> ; contrôle rejouable : <code>./rejouer.sh 1</code>.</p>
 <h2>Changements</h2>
+<ul>
+<li>2026-12-14 : <code>plan.cite_province</code> détecte la province par mot entier, sans accent ni casse (Québec, quebec, QC, Ontario) et <code>ON</code> en majuscules seulement ; avant, « on » dans « depends on the role » passait pour l'Ontario et « in ON? » n'était pas reconnu.</li>
+</ul>
 <ul>
 <li>2026-12-13 : commit <code>f34bbd6</code>, Notebooks par phase (0 à 6 avec 3b) et complet réaligné, générés par fabriquer_carnet.py ; docstrings ; liens Notebook dans /visite</li>
 </ul>

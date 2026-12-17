@@ -45,7 +45,7 @@ def basculer(role, modele, qui="cockpit"):
     return str(sauve)
 ```
 
-### `rag/cockpit.py:248-259` (fragment_question)
+### `rag/cockpit.py:248-263` (fragment_question)
 
 L'onglet Question appelle le module plan et affiche le plan avec ses sources.
 
@@ -58,6 +58,10 @@ def fragment_question(q=""):
             rep = plan.planifier(q, reg)
             src = "".join(f"<li>[{s['n']}] {source.lien(s['fichier'], s['page'])}</li>" for s in rep["sources"])
             corps = f"<div class='card'><h2>Plan ({html.escape(rep['date'])})</h2><p style='white-space:pre-line'>{html.escape(rep['texte'])}</p><h3>Sources</h3><ul>{src or '<li>aucune</li>'}</ul></div>"
+            if rep.get("clarification"):  # un clic repose la même question avec la province ajoutée
+                corps += "<div class='card'>" + " ".join(
+                    f"<button hx-get='/fragment/question?q={urllib.parse.quote(q + ' (' + pr + ')')}' hx-target='#contenu'>{pr}</button>"
+                    for pr in ("Québec", "Ontario")) + "</div>"
         except Exception as e:
             corps = f"<div class='card'><b>Erreur :</b> {html.escape(str(e))}</div>"
     return (f"<form hx-get='/fragment/question' hx-target='#contenu'><input name='q' value=\"{html.escape(q, quote=True)}\" "

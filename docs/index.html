@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <h2>Outils transverses</h2>
 <p>Ces ajouts du 2026-12-13 ne relèvent d'aucune phase. Chacun cite son commit.</p>
 <ul>
-<li>Visite guidée <code>/visite</code> : <code>rag/visite.py</code> sert les cartes, les vidéos en lecture seule et la liste blanche des tests (commits <code>1439227</code>, <code>61a71e7</code>, <code>82b03a5</code>, <code>10c3027</code>). Les questions des cartes 02 et 03 reprennent les commandes de leur vidéo (mandat <code>documentation-phases-task.md</code>).</li>
+<li>Visite guidée <code>/visite</code> : <code>rag/visite.py</code> sert les cartes, les vidéos en lecture seule et la liste blanche des tests (commits <code>1439227</code>, <code>61a71e7</code>, <code>82b03a5</code>, <code>10c3027</code>). Les questions des cartes 02 et 03 reprennent les commandes de leur vidéo (mandat <code>documentation-phases-task.md</code>). Section « Vidéos des phases » et démos de phase dans les cartes 03, 06, P4, P6 et complète (mandat <code>visite-videos-phases-task.md</code>).</li>
 </ul>
 <ul>
 <li>Terminal intégré ttyd : <code>rag/terminal.py</code> lance ttyd sur 127.0.0.1:7681 sous un chemin secret, <code>outils/ttyd-shell.sh</code> pose la commande de la carte à l'invite sans l'exécuter, <code>outils/test-ttyd-origine.py</code> prouve qu'une origine étrangère est refusée (commits <code>a240d1d</code>, <code>21dc09d</code>).</li>
@@ -52,6 +52,12 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 </ul>
 <ul>
 <li>Forgejo : forge git privée hébergée sur le VPS, joignable seulement par le réseau Tailscale, avec une sauvegarde quotidienne. Aucun identifiant n'est écrit dans ce dépôt.</li>
+</ul>
+<ul>
+<li>Évaluation des citations : <code>./eval-citations.sh</code> lance <code>outils/eval_citations.py</code> sur les questions texte et version du jeu d'or, compare au seuil de <code>outils/seuils-eval-citations.json</code> et écrit <code>preuves/eval-citations-&lt;date&gt;.json</code> (code 0 = PASS).</li>
+</ul>
+<ul>
+<li>Livraison sur mx : <code>outils/livraison-mx/livrer.sh</code>, lancé par un timer systemd utilisateur posé par <code>outils/livraison-mx/installer.sh</code>, bascule <code>~/deploy-pa/courant</code> seulement après CI Forgejo verte et évaluation PASS. Voir <code>outils/livraison-mx/README.md</code>.</li>
 </ul>
 <ul>
 <li>Contrôle de fraîcheur : <code>python3 outils/verifier_docs.py</code> échoue si une fiche est plus ancienne que le code qu'elle cite.</li>

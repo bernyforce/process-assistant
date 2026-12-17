@@ -1,0 +1,6 @@
+{
+ "citations_exactes_min": 0.95,
+ "mauvaise_version_max": 0,
+ "erreurs_max": 0,
+ "note": "Seuils du verdict de outils/eval_citations.py. citations_exactes reprend le seuil de la phase 3 (outils/rejouer.py, SEUILS). Aucun test hors droits n'existe dans le jeu d'or : critère déclaré non applicable."
+}

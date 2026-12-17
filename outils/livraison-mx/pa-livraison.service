@@ -1,0 +1,7 @@
+[Unit]
+Description=Process Assistant : livraison sur mx après CI verte et évaluation PASS
+
+[Service]
+Type=oneshot
+ExecStart=%h/deploy-pa/bin/livrer.sh
+TimeoutStartSec=3h

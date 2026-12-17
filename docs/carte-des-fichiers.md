@@ -54,6 +54,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `document-cadre.html` | Version HTML du document du même nom. |
 | `document-cadre.md` | Document cadre (but, périmètre, rôles) : fait foi. |
 | `dossiers.example.yaml` | Modèle de dossiers.yaml (le vrai reste hors git). |
+| `eval-citations.sh` | Fichier du projet. |
 | `install.sh` | Installation en une commande, imprime PASS ou FAIL. |
 | `modeles.yaml` | Un bloc par rôle (réponse, embeddings, vision, reranker) : changer de modèle = changer une ligne. |
 | `notebooks/README.md` | Fichier du projet. |
@@ -71,14 +72,22 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `outils/controle_liens.py` | Contrôle les liens de /apprendre (200 ou 3xx), écrit preuves/apprendre/json/liens.json. |
 | `outils/docs_base.py` | Markdown vers HTML 5 thèmes. |
 | `outils/docs_pa.py` | Génère docs/ et contrôle la carte, les extraits et les liens. |
+| `outils/eval_citations.py` | Fichier du projet. |
 | `outils/evaluer.py` | DÉTERMINANT : mesure fidélité, citations, refus, clarification, version. |
 | `outils/executer_notebooks.sh` | Fichier du projet. |
 | `outils/gen-init-docs.py` | Génère les documents d'initialisation MD et HTML. |
 | `outils/gen_corpus.py` | DÉTERMINANT : fabrique le corpus SharePoint 100 % fictif. |
 | `outils/gitleaks.toml` | Configuration gitleaks. |
 | `outils/launchd/com.bernard.process-assistant.plist` | Fichier du projet. |
+| `outils/livraison-mx/README.md` | Fichier du projet. |
+| `outils/livraison-mx/installer.sh` | Fichier du projet. |
+| `outils/livraison-mx/livrer.sh` | Fichier du projet. |
+| `outils/livraison-mx/modeles-mx.yaml` | Fichier du projet. |
+| `outils/livraison-mx/pa-livraison.service` | Fichier du projet. |
+| `outils/livraison-mx/pa-livraison.timer` | Fichier du projet. |
 | `outils/planches.py` | Fichier du projet. |
 | `outils/rejouer.py` | Contrôles rejouables par phase, verdict attendu. |
+| `outils/seuils-eval-citations.json` | Fichier du projet. |
 | `outils/test-ttyd-origine.py` | Fichier du projet. |
 | `outils/ttyd-shell.sh` | Fichier du projet. |
 | `outils/verifier_docs.py` | Contrôle que chaque fiche de docs/ est à jour et cite chaque fichier de code. |

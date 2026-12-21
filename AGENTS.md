@@ -8,3 +8,6 @@
 - Aucun secret dans le dépôt : `modeles.yaml` ne porte que le NOM de la variable d'environnement (`cle_env`). Scan : `gitleaks detect --source . --redact --config outils/gitleaks.toml`.
 - Sauvegarde avant toute modification d'un fichier existant, signature début et fin dans l'agent-ledger, pas de push sans ordre.
 - Interdits : écrire dans le corpus, modifier un verdict ou le jeu d'or (`preuves/phase-0/jeu-or.csv`).
+
+## Passerelle
+Au début, lire ~/passerelle-projets/projets/process-assistant.md. À la fin, la mettre à jour puis lancer ~/passerelle-projets/sync.sh push.

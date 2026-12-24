@@ -4,6 +4,9 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 
 | Fichier | Rôle |
 |---|---|
+| `.dvc/.gitignore` | Fichier du projet. |
+| `.dvc/config` | Fichier du projet. |
+| `.dvcignore` | Fichier du projet. |
 | `.forgejo/workflows/ci.yml` | Fichier du projet. |
 | `.gitignore` | Fichiers exclus de git (index, .venv, sauvegardes). |
 | `00-DIRECTION/PLAN-AMELIORATION.md` | Mandat, rapport ou verdict de phase. |
@@ -35,6 +38,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `00-DIRECTION/phase-6-verdict.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase2-preuves/action-1-docs-ci-loi25.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase2-preuves/action-2-n8n.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase2-preuves/action-3-dvc.md` | Mandat, rapport ou verdict de phase. |
 | `AGENTS.md` | Consignes pour tout agent qui reprend le dépôt. |
 | `CLAUDE.md` | Fichier du projet. |
 | `DONNEES.html` | Version HTML du document du même nom. |
@@ -58,6 +62,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `corpus-fictif/SharePoint/Securite-Yard/COUR-SEC-102 Vidange des fluides.pdf` | Document SharePoint fictif. |
 | `corpus-fictif/SharePoint/Securite-Yard/YRD-SAF-002 Yard Safety Procedure.docx` | Document SharePoint fictif. |
 | `corpus-fictif/SharePoint/Securite-Yard/YRD-SAF-005 Battery Handling.pdf` | Document SharePoint fictif. |
+| `data.dvc` | Fichier du projet. |
 | `document-cadre.html` | Version HTML du document du même nom. |
 | `document-cadre.md` | Document cadre (but, périmètre, rôles) : fait foi. |
 | `dossiers.example.yaml` | Modèle de dossiers.yaml (le vrai reste hors git). |

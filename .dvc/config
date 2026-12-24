@@ -1,0 +1,4 @@
+[core]
+    remote = forgejo-vps
+['remote "forgejo-vps"']
+    url = ssh://vps/home/bf/dvc-remotes/process-assistant

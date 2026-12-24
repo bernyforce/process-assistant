@@ -1,7 +1,7 @@
 # Consignes pour les agents
 
 - Pour rejouer le projet pas à pas : `REJOUER.md`. Commande rapide : `./rejouer.sh tout`.
-- Plan et phases : `00-DIRECTION/plan.md`. Documentation : `docs/index.md` (MD et HTML).
+- Plan et phases : `00-DIRECTION/phase-0-task.md` et `00-DIRECTION/PLAN-AMELIORATION.md`. Documentation : `docs/index.md` (MD et HTML).
 - Pour chaque phase N : mandat `00-DIRECTION/phase-N-task.md`, rapport `phase-N-report.md`, verdict `phase-N-verdict.md`. Les chiffres officiels sont dans les verdicts.
 - Rôles séparés : le planificateur-vérificateur écrit les task et les verdicts, l'exécutant applique et écrit le report. Un exécutant ne valide jamais son travail.
 - Preuves : tout chiffre vient d'un fichier de `preuves/`, jamais de la mémoire. Un PASS demande une commande rejouée avec code de sortie.

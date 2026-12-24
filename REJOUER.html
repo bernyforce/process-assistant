@@ -1,0 +1,100 @@
+<!doctype html><html lang="fr" data-theme="macos"><head><meta charset="utf-8"><title>Rejouer le projet, phase par phase</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root,[data-theme=macos]{--bg:#f5f5f7;--fg:#1d1d1f;--card:#fff;--ac:#0058b8;--bd:#d2d2d7;--f:-apple-system,sans-serif;--lk:#0058b8}
+[data-theme=win98]{--bg:#008080;--fg:#000;--card:#c0c0c0;--ac:#000080;--bd:#808080;--f:Tahoma,Arial,sans-serif;--lk:#ffffff}
+[data-theme=winxp]{--bg:#3a6ea5;--fg:#000;--card:#ece9d8;--ac:#0b58d0;--bd:#7a96df;--f:Tahoma,Verdana,sans-serif;--lk:#ffffff}
+[data-theme=linuxmint]{--bg:#e8e8e8;--fg:#2e3436;--card:#fafafa;--ac:#2f6b2f;--bd:#c4c4c4;--f:Ubuntu,sans-serif;--lk:#1d5c1d}
+[data-theme=void]{--bg:#0d1117;--fg:#e6edf3;--card:#161b22;--ac:#58a6ff;--bd:#30363d;--f:system-ui,sans-serif;--lk:#79b8ff}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);margin:0;padding:1rem;line-height:1.55}
+a{color:var(--lk)}main{max-width:62rem;margin:auto}
+article{background:var(--card);border:1px solid var(--bd);padding:1rem 1.4rem;margin:.8rem 0;color:var(--fg)}
+article a{color:var(--ac)}
+pre{background:rgba(127,127,127,.15);padding:.6rem;overflow:auto}code{font-family:ui-monospace,Menlo,monospace}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:.3rem .5rem;text-align:left;vertical-align:top}
+.theme-selector{font:inherit;font-size:1rem;padding:.3rem .5rem;margin-bottom:12px;max-width:100%;border:1px solid currentColor;border-radius:4px;cursor:pointer}
+
+</style><script>(function(){var t='macos';try{t=localStorage.getItem('odtheme')||'macos'}catch(e){}
+document.documentElement.setAttribute('data-theme',t);
+window.setTheme=function(n){document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('odtheme',n)}catch(e){}
+var s=document.querySelector('select.theme-selector');if(s)s.value=n};
+document.addEventListener('DOMContentLoaded',function(){setTheme(document.documentElement.getAttribute('data-theme'))});})();</script></head><body id="top"><main><select class="theme-selector" aria-label="Thème" onchange="setTheme(this.value)"><option value="win98">🪟 98</option><option value="winxp">🐬 XP</option><option value="macos">🍎 Mac</option><option value="linuxmint">🍃 Mint</option><option value="void">🌌 Void</option></select><article><h1>Rejouer le projet, phase par phase</h1>
+<p>Tout se lance depuis la racine du dépôt. Commande rapide : <code>./rejouer.sh tout</code> (écrit <code>preuves/rejeu-&lt;date&gt;.json</code>, code 0 si tout est PASS).</p>
+<p>Sur un clone neuf, <code>rejouer.sh</code> branche tout seul le corpus fictif <code>corpus-fictif/SharePoint</code>.</p>
+<h2>Avant de commencer</h2>
+<ul>
+<li><code>./install.sh</code>. Sortie attendue : <code>PASS</code> en dernière ligne.</li>
+</ul>
+<ul>
+<li><code>curl -s 127.0.0.1:8000/v1/models</code> doit lister le modèle du bloc <code>reponse</code> de <code>modeles.yaml</code>.</li>
+</ul>
+<ul>
+<li><code>curl -s 127.0.0.1:11434/api/tags</code> doit lister <code>bge-m3</code>.</li>
+</ul>
+<h2>Phase 0 : corpus fictif et jeu d'or</h2>
+<ul>
+<li><code>.venv/bin/python outils/gen_corpus.py</code>. Sortie attendue : <code>PASS 9 fichiers</code>.</li>
+</ul>
+<ul>
+<li><code>./rejouer.sh 0</code>. Critère : 9 fichiers (PDF, Word, JPG), jeu d'or ≥ 40 questions en 4 catégories, aucune donnée réelle.</li>
+</ul>
+<h2>Phase 1 : module plan et tests</h2>
+<ul>
+<li><code>.venv/bin/python -m unittest discover -s tests</code>. Sortie attendue : <code>OK</code>.</li>
+</ul>
+<ul>
+<li><code>./rejouer.sh 1</code>.</li>
+</ul>
+<h2>Phase 2 : brancher le dossier</h2>
+<ul>
+<li><code>./rag.sh connect corpus-fictif/SharePoint</code> puis <code>./rag.sh update</code>.</li>
+</ul>
+<ul>
+<li><code>./rag.sh update</code> une seconde fois : <code>"traites": 0</code>.</li>
+</ul>
+<ul>
+<li><code>./rejouer.sh 2</code>. Critère : 9 fichiers indexés, 0 illisible, 14 passages (toutes les pages).</li>
+</ul>
+<h2>Phase 3 : plans sourcés et mesure</h2>
+<ul>
+<li><code>.venv/bin/python outils/evaluer.py --jeu preuves/phase-0/jeu-or.csv --sortie preuves/phase-3</code> (environ 20 minutes en CPU).</li>
+</ul>
+<ul>
+<li><code>./rejouer.sh 3</code>. Critères : fidélité ≥ 0,90, citations exactes ≥ 0,95, refus ≥ 0,90, clarification ≥ 0,80, plan numéroté ≥ 0,95, 0 mauvaise version.</li>
+</ul>
+<ul>
+<li>Exemple de version par date : <code>./rag.sh ask "How do I close the cash register?" --date 2027-04-15</code> cite le document NKS.</li>
+</ul>
+<h2>Phase 3b : cockpit</h2>
+<ul>
+<li><code>./rag.sh serve</code> puis http://127.0.0.1:8765 : onglets Question et Modèles, 5 thèmes.</li>
+</ul>
+<ul>
+<li><code>./rejouer.sh 3b</code>.</li>
+</ul>
+<h2>Phase 4 : explicabilité</h2>
+<ul>
+<li><code>python3 outils/captures.py</code>. Sortie attendue : <code>PASS</code>.</li>
+</ul>
+<ul>
+<li><code>python3 outils/docs_pa.py</code> puis <code>python3 outils/docs_pa.py --verif</code>. Sortie attendue : <code>VERDICT PASS</code>.</li>
+</ul>
+<ul>
+<li>Carnet Colab : badge du README.</li>
+</ul>
+<h2>Phase 5 : vidéo</h2>
+<ul>
+<li><code>docs/video/fabriquer.sh tout</code>. Sortie attendue : <code>PASS</code> et <code>preuves/phase-5/controles.json</code>.</li>
+</ul>
+<h2>Phase 6 : migration</h2>
+<ul>
+<li><code>git clone &lt;dépôt&gt; &lt;dossier neuf&gt;</code>, <code>cd &lt;dossier neuf&gt;</code>, <code>./install.sh</code>, <code>./rejouer.sh tout</code>.</li>
+</ul>
+<h2>Passer aux vrais documents</h2>
+<ul>
+<li><code>./rag.sh disconnect corpus-fictif/SharePoint</code></li>
+</ul>
+<ul>
+<li><code>./rag.sh connect "&lt;dossier des vrais documents&gt;"</code> puis <code>./rag.sh update</code>.</li>
+</ul>
+<ul>
+<li>Écrire un jeu d'or sur les vrais documents, puis <code>outils/evaluer.py</code>.</li>
+</ul></article><p><a href="#top">Retour en haut</a></p></main></body></html>

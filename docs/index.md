@@ -33,6 +33,7 @@ Ces ajouts du 2026-12-13 ne relèvent d'aucune phase. Chacun cite son commit.
 - Évaluation des citations : `./eval-citations.sh` lance `outils/eval_citations.py` sur les questions texte et version du jeu d'or, compare au seuil de `outils/seuils-eval-citations.json` et écrit `preuves/eval-citations-<date>.json` (code 0 = PASS).
 - Livraison sur mx : `outils/livraison-mx/livrer.sh`, lancé par un timer systemd utilisateur posé par `outils/livraison-mx/installer.sh`, bascule `~/deploy-pa/courant` seulement après CI Forgejo verte et évaluation PASS. Voir `outils/livraison-mx/README.md`.
 - Contrôle de fraîcheur : `python3 outils/verifier_docs.py` échoue si une fiche est plus ancienne que le code qu'elle cite.
+- Données et Loi 25 : `DONNEES.md` (MD et HTML) décrit le corpus fictif, les règles de confidentialité et l'interdiction de données réelles dans le dépôt public, Drive/Colab ou le stockage DVC tant que la décision n'est pas prise.
 
 ## Phases
 

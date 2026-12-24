@@ -25,5 +25,6 @@ Les documents du dossier `corpus-fictif/SharePoint` sont inventés (entreprise f
 
 ## Documentation
 - [Rejouer pas à pas](REJOUER.md) et [index de la documentation](docs/index.md) (phases, modules, carte des fichiers).
+- [Données et confidentialité (Loi 25)](DONNEES.md).
 - Mesures officielles : `00-DIRECTION/phase-3-verdict.md`. Plan : `00-DIRECTION/phase-0-task.md`.
 - Documents d'initialisation : [cadre](document-cadre.md), [cahier des charges](cahier-des-charges.md), [jalons](plan-jalons.md), [conformité](checklist-conformite.md).

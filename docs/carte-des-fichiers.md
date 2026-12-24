@@ -6,6 +6,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 |---|---|
 | `.forgejo/workflows/ci.yml` | Fichier du projet. |
 | `.gitignore` | Fichiers exclus de git (index, .venv, sauvegardes). |
+| `00-DIRECTION/PLAN-AMELIORATION.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/cockpit-modeles-plan-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/final-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/notebooks-report.md` | Mandat, rapport ou verdict de phase. |
@@ -32,9 +33,14 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `00-DIRECTION/phase-6-report.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-6-task.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-6-verdict.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase2-preuves/action-1-docs-ci-loi25.md` | Mandat, rapport ou verdict de phase. |
 | `AGENTS.md` | Consignes pour tout agent qui reprend le dépôt. |
+| `CLAUDE.md` | Fichier du projet. |
+| `DONNEES.html` | Version HTML du document du même nom. |
+| `DONNEES.md` | Fichier du projet. |
 | `README.html` | README en HTML 5 thèmes. |
 | `README.md` | Point d'entrée : installation, badge Colab, liens. |
+| `REJOUER.html` | Version HTML du document du même nom. |
 | `REJOUER.md` | Pas à pas pour rejouer chaque phase avec la sortie attendue. |
 | `cahier-des-charges.html` | Version HTML du document du même nom. |
 | `cahier-des-charges.md` | Exigences F1 à F12 et seuils mesurables : fait foi. |

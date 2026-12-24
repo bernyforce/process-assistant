@@ -1,4 +1,5 @@
 .venv/
+.env*
 data/
 exports/
 __pycache__/

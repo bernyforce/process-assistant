@@ -39,6 +39,8 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `00-DIRECTION/phase2-preuves/action-1-docs-ci-loi25.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase2-preuves/action-2-n8n.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase2-preuves/action-3-dvc.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase2-preuves/action-4-colab.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase2-preuves/suite-complete.md` | Mandat, rapport ou verdict de phase. |
 | `AGENTS.md` | Consignes pour tout agent qui reprend le dépôt. |
 | `CLAUDE.md` | Fichier du projet. |
 | `DONNEES.html` | Version HTML du document du même nom. |
@@ -71,6 +73,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `integrations/n8n/pa-bridge-workflow.json` | Fichier du projet. |
 | `modeles.yaml` | Un bloc par rôle (réponse, embeddings, vision, reranker) : changer de modèle = changer une ligne. |
 | `notebooks/README.md` | Fichier du projet. |
+| `notebooks/colab-rag-drive.ipynb` | Fichier du projet. |
 | `notebooks/fabriquer_carnet.py` | Écrit le carnet Colab. |
 | `notebooks/phase-0.ipynb` | Fichier du projet. |
 | `notebooks/phase-1.ipynb` | Fichier du projet. |

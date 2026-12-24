@@ -36,6 +36,7 @@ Ces ajouts du 2026-12-13 ne relèvent d'aucune phase. Chacun cite son commit.
 - Données et Loi 25 : `DONNEES.md` (MD et HTML) décrit le corpus fictif, les règles de confidentialité et l'interdiction de données réelles dans le dépôt public, Drive/Colab ou le stockage DVC tant que la décision n'est pas prise.
 - Pont n8n : `rag/n8n_bridge.py` envoie un événement sortant vers `PA_N8N_WEBHOOK` (variable vide par défaut : aucun appel) ; workflow `integrations/n8n/pa-bridge-workflow.json` ; routes `GET /api/v1/health` et `POST /api/v1/ask` dans `rag/cockpit.py` ; tests `tests/test_n8n_bridge.py`.
 - DVC : `data.dvc`, `.dvc/config` et `.dvcignore` suivent `data/` (corpus fictif seulement : 9 documents, 2 fichiers) vers le remote SSH interne `forgejo-vps` ; restauration testée dans `00-DIRECTION/phase2-preuves/action-3-dvc.md`.
+- Colab Drive : le carnet `notebooks/colab-rag-drive.ipynb` (8 cellules, 7 170 octets après correction de l'intro) est déposé privé dans Google Drive et s'ouvre par https://colab.research.google.com/drive/1hcrzzOfrBNFjBuDFLHdXYwuAME-L5u_o avec le compte propriétaire seulement ; son intro précise qu'il clone le code public de GitHub `main`, sans les ajouts de la branche `amelioration-airbag-phase2`.
 
 ## Phases
 

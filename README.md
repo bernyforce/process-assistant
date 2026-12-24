@@ -2,6 +2,8 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/bernyforce/process-assistant/blob/main/notebooks/process-assistant.ipynb)
 
+Autre carnet, dans Google Drive (privé) : https://colab.research.google.com/drive/1hcrzzOfrBNFjBuDFLHdXYwuAME-L5u_o — il ne s'ouvre qu'avec le compte propriétaire.
+
 Le Process Assistant transforme un objectif, par exemple « comment fermer la caisse ? », en plan numéroté.
 Chaque étape cite le fichier et la page du document SharePoint d'où elle vient.
 Il refuse les questions hors des documents, pose une question quand la réponse dépend de la province, et choisit la version Odoo ou NKS selon la date.

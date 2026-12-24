@@ -34,6 +34,7 @@ Ces ajouts du 2026-12-13 ne relèvent d'aucune phase. Chacun cite son commit.
 - Livraison sur mx : `outils/livraison-mx/livrer.sh`, lancé par un timer systemd utilisateur posé par `outils/livraison-mx/installer.sh`, bascule `~/deploy-pa/courant` seulement après CI Forgejo verte et évaluation PASS. Voir `outils/livraison-mx/README.md`.
 - Contrôle de fraîcheur : `python3 outils/verifier_docs.py` échoue si une fiche est plus ancienne que le code qu'elle cite.
 - Données et Loi 25 : `DONNEES.md` (MD et HTML) décrit le corpus fictif, les règles de confidentialité et l'interdiction de données réelles dans le dépôt public, Drive/Colab ou le stockage DVC tant que la décision n'est pas prise.
+- Pont n8n : `rag/n8n_bridge.py` envoie un événement sortant vers `PA_N8N_WEBHOOK` (variable vide par défaut : aucun appel) ; workflow `integrations/n8n/pa-bridge-workflow.json` ; routes `GET /api/v1/health` et `POST /api/v1/ask` dans `rag/cockpit.py` ; tests `tests/test_n8n_bridge.py`.
 
 ## Phases
 
@@ -60,6 +61,7 @@ Ces ajouts du 2026-12-13 ne relèvent d'aucune phase. Chacun cite son commit.
 - [rag/index.py](modules/rag-index.md)
 - [rag/ingestion.py](modules/rag-ingestion.md)
 - [rag/interface.py](modules/rag-interface.md)
+- [rag/n8n_bridge.py](modules/rag-n8n_bridge.md)
 - [rag/plan.py](modules/rag-plan.md)
 - [rag/recherche.py](modules/rag-recherche.md)
 - [rag/reclassement.py](modules/rag-reclassement.md)

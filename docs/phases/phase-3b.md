@@ -78,6 +78,7 @@ def fragment_question(q=""):
 ## Fichiers ajoutés
 
 - `rag/cockpit.py` : serveur web du cockpit (question, modèles, routes).
+- `rag/n8n_bridge.py` : pont sortant vers n8n (webhook `PA_N8N_WEBHOOK`, vide par défaut = aucun appel) ; routes `GET /api/v1/health` et `POST /api/v1/ask` dans `rag/cockpit.py`.
 - `rag/interface.py` : alias vers le cockpit.
 - `rag/source.py` : sources cliquables : GET /source, POST /source/ouvrir (commit 6c45d6b).
 - `rag/apercu.py` : fiches des modèles (/api/modeles), pages /plan et /apprendre (commit 85d7a5f).
@@ -94,6 +95,7 @@ def fragment_question(q=""):
 
 ## Changements
 
+- 2026-12-24 : ajout du pont n8n sortant `rag/n8n_bridge.py` (désactivé sans `PA_N8N_WEBHOOK`) et des routes JSON `/api/v1/health` et `/api/v1/ask`, sans LaunchAgent ni LibreChat.
 - 2026-12-14 : la clarification de province affiche deux boutons « Québec » et « Ontario » qui reposent la même question avec la province (htmx, même route /fragment/question).
 - 2026-12-13 : /visite montre une section « Vidéos des phases » (0 à 6 avec 3b, puis la complète) ; les cartes 03, 06, P4, P6 et la carte complète lisent la démo de leur phase, avec un lien « ancienne version » (mandat `visite-videos-phases-task.md`).
 - 2026-12-13 : commit `85d7a5f`, Cockpit : fiches des modèles (rôle, flux, service, emplacement sur disque), pages /plan et /apprendre, contrôle des liens

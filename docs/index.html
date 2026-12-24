@@ -65,6 +65,9 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <ul>
 <li>Données et Loi 25 : <code>DONNEES.md</code> (MD et HTML) décrit le corpus fictif, les règles de confidentialité et l'interdiction de données réelles dans le dépôt public, Drive/Colab ou le stockage DVC tant que la décision n'est pas prise.</li>
 </ul>
+<ul>
+<li>Pont n8n : <code>rag/n8n_bridge.py</code> envoie un événement sortant vers <code>PA_N8N_WEBHOOK</code> (variable vide par défaut : aucun appel) ; workflow <code>integrations/n8n/pa-bridge-workflow.json</code> ; routes <code>GET /api/v1/health</code> et <code>POST /api/v1/ask</code> dans <code>rag/cockpit.py</code> ; tests <code>tests/test_n8n_bridge.py</code>.</li>
+</ul>
 <h2>Phases</h2>
 <ul>
 <li><a href="phases/phase-0.html">Phase 0 : Corpus fictif et jeu d'or</a></li>
@@ -126,6 +129,9 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 </ul>
 <ul>
 <li><a href="modules/rag-interface.html">rag/interface.py</a></li>
+</ul>
+<ul>
+<li><a href="modules/rag-n8n_bridge.html">rag/n8n_bridge.py</a></li>
 </ul>
 <ul>
 <li><a href="modules/rag-plan.html">rag/plan.py</a></li>

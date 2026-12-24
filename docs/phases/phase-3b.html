@@ -93,6 +93,9 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <li><code>rag/cockpit.py</code> : serveur web du cockpit (question, modèles, routes).</li>
 </ul>
 <ul>
+<li><code>rag/n8n_bridge.py</code> : pont sortant vers n8n (webhook <code>PA_N8N_WEBHOOK</code>, vide par défaut = aucun appel) ; routes <code>GET /api/v1/health</code> et <code>POST /api/v1/ask</code> dans <code>rag/cockpit.py</code>.</li>
+</ul>
+<ul>
 <li><code>rag/interface.py</code> : alias vers le cockpit.</li>
 </ul>
 <ul>
@@ -112,6 +115,9 @@ document.addEventListener('DOMContentLoaded',function(){setTheme(document.docume
 <h2>Preuve</h2>
 <p><code>tests/test_cockpit.py</code>, <code>tests/test_source.py</code>, <code>tests/test_apercu.py</code> ; contrôle rejouable : <code>./rejouer.sh 3b</code>.</p>
 <h2>Changements</h2>
+<ul>
+<li>2026-12-24 : ajout du pont n8n sortant <code>rag/n8n_bridge.py</code> (désactivé sans <code>PA_N8N_WEBHOOK</code>) et des routes JSON <code>/api/v1/health</code> et <code>/api/v1/ask</code>, sans LaunchAgent ni LibreChat.</li>
+</ul>
 <ul>
 <li>2026-12-14 : la clarification de province affiche deux boutons « Québec » et « Ontario » qui reposent la même question avec la province (htmx, même route /fragment/question).</li>
 </ul>

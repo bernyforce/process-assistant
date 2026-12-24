@@ -12,7 +12,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import apercu, client, config, recherche, reponse, plan, visite, source, terminal
+from . import apercu, client, config, n8n_bridge, recherche, reponse, plan, visite, source, terminal
 
 STATIC = Path(__file__).resolve().parent / "static"
 THEMES = [("win98", "🪟 98"), ("winxp", "🐬 XP"), ("macos", "🍎 Mac"), ("linuxmint", "🍃 Mint"), ("void", "🌌 Void")]
@@ -302,10 +302,36 @@ class Gestionnaire(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(octets)
 
+    def _repondre_json(self, obj, code=200):
+        return self._rendre(json.dumps(obj, ensure_ascii=False), code, "application/json; charset=utf-8")
+
+    def _api_ask(self, brut):
+        try:
+            corps = json.loads(brut.decode("utf-8") or "{}")
+        except Exception:
+            return self._repondre_json({"ok": False, "erreur": "JSON invalide"}, 400)
+        if not isinstance(corps, dict):
+            return self._repondre_json({"ok": False, "erreur": "objet JSON attendu"}, 400)
+        question = str(corps.get("question") or "").strip()
+        if not question:
+            return self._repondre_json({"ok": False, "erreur": "question requise"}, 400)
+        date = corps.get("date")
+        date = str(date).strip() if date not in (None, "") else None
+        try:
+            rep = plan.planifier(question, config.reglages(), date)
+        except Exception as e:
+            return self._repondre_json({"ok": False, "erreur": type(e).__name__}, 500)
+        n8n = n8n_bridge.notifier(question, date, rep)
+        return self._repondre_json({"ok": True, "service": "process-assistant", "question": question,
+                                    "date": date, "plan": rep, "n8n": n8n})
+
     def do_GET(self):
         u = urllib.parse.urlparse(self.path)
         p = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
         try:
+            if u.path == "/api/v1/health":
+                return self._repondre_json({"ok": True, "service": "process-assistant",
+                                            "n8n_webhook_configure": bool(n8n_bridge.url_webhook())})
             if u.path == "/":
                 return self._rendre(page(p.get("q", "").strip(), p.get("onglet", "")))
             if source.get(self, u, p):
@@ -333,7 +359,10 @@ class Gestionnaire(BaseHTTPRequestHandler):
 
     def do_POST(self):
         n = int(self.headers.get("Content-Length", 0))
-        p = {k: v[0] for k, v in urllib.parse.parse_qs(self.rfile.read(n).decode("utf-8")).items()}
+        brut = self.rfile.read(n) if n else b""
+        if self.path == "/api/v1/ask":
+            return self._api_ask(brut)
+        p = {k: v[0] for k, v in urllib.parse.parse_qs(brut.decode("utf-8")).items()}
         try:
             if visite.post(self, self.path, p) or source.post(self, self.path, p):
                 return

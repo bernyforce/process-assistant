@@ -34,6 +34,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `00-DIRECTION/phase-6-task.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase-6-verdict.md` | Mandat, rapport ou verdict de phase. |
 | `00-DIRECTION/phase2-preuves/action-1-docs-ci-loi25.md` | Mandat, rapport ou verdict de phase. |
+| `00-DIRECTION/phase2-preuves/action-2-n8n.md` | Mandat, rapport ou verdict de phase. |
 | `AGENTS.md` | Consignes pour tout agent qui reprend le dépôt. |
 | `CLAUDE.md` | Fichier du projet. |
 | `DONNEES.html` | Version HTML du document du même nom. |
@@ -62,6 +63,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `dossiers.example.yaml` | Modèle de dossiers.yaml (le vrai reste hors git). |
 | `eval-citations.sh` | Fichier du projet. |
 | `install.sh` | Installation en une commande, imprime PASS ou FAIL. |
+| `integrations/n8n/pa-bridge-workflow.json` | Fichier du projet. |
 | `modeles.yaml` | Un bloc par rôle (réponse, embeddings, vision, reranker) : changer de modèle = changer une ligne. |
 | `notebooks/README.md` | Fichier du projet. |
 | `notebooks/fabriquer_carnet.py` | Écrit le carnet Colab. |
@@ -114,6 +116,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `rag/index.py` | Index SQLite par collection (vecteurs + FTS5). |
 | `rag/ingestion.py` | Parcours du dossier branché, statut par fichier. |
 | `rag/interface.py` | Alias vers le cockpit. |
+| `rag/n8n_bridge.py` | Fichier du projet. |
 | `rag/plan.py` | DÉTERMINANT : plan numéroté sourcé, version Odoo/NKS par date, clarification, refus. |
 | `rag/recherche.py` | Recherche hybride cosinus + BM25, fusion RRF. |
 | `rag/reclassement.py` | Reclassement optionnel (reranker). |
@@ -138,6 +141,7 @@ Chaque fichier du dépôt (hors preuves/ et docs/), son rôle en une ligne. « D
 | `tests/test_contrats.py` | Test unitaire. |
 | `tests/test_docs_a_jour.py` | Tests : verifier_docs.py sort en 0 sur le dépôt, et en non nul quand un code est commité après sa fiche. |
 | `tests/test_export_import.py` | Test unitaire. |
+| `tests/test_n8n_bridge.py` | Test unitaire. |
 | `tests/test_phase3.py` | Test unitaire. |
 | `tests/test_plan.py` | Test unitaire. |
 | `tests/test_plug_and_play.py` | Test unitaire. |

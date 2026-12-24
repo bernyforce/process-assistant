@@ -26,7 +26,7 @@ Cockpit : question + gestion des modèles par rôle. Bibliothèque standard, HTM
 | `fragment_modeles` | 266 | - |
 | `fragment_actif` | 291 | - |
 | `Gestionnaire` | 296 | - |
-| `servir` | 354 | - |
+| `servir` | 383 | - |
 
 ## Changer de modèle
 

@@ -1,0 +1,67 @@
+{
+  "id": "PaBridge01",
+  "name": "Process Assistant - Pont webhook",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Toronto"
+  },
+  "nodes": [
+    {
+      "id": "b1000000-0000-4000-8000-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "c5a41e2b-7d3f-4a90-9b5e-2f6c8d1a4b70",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pa-bridge",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "b1000000-0000-4000-8000-000000000002",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [240, 0],
+      "parameters": {
+        "jsCode": "const premier = $input.first().json || {};\nconst b = (premier.body && typeof premier.body === 'object') ? premier.body : premier;\nconst question = typeof b.question === 'string' ? b.question.slice(0, 500) : '';\nconst executionId = (typeof $execution !== 'undefined' && $execution.id) ? $execution.id : null;\nreturn [{ json: {\n  ok: true,\n  source: 'n8n-autonomie',\n  workflow: 'PaBridge01',\n  executionId,\n  recu: {\n    event: b.event || null,\n    question,\n    date: b.date || null,\n    refus: !!b.refus,\n    clarification: !!b.clarification,\n    etapes: typeof b.etapes === 'number' ? b.etapes : null\n  },\n  horodatage_n8n: new Date().toISOString()\n} }];"
+      }
+    },
+    {
+      "id": "b1000000-0000-4000-8000-000000000003",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [480, 0],
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {}
+      }
+    },
+    {
+      "id": "b1000000-0000-4000-8000-000000000004",
+      "name": "Note pont PA",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, -240],
+      "parameters": {
+        "content": "## Pont Process Assistant\nPOST /webhook/pa-bridge recu de PA (127.0.0.1:8765 ou instance locale) -> Code -> Respond to Webhook.\nAucun acces entrant vers PA : PA appelle n8n, n8n ne joint pas PA.\nLe champ executionId est celui de l'execution n8n reelle.",
+        "width": 480,
+        "height": 190
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{"node": "Code", "type": "main", "index": 0}]]
+    },
+    "Code": {
+      "main": [[{"node": "Respond to Webhook", "type": "main", "index": 0}]]
+    }
+  },
+  "pinData": {}
+}
